@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-2.0-only
+# Derived from ptxfwtool.c (https://github.com/svenpeter42/pfwtool),
+# Copyright 2014-2015 Sven Peter <sven@fail0verflow.com>, bootcoder;
+# licensed under the GNU GPL, version 2. This Python port is distributed
+# under the same license (see LICENSES/GPL-2.0.txt), not under MIT.
 """k5ii_fw.py — pure-Python K-5 II firmware container (de)obfuscation + header parse.
 
 Port of ptxfwtool's 'Copyright @0x24' (big-endian) branch for fwdc216b.bin. The transform

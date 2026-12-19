@@ -74,7 +74,7 @@ This work builds on what others found and published first. Thank you to:
 - **Andrew Thompson (Penth4x)** for the K10D work: [k10d-firmware-c](https://github.com/Penth4x/k10d-firmware-c) and the FR QEMU fork [Penth4x/qemu](https://github.com/Penth4x/qemu) (branch `frn-publish`). They confirmed the shared Milbeaut memory map, kernel and image units. See `docs/K5II_RELATED_WORK_K10D_REPOS.md`.
 - **The Nikon Hacker project** ([nikon-firmware-tools](https://github.com/simeonpilgrim/nikon-firmware-tools)) for its Expeed/Milbeaut emulator, an independent reading of the same resize and image units.
 - **[pentax-hack.info](http://www.pentax-hack.info/)** for the Pentax processor-generation table (K10D = Milbeaut M-4, K-7 = M-5) and the long history of Pentax firmware research.
-- **ptxfwtool**, the community Pentax firmware-container tool. `tools/k5ii_fw.py` ports its XOR transform for the K-5 II update file.
+- **Sven Peter and bootcoder** for [ptxfwtool](https://github.com/svenpeter42/pfwtool) (`ptxfwtool.c`, GPL-2.0), the Pentax firmware-container tool. `tools/k5ii_fw.py` is a Python port of its key schedule and XOR transform and is therefore GPL-2.0 too. Thanks also to MooseV2 and Tao Wang (twang2218) for the related pfwtool work.
 - **RiceHigh** ([ricehigh.blogspot.com](http://ricehigh.blogspot.com/)) for the K-5 teardown and Milbeaut write-ups.
 - **[PHDK](https://github.com/i-am-shodan/PHDK)** (K-30) and **[pkTriggerCord](https://github.com/asalamon74/pktriggercord)** for prior art on Pentax code execution and USB control.
 - **Everyone whose teardown, repair or IR-conversion photos** made the PCB atlas possible. Each image record in `pcb-atlas/notes/` names and links its source, among them stellacasse (宇宙船の窓), DIGI SERVICE, photogem on PentaxForums and RiceHigh.
@@ -84,6 +84,6 @@ If we have missed or misattributed your work, please open an issue.
 ## License
 
 - Documentation (everything except `tools/`): [CC BY 4.0](LICENSE-docs). Credit: ptxhx.
-- Code in `tools/`: [MIT](LICENSE).
+- Code in `tools/`: [MIT](LICENSE), except `tools/k5ii_fw.py`, which is [GPL-2.0](LICENSES/GPL-2.0.txt) because it is derived from ptxfwtool.
 
 Corrections and findings from other bodies (K-7, K-5, K-5 IIs, K-r, K-x, 645D) are welcome as issues or pull requests.
