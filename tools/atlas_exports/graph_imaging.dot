@@ -1,0 +1,27 @@
+digraph imaging {
+  node [shape=box,fontsize=9]; rankdir=LR;
+  n10491e9a [label="lv_gate (one-frame kick +0x154)\n0x10491e9a", style=filled, fillcolor=lightyellow];
+  n10493972 [label="sensor_field_dispatcher (tables 0x1077c268)\n0x10493972", style=filled, fillcolor=lightyellow];
+  n10495dc4 [label="shake_reduction_info_receiver\n0x10495dc4", style=filled, fillcolor=lightyellow];
+  n104965b2 [label="sensor_register_command_ctor (vtable 0x1077d71c)\n0x104965b2", style=filled, fillcolor=lightyellow];
+  n104c7560 [label="capture_df_linkage_site_a\n0x104c7560", style=filled, fillcolor=lightyellow];
+  n104dd5a0 [label="ae_engine_gain_caller_a\n0x104dd5a0", style=filled, fillcolor=lightyellow];
+  n104dde90 [label="ae_engine_gain_caller_b\n0x104dde90", style=filled, fillcolor=lightyellow];
+  n1050f8b6 [label="ae_logger_a\n0x1050f8b6", style=filled, fillcolor=lightyellow];
+  n1050fec4 [label="ae_logger_b\n0x1050fec4", style=filled, fillcolor=lightyellow];
+  n1053bac2 [label="capture_control (refs video-ISO gate)\n0x1053bac2", style=filled, fillcolor=lightyellow];
+  n105514b4 [label="capture_setup_gain_caller_a\n0x105514b4", style=filled, fillcolor=lightyellow];
+  n10557306 [label="capture_setup_gain_caller_b\n0x10557306", style=filled, fillcolor=lightyellow];
+  n1064a8be [label="df_strength_lut\n0x1064a8be", style=filled, fillcolor=lightyellow];
+  n106515d6 [label="df_coeff_math_b\n0x106515d6", style=filled, fillcolor=lightyellow];
+  n10651eb4 [label="df_coeff_math_a\n0x10651eb4", style=filled, fillcolor=lightyellow];
+  n10653450 [label="capture_df_linkage_site_b\n0x10653450", style=filled, fillcolor=lightyellow];
+  n106792b2 [label="gain_calc_module (6-way mode table 0x107c0b30)\n0x106792b2", style=filled, fillcolor=lightyellow];
+  n10679380 [label="gain_calc_sub_a\n0x10679380", style=filled, fillcolor=lightyellow];
+  n10679d50 [label="gain_override_site_a\n0x10679d50", style=filled, fillcolor=lightyellow];
+  n1067a83e [label="gain_calc_sub_b\n0x1067a83e", style=filled, fillcolor=lightyellow];
+  n1067ba84 [label="gain_override_site_b\n0x1067ba84", style=filled, fillcolor=lightyellow];
+  n106ad500 [label="sensor_register_struct_access\n0x106ad500", style=filled, fillcolor=lightyellow];
+  n1049205e [label="0x1049205e\n0x1049205e", color=gray];
+  n10491e9a -> n1049205e;
+}

@@ -1,0 +1,17 @@
+Documentation license
+
+Copyright (c) 2026 ptxhx
+
+All documentation in this repository (every file outside tools/, including the
+screenshots in images/ to the extent they are ours to license) is licensed under
+the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary:        https://creativecommons.org/licenses/by/4.0/
+
+Attribution: "Pentax K-5 II firmware research by ptxhx".
+
+Short quotations of firmware strings, addresses and disassembly appear for the
+purpose of research and interoperability; the firmware itself and the user
+interface graphics it draws remain the property of Ricoh Imaging and are not
+licensed by this file.

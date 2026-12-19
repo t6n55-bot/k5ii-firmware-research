@@ -1,0 +1,15 @@
+digraph video {
+  node [shape=box,fontsize=9]; rankdir=LR;
+  n104208b2 [label="movie_controller_dispatcher (MOVIE START/STOP)\n0x104208b2", style=filled, fillcolor=lightyellow];
+  n1048a186 [label="state_query_helper_a\n0x1048a186", style=filled, fillcolor=lightyellow];
+  n1048b8b0 [label="state_query_helper_b (index 3)\n0x1048b8b0", style=filled, fillcolor=lightyellow];
+  n104f786e [label="video_iso_gate (runtime state query)\n0x104f786e", style=filled, fillcolor=lightyellow];
+  n104ffae0 [label="movie_resolution_lut\n0x104ffae0", style=filled, fillcolor=lightyellow];
+  n10521326 [label="mjpeg_quant_scaler\n0x10521326", style=filled, fillcolor=lightyellow];
+  n10553fda [label="lv_frame_interval_site (20000 us)\n0x10553fda", style=filled, fillcolor=lightyellow];
+  n106253de [label="avi_header_builder\n0x106253de", style=filled, fillcolor=lightyellow];
+  n10679d04 [label="computed_gain_clamp_site\n0x10679d04", style=filled, fillcolor=lightyellow];
+  n10679d52 [label="gain_clamp_site (r10<<13)\n0x10679d52", style=filled, fillcolor=lightyellow];
+  n101f5ac6 [label="debug_printf\n0x101f5ac6", color=gray];
+  n104208b2 -> n101f5ac6;
+}

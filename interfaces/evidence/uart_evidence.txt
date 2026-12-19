@@ -1,0 +1,432 @@
+######################################################################
+# UART / debug-console evidence — K-5 II 1.04, interfaces branch
+# ROM sha256 c551371f...2c66899c ; runtime=fileoffset+0x10000000
+# NOTE: register bank base 0x00000060 is a HARDWARE absolute I/O address
+#       (FR internal peripheral area), NOT a firmware runtime address.
+######################################################################
+
+===== putchar/TX  0x101f5a5c (writes data@0x64, polls status@0x6c) =====
+0x101f5a5c: 9f8100000060   ldi:32 #0x00000060,r1
+0x101f5a62: 9b0c01ff       ldi:20 #0x1ff,r12
+0x101f5a66: 824c           and r4,r12
+0x101f5a68: c04d           ldi:8 #0x4,r13
+0x101f5a6a: 0110           lduh @(r13,r1),r0
+0x101f5a6c: 9f82fffffe00   ldi:32 #0xfffffe00,r2
+0x101f5a72: 8220           and r2,r0
+0x101f5a74: 92c0           or r12,r0
+0x101f5a76: 1110           sth r0,@(r13,r1)
+0x101f5a78: c0cd           ldi:8 #0xc,r13
+0x101f5a7a: 0110           lduh @(r13,r1),r0
+0x101f5a7c: b550           lsl2 #5,r0
+0x101f5a7e: b1f0           lsr2 #15,r0
+0x101f5a80: e304           bne 0x101f5a8a
+0x101f5a82: 0110           lduh @(r13,r1),r0
+0x101f5a84: b550           lsl2 #5,r0
+0x101f5a86: b1f0           lsr2 #15,r0
+0x101f5a88: e2fc           beq 0x101f5a82
+0x101f5a8a: 9720           ret
+
+===== UART init 0x101f5a02 (baud divisor 0x2be@0x66, control@0x60..0x6e) =====
+0x101f5a02: 9f8000000060   ldi:32 #0x00000060,r0
+0x101f5a08: c002           ldi:8 #0x0,r2
+0x101f5a0a: 1602           stb r2,@r0
+0x101f5a0c: c801           ldi:8 #0x80,r1
+0x101f5a0e: 1601           stb r1,@r0
+0x101f5a10: c013           ldi:8 #0x1,r3
+0x101f5a12: c01d           ldi:8 #0x1,r13
+0x101f5a14: 1203           stb r3,@(r13,r0)
+0x101f5a16: c03d           ldi:8 #0x3,r13
+0x101f5a18: 1202           stb r2,@(r13,r0)
+0x101f5a1a: c02d           ldi:8 #0x2,r13
+0x101f5a1c: 1201           stb r1,@(r13,r0)
+0x101f5a1e: 9b0102be       ldi:20 #0x2be,r1
+0x101f5a22: c06d           ldi:8 #0x6,r13
+0x101f5a24: 1101           sth r1,@(r13,r0)
+0x101f5a26: 9b01feff       ldi:20 #0xfeff,r1
+0x101f5a2a: 8b0c           mov r0,r12
+0x101f5a2c: a0cc           addn #12,r12
+0x101f5a2e: 851c           .word 0x851c ; UNKNOWN
+0x101f5a30: 9b01fbff       ldi:20 #0xfbff,r1
+0x101f5a34: 851c           .word 0x851c ; UNKNOWN
+0x101f5a36: c011           ldi:8 #0x1,r1
+0x101f5a38: 951c           .word 0x951c ; UNKNOWN
+0x101f5a3a: 9b01fffd       ldi:20 #0xfffd,r1
+0x101f5a3e: 851c           .word 0x851c ; UNKNOWN
+0x101f5a40: c041           ldi:8 #0x4,r1
+0x101f5a42: 951c           .word 0x951c ; UNKNOWN
+0x101f5a44: 9b01ff00       ldi:20 #0xff00,r1
+0x101f5a48: 8b0c           mov r0,r12
+0x101f5a4a: a0ec           addn #14,r12
+0x101f5a4c: 851c           .word 0x851c ; UNKNOWN
+0x101f5a4e: cff1           ldi:8 #0xff,r1
+0x101f5a50: 851c           .word 0x851c ; UNKNOWN
+0x101f5a52: c131           ldi:8 #0x13,r1
+0x101f5a54: 1601           stb r1,@r0
+0x101f5a56: 9020           .word 0x9020 ; UNKNOWN
+0x101f5a58: 9010           .word 0x9010 ; UNKNOWN
+0x101f5a5a: 9720           ret
+
+===== getchar/RX + escape handling 0x101f5900 - 0x101f5a02 =====
+0x101f5900: 100f           st r15,@(r13,r0)
+0x101f5902: a8d4           cmp #13,r4
+0x101f5904: 1f40           int #0x40
+0x101f5906: 9fa0           nop
+0x101f5908: a804           cmp #0,r4
+0x101f590a: e313           bne 0x101f5932
+0x101f590c: 2f8c           ld @(r14,-32),r12
+0x101f590e: 4e16           lduh @(r14,-62),r6
+0x101f5910: 04cc           ld @r12,r12
+0x101f5912: 8b85           mov r8,r5
+0x101f5914: aaac           cmp r10,r12
+0x101f5916: f208           beq:d 0x101f5928
+0x101f5918: 97a6           extsh r6
+0x101f591a: 9f8c101f5ac6   ldi:32 #0x101f5ac6,r12
+0x101f5920: 9f1c           call:d @r12
+0x101f5922: 8bb4           mov r11,r4
+0x101f5924: f007           bra:d 0x101f5934
+0x101f5926: 4f50           lduh @(r14,-22),r0
+0x101f5928: 9f8c101f5ac6   ldi:32 #0x101f5ac6,r12
+0x101f592e: 9f1c           call:d @r12
+0x101f5930: 2ef4           ld @(r14,-68),r4
+0x101f5932: 4f50           lduh @(r14,-22),r0
+0x101f5934: a018           addn #1,r8
+0x101f5936: 97a0           extsh r0
+0x101f5938: aa08           cmp r0,r8
+0x101f593a: eade           blt 0x101f58f8
+0x101f593c: 8d0f           ldm (r8,r9,r10,r11)
+0x101f593e: 9f90           leave
+0x101f5940: 0781           ld @r15+,dr1
+0x101f5942: 9720           ret
+0x101f5944: 1781           st dr1,@-r15
+0x101f5946: c10d           ldi:8 #0x10,r13
+0x101f5948: 004c           ld @(r13,r4),r12
+0x101f594a: c100           ldi:8 #0x10,r0
+0x101f594c: a20c           addn r0,r12
+0x101f594e: 05c0           lduh @r12,r0
+0x101f5950: c04d           ldi:8 #0x4,r13
+0x101f5952: 97a0           extsh r0
+0x101f5954: 00cc           ld @(r13,r12),r12
+0x101f5956: a240           addn r4,r0
+0x101f5958: 9f1c           call:d @r12
+0x101f595a: 8b04           mov r0,r4
+0x101f595c: 9f8c100f9356   ldi:32 #0x100f9356,r12
+0x101f5962: 1f40           int #0x40
+0x101f5964: 9fa0           nop
+0x101f5966: 0781           ld @r15+,dr1
+0x101f5968: 9720           ret
+0x101f596a: 0f07           enter #28
+0x101f596c: 1708           st r8,@-r15
+0x101f596e: 8b48           mov r4,r8
+0x101f5970: c04d           ldi:8 #0x4,r13
+0x101f5972: 1086           st r6,@(r13,r8)
+0x101f5974: c08d           ldi:8 #0x8,r13
+0x101f5976: 1087           st r7,@(r13,r8)
+0x101f5978: 2011           ld @(r14,4),r1
+0x101f597a: 9f8c5aa55aa5   ldi:32 #0x5aa55aa5,r12
+0x101f5980: c0cd           ldi:8 #0xc,r13
+0x101f5982: 1081           st r1,@(r13,r8)
+0x101f5984: 147c           st r12,@r7
+0x101f5986: ce80           ldi:8 #0xe8,r0
+0x101f5988: c00c           ldi:8 #0x0,r12
+0x101f598a: 9780           extsb r0
+0x101f598c: 148c           st r12,@r8
+0x101f598e: a2e0           addn r14,r0
+0x101f5990: 140c           st r12,@r0
+0x101f5992: c04d           ldi:8 #0x4,r13
+0x101f5994: 100c           st r12,@(r13,r0)
+0x101f5996: 3fdc           st r12,@(r14,-12)
+0x101f5998: 3fb8           st r8,@(r14,-20)
+0x101f599a: 9f8c101f5944   ldi:32 #0x101f5944,r12
+0x101f59a0: 5fa6           sth r6,@(r14,-12)
+0x101f59a2: 3fe1           st r1,@(r14,-8)
+0x101f59a4: 3fcc           st r12,@(r14,-16)
+0x101f59a6: a805           cmp #0,r5
+0x101f59a8: f30b           bne:d 0x101f59c0
+0x101f59aa: 3ff7           st r7,@(r14,-4)
+0x101f59ac: 8b04           mov r0,r4
+0x101f59ae: 9f8c100f9c28   ldi:32 #0x100f9c28,r12
+0x101f59b4: 1f40           int #0x40
+0x101f59b6: 9fa0           nop
+0x101f59b8: a804           cmp #0,r4
+0x101f59ba: ec0b           ble 0x101f59d2
+0x101f59bc: f01f           bra:d 0x101f59fc
+0x101f59be: 1484           st r4,@r8
+0x101f59c0: 1485           st r5,@r8
+0x101f59c2: 97a5           extsh r5
+0x101f59c4: 8b54           mov r5,r4
+0x101f59c6: 8b05           mov r0,r5
+0x101f59c8: 9f8c100f924e   ldi:32 #0x100f924e,r12
+0x101f59ce: 1f40           int #0x40
+0x101f59d0: 9fa0           nop
+0x101f59d2: a804           cmp #0,r4
+0x101f59d4: e20a           beq 0x101f59ea
+0x101f59d6: cdfc           ldi:8 #0xdf,r12
+0x101f59d8: 978c           extsb r12
+0x101f59da: aac4           cmp r12,r4
+0x101f59dc: e208           beq 0x101f59ee
+0x101f59de: cefc           ldi:8 #0xef,r12
+0x101f59e0: 978c           extsb r12
+0x101f59e2: aac4           cmp r12,r4
+0x101f59e4: e207           beq 0x101f59f4
+0x101f59e6: f009           bra:d 0x101f59fa
+0x101f59e8: cfd4           ldi:8 #0xfd,r4
+0x101f59ea: f008           bra:d 0x101f59fc
+0x101f59ec: c004           ldi:8 #0x0,r4
+0x101f59ee: cff4           ldi:8 #0xff,r4
+0x101f59f0: f005           bra:d 0x101f59fc
+0x101f59f2: 9784           extsb r4
+0x101f59f4: cfe4           ldi:8 #0xfe,r4
+0x101f59f6: f002           bra:d 0x101f59fc
+0x101f59f8: 9784           extsb r4
+0x101f59fa: 9784           extsb r4
+0x101f59fc: 0708           ld @r15+,r8
+0x101f59fe: 9f90           leave
+0x101f5a00: 9720           ret
+
+===== all ldi:32 sites loading UART base 0x60 =====
+=== ldi:32 #0x00000060 sites ===
+  0x100f3a98  -> r1
+  0x101f5a02  -> r0
+  0x101f5a5c  -> r1
+  0x10685cb4  -> r10
+  0x10a0b5f2  -> r2
+  (5 sites)
+
+===== NOTE: 0x10a0b5f2's 0x60 is a memcpy byte-count, NOT the UART (see context) =====
+
+===== second serial channel / kernel driver 0x100f3a60-0x100f3abc (base 0x60+0x40=0xA0) =====
+0x100f3a60: 92c2           or r12,r2
+0x100f3a62: 1602           stb r2,@r0
+0x100f3a64: c502           ldi:8 #0x50,r2
+0x100f3a66: c06d           ldi:8 #0x6,r13
+0x100f3a68: 1102           sth r2,@(r13,r0)
+0x100f3a6a: c0cd           ldi:8 #0xc,r13
+0x100f3a6c: 1101           sth r1,@(r13,r0)
+0x100f3a6e: c0ed           ldi:8 #0xe,r13
+0x100f3a70: 1101           sth r1,@(r13,r0)
+0x100f3a72: 0601           ldub @r0,r1
+0x100f3a74: c80c           ldi:8 #0x80,r12
+0x100f3a76: 92c1           or r12,r1
+0x100f3a78: 1601           stb r1,@r0
+0x100f3a7a: 0601           ldub @r0,r1
+0x100f3a7c: c03c           ldi:8 #0x3,r12
+0x100f3a7e: 92c1           or r12,r1
+0x100f3a80: 1601           stb r1,@r0
+0x100f3a82: c01d           ldi:8 #0x1,r13
+0x100f3a84: 0201           ldub @(r13,r0),r1
+0x100f3a86: c04c           ldi:8 #0x4,r12
+0x100f3a88: 92c1           or r12,r1
+0x100f3a8a: 1201           stb r1,@(r13,r0)
+0x100f3a8c: 9f8c000005ef   ldi:32 #0x000005ef,r12
+0x100f3a92: 912c           .word 0x912c ; UNKNOWN
+0x100f3a94: 914c           .word 0x914c ; UNKNOWN
+0x100f3a96: 9720           ret
+0x100f3a98: 9f8100000060   ldi:32 #0x00000060,r1
+0x100f3a9e: c400           ldi:8 #0x40,r0
+0x100f3aa0: a210           addn r1,r0
+0x100f3aa2: c04d           ldi:8 #0x4,r13
+0x100f3aa4: 1104           sth r4,@(r13,r0)
+0x100f3aa6: c02d           ldi:8 #0x2,r13
+0x100f3aa8: 020c           ldub @(r13,r0),r12
+0x100f3aaa: c060           ldi:8 #0x6,r0
+0x100f3aac: 820c           and r0,r12
+0x100f3aae: e306           bne 0x100f3abc
+0x100f3ab0: c40c           ldi:8 #0x40,r12
+0x100f3ab2: a21c           addn r1,r12
+0x100f3ab4: 02cc           ldub @(r13,r12),r12
+0x100f3ab6: c060           ldi:8 #0x6,r0
+0x100f3ab8: 820c           and r0,r12
+0x100f3aba: e2fa           beq 0x100f3ab0
+
+===== serial device-object register-pointer builder 0x10685cb4 region =====
+0x10685cb4: 9f8a00000060   ldi:32 #0x00000060,r10
+0x10685cba: 8bac           mov r10,r12
+0x10685cbc: a01c           addn #1,r12
+0x10685cbe: 3f4c           st r12,@(r14,-48)
+0x10685cc0: 8bac           mov r10,r12
+0x10685cc2: a02c           addn #2,r12
+0x10685cc4: 3f5c           st r12,@(r14,-44)
+0x10685cc6: 8bac           mov r10,r12
+0x10685cc8: a03c           addn #3,r12
+0x10685cca: 3f6c           st r12,@(r14,-40)
+0x10685ccc: 8bac           mov r10,r12
+0x10685cce: a04c           addn #4,r12
+0x10685cd0: 3f7c           st r12,@(r14,-36)
+0x10685cd2: 8bac           mov r10,r12
+0x10685cd4: a06c           addn #6,r12
+0x10685cd6: 3f8c           st r12,@(r14,-32)
+0x10685cd8: 8bac           mov r10,r12
+0x10685cda: a0cc           addn #12,r12
+0x10685cdc: 3f9c           st r12,@(r14,-28)
+0x10685cde: 8bac           mov r10,r12
+0x10685ce0: a0ec           addn #14,r12
+0x10685ce2: 3fac           st r12,@(r14,-24)
+0x10685ce4: 9f8c00000510   ldi:32 #0x00000510,r12
+0x10685cea: 3ecc           st r12,@(r14,-80)
+0x10685cec: c30b           ldi:8 #0x30,r11
+0x10685cee: a2bc           addn r11,r12
+0x10685cf0: 3fbc           st r12,@(r14,-20)
+0x10685cf2: 2ecc           ld @(r14,-80),r12
+0x10685cf4: c600           ldi:8 #0x60,r0
+0x10685cf6: a2c0           addn r12,r0
+0x10685cf8: 3fc0           st r0,@(r14,-16)
+0x10685cfa: c0bc           ldi:8 #0xb,r12
+0x10685cfc: c020           ldi:8 #0x2,r0
+0x10685cfe: 3fec           st r12,@(r14,-8)
+
+===== boot init calls console init unconditionally @0x104821a8 =====
+0x104821a8: 1781           st dr1,@-r15
+0x104821aa: 1708           st r8,@-r15
+0x104821ac: 9f8c101f5a8c   ldi:32 #0x101f5a8c,r12
+0x104821b2: 9f1c           call:d @r12
+0x104821b4: 8b48           mov r4,r8
+0x104821b6: 9f8c101f5d20   ldi:32 #0x101f5d20,r12
+0x104821bc: 971c           call @r12
+0x104821be: 9f8c101f3f0e   ldi:32 #0x101f3f0e,r12
+0x104821c4: 971c           call @r12
+0x104821c6: 9f8c101f4698   ldi:32 #0x101f4698,r12
+0x104821cc: 971c           call @r12
+0x104821ce: 9f8c101f4720   ldi:32 #0x101f4720,r12
+0x104821d4: 971c           call @r12
+
+===== CPUCOM / command-protocol strings (inter-processor + service) =====
+0x1077b798	ExCMD = %x %x    
+0x1077b7bc	CMD = %x    
+0x1077b8c4	CPUCOM ERROR Out = Code:%08x, Cmd:%02x, Size:%d
+0x1077b8f8	CPUCOM ERROR In = Cmd:%02x, Size:%d
+0x1077b920	CPUCOM ERROR Current Protocol = %d
+0x1077b944	CPUCOM ERROR Out Data = %x
+0x1077b960	CPUCOM ERROR In Data = %x
+0x1077f7d4	Cmd DtoC:%02xh-
+0x1077f7f0	Cmd CtoD:%02xh-
+0x10797f0c	COMMAND: %02X HEX 
+0x1079e8f4	Command Error
+0x1079e904	Command Not Support
+0x1079e918	Command is Rejected
+0x107a02bd	a-0Board Version:%02X
+0x107bf8a4	//// Packet CMD Error! ////
+
+===== CPUCOM logging/tracing layer (module 0x10491xxx + 0x1049fxxx) =====
+xrefs: CPUCOM ERROR strings -> 0x10491d20..0x10491dc8 ; CMD=%x -> 0x104914b0 ;
+Cmd DtoC/CtoD -> 0x1049f540 / 0x1049f5f6. All feed console printf 0x101f5ac6.
+These are DIAGNOSTIC/TRACE functions; the physical CPUCOM serial FIFO register
+was NOT located in these ranges (no MMIO). Transport layer unresolved.
+
+######################################################################
+# ADDENDUM U5 (2026-09-30): low on-chip I/O map + pin-mux boundary
+# Tools: scan_lowio.py, tracer.py, xref_imm.py (this dir). Read-only.
+######################################################################
+
+===== U5.1 console init 0x101f5a02 touches ONLY bank 0x60 (tracer) =====
+0x101f5a0a: W   @0x0060  base=r0(0x60)  [stb] stb r2,@r0
+0x101f5a0e: W   @0x0060  base=r0(0x60)  [stb] stb r1,@r0
+0x101f5a14: W   @0x0061  base=r0(0x60)+r13(0x1)  [stb] stb r3,@(r13,r0)
+0x101f5a18: W   @0x0063  base=r0(0x60)+r13(0x3)  [stb] stb r2,@(r13,r0)
+0x101f5a1c: W   @0x0062  base=r0(0x60)+r13(0x2)  [stb] stb r1,@(r13,r0)
+0x101f5a24: W   @0x0066  base=r0(0x60)+r13(0x6)  [sth] sth r1,@(r13,r0)
+0x101f5a2e: RMW @0x006c  base=r12(0x6c)  [ANDH] 
+0x101f5a34: RMW @0x006c  base=r12(0x6c)  [ANDH] 
+0x101f5a38: RMW @0x006c  base=r12(0x6c)  [ORH] 
+0x101f5a3e: RMW @0x006c  base=r12(0x6c)  [ANDH] 
+0x101f5a42: RMW @0x006c  base=r12(0x6c)  [ORH] 
+0x101f5a4c: RMW @0x006e  base=r12(0x6e)  [ANDH] 
+0x101f5a50: RMW @0x006e  base=r12(0x6e)  [ANDH] 
+0x101f5a54: W   @0x0060  base=r0(0x60)  [stb] stb r1,@r0
+0x101f5a56: RMW @0x0060  base=r0(0x60)  [BORL] 
+0x101f5a58: RMW @0x0060  base=r0(0x60)  [BORL] 
+
+===== U5.2 low on-chip I/O peripheral map (scan_lowio, top 40) =====
+=== low on-chip I/O base candidates (ldi:32 loading value <0x10000), by frequency ===
+   value    count  example sites
+  0x000510     16  0x100f0120 0x100f01f0 0x100f0244 0x100f05dc
+  0x000101     12  0x1061e526 0x1061e530 0x1061e54a 0x1061e55a
+  0x00054e     12  0x10683d32 0x10683d42 0x10683d4e 0x10683d60
+  0x0003e3     10  0x101fd3cc 0x10200d22 0x1040521e 0x10405230
+  0x000038      9  0x100f022c 0x100f055c 0x100f0e98 0x100f1e1c
+  0x000100      8  0x1061e4cc 0x1061e4dc 0x1061e4ec 0x1061e502
+  0x0005a3      5  0x100f0d3c 0x1039ec32 0x1039ec3c 0x1039ec6e
+  0x000060      5  0x100f3a98 0x101f5a02 0x101f5a5c 0x10685cb4
+  0x000102      5  0x1061e606 0x1061e616 0x1061e630 0x1061e640
+  0x0005ac      4  0x1039ec46 0x1039ec50 0x1039ec5a 0x1039ec64
+  0x0005a0      3  0x100f0dd4 0x100f0df8 0x100f0e42
+  0x000d00      3  0x104a51a8 0x104a522c 0x10681a32
+  0x0005a9      2  0x100f0d00 0x100f0f08
+  0x0005a7      2  0x100f0e1a 0x100f0e2e
+  0x0005e7      2  0x100f2744 0x100f2796
+  0x000104      2  0x1061e682 0x1061e68c
+  0x00054d      2  0x106219aa 0x106b95c8
+  0x000524      2  0x10692cf4 0x10692d0c
+  0x000800      1  0x100f0000
+  0x000688      1  0x100f00ce
+  0x000750      1  0x100f0520
+  0x0005a8      1  0x100f0d56
+  0x0005b0      1  0x100f0eee
+  0x00054b      1  0x100f1022
+  0x004f58      1  0x100f2498
+  0x00034c      1  0x100f2548
+  0x0011d6      1  0x100f2568
+  0x0028f0      1  0x100f2588
+  0x0000a0      1  0x100f3a2e
+  0x0005ef      1  0x100f3a8c
+  0x008000      1  0x100f939e
+  0x000440      1  0x101f4720
+  0x000300      1  0x10481d5a
+  0x000700      1  0x10481d64
+  0x000500      1  0x10481d6e
+  0x0005a1      1  0x10481d84
+  0x0005e0      1  0x10482146
+  0x000103      1  0x1061e678
+  0x000106      1  0x1061e696
+  0x000109      1  0x1061e6e2
+  0x000048      1  0x1068054a
+  0x000580      1  0x1068fadc
+  0x000584      1  0x1068faee
+
+===== U5.3 boot board-init 0x10481d00-0x104821a8: port-config banks 0x90/0xb0/0x510 (tracer) =====
+0x10481d62: R   @0x0300  base=r12(0x300)  [ld] ld @r12,r4
+0x10481d6c: R   @0x0700  base=r12(0x700)  [ld] ld @r12,r4
+0x10481d76: R   @0x0500  base=r12(0x500)  [ld] ld @r12,r4
+0x10481d8a: R   @0x05a1  base=r12(0x5a1)  [ldub] ldub @r12,r1
+0x10481dc6: W   @0x0091  base=r1(0x90)+r13(0x1)  [stb] stb r0,@(r13,r1)
+0x10481dc8: W   @0x0090  base=r1(0x90)  [stb] stb r0,@r1
+0x10481dce: W   @0x00b0  base=r2(0xb0)  [stb] stb r0,@r2
+0x10481dd2: W   @0x0092  base=r1(0x90)+r13(0x2)  [stb] stb r0,@(r13,r1)
+0x10481dd6: W   @0x00b2  base=r2(0xb0)+r13(0x2)  [stb] stb r4,@(r13,r2)
+0x10481dde: W   @0x0512  base=r3(0x510)+r13(0x2)  [stb] stb r4,@(r13,r3)
+0x10481de2: W   @0x0093  base=r1(0x90)+r13(0x3)  [stb] stb r0,@(r13,r1)
+0x10481de6: W   @0x00b3  base=r2(0xb0)+r13(0x3)  [stb] stb r4,@(r13,r2)
+0x10481de8: W   @0x0513  base=r3(0x510)+r13(0x3)  [stb] stb r0,@(r13,r3)
+0x10481dec: W   @0x0094  base=r1(0x90)+r13(0x4)  [stb] stb r0,@(r13,r1)
+0x10481df0: W   @0x00b4  base=r2(0xb0)+r13(0x4)  [stb] stb r4,@(r13,r2)
+0x10481df4: W   @0x0514  base=r3(0x510)+r13(0x4)  [stb] stb r5,@(r13,r3)
+0x10481df8: W   @0x0095  base=r1(0x90)+r13(0x5)  [stb] stb r0,@(r13,r1)
+0x10481dfa: W   @0x00b5  base=r2(0xb0)+r13(0x5)  [stb] stb r0,@(r13,r2)
+0x10481dfe: W   @0x0515  base=r3(0x510)+r13(0x5)  [stb] stb r5,@(r13,r3)
+0x10481e02: W   @0x0096  base=r1(0x90)+r13(0x6)  [stb] stb r0,@(r13,r1)
+  ...(full listing in session; three parallel byte-arrays 0x90..0xa3, 0xb0..0xc3, 0x510..0x564)
+
+===== U5.4 GPIO bit-port bank 0x100-0x109 driver 0x1061e4c0 (tracer) =====
+0x1061e4d2: RMW @0x0100  base=r12(0x100)  [BTSTH] 
+0x1061e4e2: RMW @0x0100  base=r12(0x100)  [BTSTH] 
+0x1061e4f2: RMW @0x0100  base=r12(0x100)  [BTSTH] 
+0x1061e50e: RMW @0x0100  base=r12(0x100)  [BORL] 
+0x1061e512: RMW @0x0100  base=r12(0x100)  [BANDL] 
+0x1061e51c: RMW @0x0100  base=r12(0x100)  [BTSTL] 
+0x1061e52c: RMW @0x0101  base=r12(0x101)  [BANDH] 
+0x1061e536: RMW @0x0101  base=r12(0x101)  [BTSTH] 
+0x1061e552: RMW @0x0101  base=r12(0x101)  [BORH] 
+0x1061e556: RMW @0x0101  base=r12(0x101)  [BANDH] 
+0x1061e560: RMW @0x0101  base=r12(0x101)  [BTSTH] 
+0x1061e570: RMW @0x0101  base=r12(0x101)  [BORH] 
+0x1061e586: RMW @0x0101  base=r12(0x101)  [BORH] 
+0x1061e58a: RMW @0x0101  base=r12(0x101)  [BANDH] 
+  ...(BTST/BOR/BAND on 0x100/0x101/0x102/0x103/0x104/0x106/0x109 = GPIO read/set/clear)
+
+===== U5.5 emission ungated: formatter 0x101f5ac6 has 225 callers, ends in puts =====
+
+=== xref to 0x101f5ac6 : 225 ldi:32 sites ===
+  formatter 0x101f5ac6 tail: 0x101f5b02 call:d 0x101f5a94 (puts) -> putchar -> UART TX 0x64
+  assert printer 0x101f5b10: 0x101f5b64/0x101f5b68 call:d 0x101f5a94 unconditional (no debug flag)
+
+===== U5.6 RX uses different region: INT-0x40 handler 0x100f924e reads 0x6A0142C8/0x6A014618 =====
+  (bank-0x60 TX and 0x6A014xxx RX may be different peripherals; next-step trace)

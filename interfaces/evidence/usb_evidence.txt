@@ -1,0 +1,604 @@
+USB / SIDE-CONNECTOR STACK — RAW STATIC EVIDENCE
+Pentax K-5 II v1.04 firmware (k5ii.rom, offset+0x10000000 = runtime)
+Generated Tue Sep 29 16:00:20 EEST 2026. All commands run from interfaces-branch/tools/. Offline, read-only.
+CPU: Fujitsu FR (16/32/48-bit, delayed slots). Decoder = conservative FR30 subset.
+======================================================================
+
+### A. Anchor strings confirmed (grange.py) ###
+$ python3 grange.py 0x1079b000 0x1079e000
+0x1079b098	PC DEBUG
+0x1079b0a1	PC VENDOR
+0x1079b114	DSP VER:%d.%02d.%02d.%02d
+0x1079b130	VER:%d.%02d
+0x1079b13c	CPU VER:%d.%02d.%02d.%02d
+0x1079b158	CPU VER:%d.%02d
+0x1079b231	 !"#$%&'()*
+0x1079b261	 !"#$%&'()*
+0x1079b468	 !"#$%&'(*+,-./0123456789:;<=>?@A
+0x1079b4ba	 !"#$%&'()
+0x1079c139	$&IO
+0x1079c6fc	DCIM
+0x1079c704	(PtpFileService)
+0x1079cecf	h%1d.%02d
+0x1079cf20	%04d%02d%02dT%02d%02d%02d
+0x1079cf98	%04d%02d%02dT%02d%02d%02d
+0x1079d0c4	%04d
+0x1079d0cc	%02d
+0x1079d143	RP[a- at -9:][:0-9]{2}{0-9}{0,7}.[a-zA-Z0-9]{3}
+0x1079d1b8	%04d
+0x1079d1c0	%02d
+0x1079d2e7	p%04d
+0x1079d2f0	%02d
+0x1079d964	MTPClassDriver
+0x1079df80	(CUsbDeviceProtocolFactory)
+
+Only ONE string in whole image contains 'usb' (case-insensitive):
+$ grep -i usb ../evidence/all_strings.txt
+0x1079df80	(CUsbDeviceProtocolFactory)
+
+### B. xref of anchor strings (xref.py) ###
+$ python3 xref.py 0x1079df80 0x1079c704 0x1079d964 0x1079b098 0x1079b0a1 0x10710231
+=== refs to 0x1079df80 ===
+  0x10605b44  ldi:32 -> r6
+  0x10605e34  ldi:32 -> r7
+=== refs to 0x1079c704 ===
+  0x105f694c  ldi:32 -> r7
+=== refs to 0x1079d964 ===
+  0x10601ef4  ldi:32 -> r5
+=== refs to 0x1079b098 ===
+  0x105eaaf0  ldi:32 -> r5
+=== refs to 0x1079b0a1 ===
+  0x105eab32  ldi:32 -> r5
+=== refs to 0x10710231 ===
+
+### C. DESCRIPTOR BYTE-PATTERN SEARCH (bpat.py) — NEGATIVE for static tables ###
+$ python3 bpat.py devdesc   (12 01 with plausible bcdUSB)
+'12 01' candidates: 1625
+  0x101c3035 bcdUSB=0x0200 class=0x52 VID=0x0001 PID=0x5202 bcdDev=0x0200
+     raw: 12 01 00 02 52 00 02 28 01 00 02 52 00 02 28 01 1a 00
+  0x101e591b bcdUSB=0x0100 class=0x28 VID=0x0102 PID=0x0100 bcdDev=0x2028
+     raw: 12 01 00 01 28 20 05 00 02 01 00 01 28 20 05 00 02 01
+  0x108a892b bcdUSB=0x0100 class=0x50 VID=0x0005 PID=0x0104 bcdDev=0x191a
+     raw: 12 01 00 01 50 00 04 10 05 00 04 01 1a 19 50 00 03 81
+  0x108b3b91 bcdUSB=0x0100 class=0x50 VID=0x0005 PID=0x0104 bcdDev=0x191a
+     raw: 12 01 00 01 50 00 04 10 05 00 04 01 1a 19 50 00 04 11
+  0x108b6b46 bcdUSB=0x0100 class=0x50 VID=0x0005 PID=0x0104 bcdDev=0x191a
+     raw: 12 01 00 01 50 00 04 10 05 00 04 01 1a 19 50 00 04 11
+  0x108b8fdd bcdUSB=0x0100 class=0x50 VID=0x0005 PID=0x0104 bcdDev=0x191a
+     raw: 12 01 00 01 50 00 04 10 05 00 04 01 1a 19 50 00 04 11
+  0x108c733a bcdUSB=0x0100 class=0xa0 VID=0x0200 PID=0x0029 bcdDev=0x5001
+     raw: 12 01 00 01 a0 00 01 02 00 02 29 00 01 50 00 01 02 00
+
+$ python3 bpat.py cfgdesc   (09 02 with plausible wTotalLength)
+'09 02' candidates: 165
+  0x10946506 wTotalLength=144 bNumIf=1 bConfVal=99 attr=0x00 maxpow=3
+     raw: 09 02 90 00 01 63 40 00 03 19 2b 1a 0c 94 15 60 00 02 0a 40 ab 00 06 14 8c 68 01 92 82 ac 00 09 a4 00 01 18 d0 00 04 19 2b 1a 01 92 82 ac 00 02 0a 40 01 56 00 05 29 0c 68 00 01 64 a0 ab 00 08
+  0x1094c132 wTotalLength=144 bNumIf=1 bConfVal=85 attr=0x00 maxpow=2
+     raw: 09 02 90 00 01 55 80 00 02 a4 63 40 00 04 64 aa b0 00 06 0a 46 34 00 02 c9 55 60 00 09 14 81 8d 0c 94 2a c0 00 02 a4 63 40 00 04 64 aa b0 00 06 0a 46 34 00 02 c9 55 60 00 02 29 01 56 00 06 a4
+  0x1095c1dc wTotalLength=212 bNumIf=1 bConfVal=93 attr=0x40 maxpow=25
+     raw: 09 02 d4 00 01 5d 6d 40 19 08 00 0a 05 f4 05 58 00 0b 0d 6c d9 20 06 2f 94 18 b8 00 01 03 28 00 07 6b 66 c9 c5 c0 00 01 ca 00 01 d1 40 d9 a0 03 28 00 03 03 5b 36 48 16 50 00 05 31 00 02 5d 40
+  0x10a70da6 wTotalLength=515 bNumIf=2 bConfVal=3 attr=0x07 maxpow=8
+     raw: 09 02 03 02 02 03 02 07 08 07 08 0a 0a 0b 0b 0b 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ff ff ff ff ff ff ff ff 00 0b fb 0a 00 0b fb 0a 00 0b fb 0a 00 0b
+
+$ python3 bpat.py vid 0x0A17   (Pentax USB vendor id, LE bytes 17 0a)
+LE16 0x0a17 = bytes 17 0a: 28 hits (showing up to 60)
+  0x100f94a4  ctx: 42 e8 04 db 17 0b 17 0d 17 0a 14 de 97 1c 07 0a 07 0d 07 0b 14 db 8c 0f a3 01 8c e0
+  0x101040a7  ctx: 66 08 00 01 03 3b 55 00 17 0a 56 08 00 01 03 3b 55 00 17 0a 56 08 00 01 03 3b 55 00
+  0x101040b1  ctx: 56 08 00 01 03 3b 55 00 17 0a 56 08 00 01 03 3b 55 00 17 0a 56 08 00 01 03 3b 55 80
+  0x101040bb  ctx: 56 08 00 01 03 3b 55 00 17 0a 56 08 00 01 03 3b 55 80 00 16 0a 46 08 00 01 03 3b 55
+  0x101040e6  ctx: 46 08 00 01 03 3b 56 00 17 0a 36 08 00 01 03 3b 56 00 17 0a 36 08 00 01 03 3b 56 00
+(none of the 28 '17 0a' hits sit in a descriptor context; all noise)
+
+Model id 0x00012f70 (PkTriggerCord K-5 II id): PRESENT in firmware header, not USB desc:
+$ python3 bpat.py hex 00012f70
+pattern 00 01 2f 70: 5 hits
+  0x10000014  00 01 2f 70 00 00 00 00 01 04 15 0c 00 00 00 00 43 6f 70 79 72 69 67 68 74 20 28 43 29 20 50 45
+  0x10800000  00 01 2f 70 01 04 15 0c 02 18 02 18 a5 5a 5a a5 00 00 08 00 08 80 09 00 0a 00 0b 00 0c 00 0d 00
+  0x109ffff0  00 01 2f 70 01 04 15 0c 02 18 02 18 a5 5a 5a a5 4f 49 4f 53 4d 55 4f 20 20 20 20 20 20 20 20 00
+  0x10a00064  00 01 2f 70 00 00 00 01 00 00 00 00 02 18 02 18 a5 5a 5a a5 ff ff ff ff d3 f1 5c d3 69 7a 69 85
+  0x10abfff8  00 01 2f 70 48 d1 60 bc
+
+Firmware identity/version block (source strings for runtime-built descriptors/INQUIRY):
+$ python3 grange.py 0x10000000 0x100000c0
+0x10000000	HOKKTKIYHTNTMU 
+0x10000024	Copyright (C) PENTAX RICOH IMAGING COMPANY, LTD.
+0x10000055	PENTAX K-5 II
+0x10000063	Version 1.04      
+0x1000007d	IPENTAX
+0x10000085	PENTAX
+0x1000008c	K-5 II
+0x10000093	DSC_K-5_II
+0x100000a0	PENTX
+0x100000a6	IMGP
+0x100000ab	_IGP
+0x100000b0	PENTAX K-5 II
+
+CONCLUSION C: USB device/config/string descriptors are NOT stored as static byte
+tables in this image. They are assembled at runtime (C++ builder objects).
+
+### D. MMIO scan restricted to USB protocol region 0x105e0000-0x10608000 ###
+$ python3 mmio_in_range.py 0x105e0000 0x10608000
+0x43420000  count=   1  eg: 0x105f21d4->0x43425355
+0xc0000000  count=  70  eg: 0x105e791c->0xc0006bc4 0x105e9630->0xc0006bcc 0x105ecd6c->0xc0006be0 0x105ecf0e->0xc0006bf0 0x105ed262->0xc0006c04 0x105ee34e->0xc0006c1c
+0xc0060000  count=  84  eg: 0x105e9618->0xc006aacc 0x105e9628->0xc006aa7c 0x105e9640->0xc006aa7c 0x105ecd54->0xc006aad8 0x105ecd64->0xc006aad0 0x105ecd7c->0xc006aad0
+
+CONCLUSION D: The USB PROTOCOL/SERVICE cluster touches NO 0x40xxxxxx peripheral
+MMIO. Only SDRAM state (0xC0006xxx, 0xC006Axxx) and one magic const 0x43425355.
+=> This cluster is the protocol/class/transport framework, NOT the hardware UDC
+   driver. The USB device-controller MMIO block is UNRESOLVED (reached via vtable).
+
+### E. USB MASS STORAGE Bulk-Only Transport (BOT) — STATICALLY ESTABLISHED ###
+dCBWSignature 0x43425355 ('USBC') + dCSWSignature 0x53425355 ('USBS').
+$ python3 dis.py 0x105f21b0 0x105f2260   (CBW parser, entry 0x105f219e)
+0x105f21b0: 3fcc           st r12,@(r14,-16)
+0x105f21b2: 3fdc           st r12,@(r14,-12)
+0x105f21b4: 3fec           st r12,@(r14,-8)
+0x105f21b6: 3ffc           st r12,@(r14,-4)
+0x105f21b8: c1fc           ldi:8 #0x1f,r12
+0x105f21ba: aac6           cmp r12,r6
+0x105f21bc: f342           bne:d 0x105f2242
+0x105f21be: 8b59           mov r5,r9
+0x105f21c0: 049a           ld @r9,r10
+0x105f21c2: 8ba4           mov r10,r4
+0x105f21c4: 9f8c105ef564   ldi:32 #0x105ef564,r12
+0x105f21ca: 9f1c           call:d @r12
+0x105f21cc: c045           ldi:8 #0x4,r5
+0x105f21ce: c0ed           ldi:8 #0xe,r13
+0x105f21d0: 02a6           ldub @(r13,r10),r6
+0x105f21d2: c0cd           ldi:8 #0xc,r13
+0x105f21d4: 9f8c43425355   ldi:32 #0x43425355,r12
+0x105f21da: aac4           cmp r12,r4
+0x105f21dc: f332           bne:d 0x105f2242
+0x105f21de: 1096           st r6,@(r13,r9)
+0x105f21e0: c10c           ldi:8 #0x10,r12
+0x105f21e2: aac6           cmp r12,r6
+0x105f21e4: ef2e           bhi 0x105f2242
+0x105f21e6: c08d           ldi:8 #0x8,r13
+0x105f21e8: 8ba5           mov r10,r5
+0x105f21ea: 0094           ld @(r13,r9),r4
+0x105f21ec: a0f5           addn #15,r5
+0x105f21ee: 9f8c105ef3de   ldi:32 #0x105ef3de,r12
+0x105f21f4: 9f1c           call:d @r12
+0x105f21f6: c007           ldi:8 #0x0,r7
+0x105f21f8: c0cd           ldi:8 #0xc,r13
+0x105f21fa: 009c           ld @(r13,r9),r12
+0x105f21fc: c08d           ldi:8 #0x8,r13
+0x105f21fe: 3ffc           st r12,@(r14,-4)
+0x105f2200: 009c           ld @(r13,r9),r12
+0x105f2202: 8ba4           mov r10,r4
+0x105f2204: 3fec           st r12,@(r14,-8)
+0x105f2206: a044           addn #4,r4
+0x105f2208: 9f8c105ef564   ldi:32 #0x105ef564,r12
+0x105f220e: 9f1c           call:d @r12
+0x105f2210: c045           ldi:8 #0x4,r5
+0x105f2212: 8b4b           mov r4,r11
+0x105f2214: 3fab           st r11,@(r14,-24)
+0x105f2216: c0dd           ldi:8 #0xd,r13
+0x105f2218: 02a0           ldub @(r13,r10),r0
+0x105f221a: c0cd           ldi:8 #0xc,r13
+0x105f221c: 3fb0           st r0,@(r14,-20)
+0x105f221e: 02ac           ldub @(r13,r10),r12
+0x105f2220: b58c           lsl2 #8,r12
+0x105f2222: e702           bp 0x105f2228
+0x105f2224: c01c           ldi:8 #0x1,r12
+0x105f2226: 3fcc           st r12,@(r14,-16)
+0x105f2228: 8ba4           mov r10,r4
+0x105f222a: a084           addn #8,r4
+0x105f222c: 9f8c105ef564   ldi:32 #0x105ef564,r12
+0x105f2232: 9f1c           call:d @r12
+0x105f2234: c045           ldi:8 #0x4,r5
+0x105f2236: c10d           ldi:8 #0x10,r13
+0x105f2238: 1094           st r4,@(r13,r9)
+0x105f223a: 3fd4           st r4,@(r14,-12)
+0x105f223c: 8b94           mov r9,r4
+0x105f223e: d857           call:d 0x105f22ee
+0x105f2240: 8bb5           mov r11,r5
+0x105f2242: 2021           ld @(r14,8),r1
+0x105f2244: c18d           ldi:8 #0x18,r13
+0x105f2246: a5cd           add2 #-4,r13
+0x105f2248: 008c           ld @(r13,r8),r12
+0x105f224a: 101c           st r12,@(r13,r1)
+0x105f224c: e3fc           bne 0x105f2246
+0x105f224e: 8d0f           ldm (r8,r9,r10,r11)
+0x105f2250: 9f90           leave
+0x105f2252: 0781           ld @r15+,dr1
+0x105f2254: a301           addsp #4
+0x105f2256: 9720           ret
+
+$ python3 dis.py 0x105f22ee 0x105f2320   (CSW builder, sig 0x53425355)
+0x105f22ee: 1781           st dr1,@-r15
+0x105f22f0: 8fc0           stm (r9,r8)
+0x105f22f2: 8b59           mov r5,r9
+0x105f22f4: c04d           ldi:8 #0x4,r13
+0x105f22f6: 0048           ld @(r13,r4),r8
+0x105f22f8: 9f8553425355   ldi:32 #0x53425355,r5
+0x105f22fe: 8b84           mov r8,r4
+0x105f2300: 9f8c105ef5ae   ldi:32 #0x105ef5ae,r12
+0x105f2306: 9f1c           call:d @r12
+0x105f2308: c046           ldi:8 #0x4,r6
+0x105f230a: 8b84           mov r8,r4
+0x105f230c: a044           addn #4,r4
+0x105f230e: 8b95           mov r9,r5
+0x105f2310: 9f8c105ef5ae   ldi:32 #0x105ef5ae,r12
+0x105f2316: 9f1c           call:d @r12
+0x105f2318: c046           ldi:8 #0x4,r6
+0x105f231a: a0c8           addn #12,r8
+0x105f231c: 8b84           mov r8,r4
+0x105f231e: c015           ldi:8 #0x1,r5
+
+Notes: cmp #0x1f (CBW==31 bytes); cmp #0x10 on bCBWCBLength (SCSI CDB<=16);
+reads offsets 0x8 dCBWDataTransferLength, 0xc bmCBWFlags(dir bit7), 0xd bCBWLUN,
+0xe bCBWCBLength; CDB stored at obj+0x10. Field readers 0x105ef564/0x105ef3de.
+
+### F. PTP / MTP transports (coexist with MSC) — object registration ###
+$ python3 dis.py 0x105f6900 0x105f6980   (PtpFileService ctor, name @0x1079c704)
+0x105f6900: 9b0d024c       ldi:20 #0x24c,r13
+0x105f6904: 3ffc           st r12,@(r14,-4)
+0x105f6906: 0084           ld @(r13,r8),r4
+0x105f6908: 8b5b           mov r5,r11
+0x105f690a: 044c           ld @r4,r12
+0x105f690c: c280           ldi:8 #0x28,r0
+0x105f690e: a20c           addn r0,r12
+0x105f6910: 05c0           lduh @r12,r0
+0x105f6912: c04d           ldi:8 #0x4,r13
+0x105f6914: 97a0           extsh r0
+0x105f6916: 8be7           mov r14,r7
+0x105f6918: 00cc           ld @(r13,r12),r12
+0x105f691a: a204           addn r0,r4
+0x105f691c: a1c7           addn2 #-4,r7
+0x105f691e: 9f1c           call:d @r12
+0x105f6920: c016           ldi:8 #0x1,r6
+0x105f6922: a804           cmp #0,r4
+0x105f6924: e304           bne 0x105f692e
+0x105f6926: 9f8c105f6a3e   ldi:32 #0x105f6a3e,r12
+0x105f692c: 9f0c           jmp:d @r12
+0x105f692e: 8b4a           mov r4,r10
+0x105f6930: 9f8c1062a850   ldi:32 #0x1062a850,r12
+0x105f6936: 971c           call @r12
+0x105f6938: 9f8c1062a902   ldi:32 #0x1062a902,r12
+0x105f693e: 971c           call @r12
+0x105f6940: 9f8c1062e6a8   ldi:32 #0x1062e6a8,r12
+0x105f6946: 9f1c           call:d @r12
+0x105f6948: 8b49           mov r4,r9
+0x105f694a: 9f871079c704   ldi:32 #0x1079c704,r7
+0x105f6950: 3a97           st r7,@(r14,-348)
+0x105f6952: 9bd5bc00       ldi:20 #0xdbc00,r5
+0x105f6956: 9f8c1062e6e0   ldi:32 #0x1062e6e0,r12
+0x105f695c: 9f1c           call:d @r12
+0x105f695e: c026           ldi:8 #0x2,r6
+0x105f6960: a804           cmp #0,r4
+0x105f6962: f262           beq:d 0x105f6a28
+0x105f6964: 3a84           st r4,@(r14,-352)
+0x105f6966: 049c           ld @r9,r12
+0x105f6968: c500           ldi:8 #0x50,r0
+0x105f696a: a20c           addn r0,r12
+0x105f696c: 05c4           lduh @r12,r4
+0x105f696e: c04d           ldi:8 #0x4,r13
+0x105f6970: 97a4           extsh r4
+0x105f6972: 00c0           ld @(r13,r12),r0
+0x105f6974: 9bd6bc00       ldi:20 #0xdbc00,r6
+0x105f6978: a294           addn r9,r4
+0x105f697a: 9f10           call:d @r0
+0x105f697c: 2a85           ld @(r14,-352),r5
+0x105f697e: 9f84fffffeb0   ldi:32 #0xfffffeb0,r4
+Note: allocates 0xDBC00 (~900KB) buffer (ldi:20 #0xdbc00) for PTP file transfer.
+
+$ python3 dis.py 0x10601ec0 0x10601f34   (MTPClassDriver ctor, name @0x1079d964)
+0x10601ec0: a1f5           addn2 #-1,r5
+0x10601ec2: c016           ldi:8 #0x1,r6
+0x10601ec4: 9f8c10602590   ldi:32 #0x10602590,r12
+0x10601eca: 9f1c           call:d @r12
+0x10601ecc: c0c7           ldi:8 #0xc,r7
+0x10601ece: 6ff7           ldub @(r14,-1),r7
+0x10601ed0: cffc           ldi:8 #0xff,r12
+0x10601ed2: aac7           cmp r12,r7
+0x10601ed4: ec02           ble 0x10601eda
+0x10601ed6: f02a           bra:d 0x10601f2c
+0x10601ed8: c004           ldi:8 #0x0,r4
+0x10601eda: c0cd           ldi:8 #0xc,r13
+0x10601edc: 0084           ld @(r13,r8),r4
+0x10601ede: 9f89fffffefd   ldi:32 #0xfffffefd,r9
+0x10601ee4: a2e9           addn r14,r9
+0x10601ee6: 8b95           mov r9,r5
+0x10601ee8: 9f8c10602650   ldi:32 #0x10602650,r12
+0x10601eee: 9f1c           call:d @r12
+0x10601ef0: c0d6           ldi:8 #0xd,r6
+0x10601ef2: 9f851079d964   ldi:32 #0x1079d964,r5
+0x10601ef8: 9f8c106ee59a   ldi:32 #0x106ee59a,r12
+0x10601efe: 9f1c           call:d @r12
+0x10601f00: 8b94           mov r9,r4
+0x10601f02: c08d           ldi:8 #0x8,r13
+0x10601f04: 0080           ld @(r13,r8),r0
+0x10601f06: 9b0d0148       ldi:20 #0x148,r13
+0x10601f0a: a804           cmp #0,r4
+0x10601f0c: e203           beq 0x10601f14
+0x10601f0e: c011           ldi:8 #0x1,r1
+0x10601f10: f002           bra:d 0x10601f16
+0x10601f12: 1201           stb r1,@(r13,r0)
+0x10601f14: 120a           stb r10,@(r13,r0)
+0x10601f16: c08d           ldi:8 #0x8,r13
+0x10601f18: 0084           ld @(r13,r8),r4
+0x10601f1a: 9b0c0149       ldi:20 #0x149,r12
+0x10601f1e: a2c4           addn r12,r4
+0x10601f20: 9f8c106ee51a   ldi:32 #0x106ee51a,r12
+0x10601f26: 9f1c           call:d @r12
+0x10601f28: 8b95           mov r9,r5
+0x10601f2a: c014           ldi:8 #0x1,r4
+0x10601f2c: 8d07           ldm (r8,r9,r10)
+0x10601f2e: 9f90           leave
+0x10601f30: 0781           ld @r15+,dr1
+0x10601f32: 9720           ret
+
+$ python3 dis.py 0x10605b30 0x10605b52   (CUsbDeviceProtocolFactory naming)
+0x10605b30: c00b           ldi:8 #0x0,r11
+0x10605b32: c3cd           ldi:8 #0x3c,r13
+0x10605b34: 9f8c1062e6a8   ldi:32 #0x1062e6a8,r12
+0x10605b3a: 9f1c           call:d @r12
+0x10605b3c: 109b           st r11,@(r13,r9)
+0x10605b3e: c38d           ldi:8 #0x38,r13
+0x10605b40: 0095           ld @(r13,r9),r5
+0x10605b42: 9f861079df80   ldi:32 #0x1079df80,r6
+0x10605b48: 9f8c1062e75a   ldi:32 #0x1062e75a,r12
+0x10605b4e: 9f1c           call:d @r12
+0x10605b50: c028           ldi:8 #0x2,r8
+Common helpers: 0x1062e6a8 = allocator(new), 0x1062e6e0 = named-object register.
+
+### G. PC DEBUG / PC VENDOR — bitmask-gated USB personality selector ###
+Two sibling functions each set an object NAME string then call vtable method 0x101f756e:
+$ python3 dis.py 0x105eaad8 0x105eab1a   (PC DEBUG, string @0x1079b098)
+0x105eaad8: 1781           st dr1,@-r15
+0x105eaada: 1708           st r8,@-r15
+0x105eaadc: 9f8504000005   ldi:32 #0x04000005,r5
+0x105eaae2: c3cd           ldi:8 #0x3c,r13
+0x105eaae4: 9f8c10594c34   ldi:32 #0x10594c34,r12
+0x105eaaea: 9f1c           call:d @r12
+0x105eaaec: 0044           ld @(r13,r4),r4
+0x105eaaee: 9f851079b098   ldi:32 #0x1079b098,r5
+0x105eaaf4: 9f8c101f756e   ldi:32 #0x101f756e,r12
+0x105eaafa: 9f1c           call:d @r12
+0x105eaafc: 8b48           mov r4,r8
+0x105eaafe: c28d           ldi:8 #0x28,r13
+0x105eab00: 008c           ld @(r13,r8),r12
+0x105eab02: c04d           ldi:8 #0x4,r13
+0x105eab04: a08c           addn #8,r12
+0x105eab06: 05c0           lduh @r12,r0
+0x105eab08: 00cc           ld @(r13,r12),r12
+0x105eab0a: 97a0           extsh r0
+0x105eab0c: a208           addn r0,r8
+0x105eab0e: 8b84           mov r8,r4
+0x105eab10: 9f1c           call:d @r12
+0x105eab12: c015           ldi:8 #0x1,r5
+0x105eab14: 0708           ld @r15+,r8
+0x105eab16: 0781           ld @r15+,dr1
+0x105eab18: 9720           ret
+
+$ python3 dis.py 0x105eab1a 0x105eab5c   (PC VENDOR, string @0x1079b0a1)
+0x105eab1a: 1781           st dr1,@-r15
+0x105eab1c: 1708           st r8,@-r15
+0x105eab1e: 9f8504000005   ldi:32 #0x04000005,r5
+0x105eab24: c3cd           ldi:8 #0x3c,r13
+0x105eab26: 9f8c10594c34   ldi:32 #0x10594c34,r12
+0x105eab2c: 9f1c           call:d @r12
+0x105eab2e: 0044           ld @(r13,r4),r4
+0x105eab30: 9f851079b0a1   ldi:32 #0x1079b0a1,r5
+0x105eab36: 9f8c101f756e   ldi:32 #0x101f756e,r12
+0x105eab3c: 9f1c           call:d @r12
+0x105eab3e: 8b48           mov r4,r8
+0x105eab40: c28d           ldi:8 #0x28,r13
+0x105eab42: 008c           ld @(r13,r8),r12
+0x105eab44: c04d           ldi:8 #0x4,r13
+0x105eab46: a08c           addn #8,r12
+0x105eab48: 05c0           lduh @r12,r0
+0x105eab4a: 00cc           ld @(r13,r12),r12
+0x105eab4c: 97a0           extsh r0
+0x105eab4e: a208           addn r0,r8
+0x105eab50: 8b84           mov r8,r4
+0x105eab52: 9f1c           call:d @r12
+0x105eab54: c015           ldi:8 #0x1,r5
+0x105eab56: 0708           ld @r15+,r8
+0x105eab58: 0781           ld @r15+,dr1
+0x105eab5a: 9720           ret
+
+Both are dispatched by the mask function 0x105ea6ec (entry) via consecutive
+bit tests. rcall confirms callers 0x105ea7f6 -> PC DEBUG, 0x105ea802 -> PC VENDOR:
+$ python3 rcall.py 0x105eaad8 0x105eab1a
+=== 0x105eaad8 ===
+  relative calls: 1
+    0x105ea7f6  call:d
+  32-bit immediates/words: 0
+=== 0x105eab1a ===
+  relative calls: 1
+    0x105ea802  call:d
+  32-bit immediates/words: 0
+
+$ python3 dis.py 0x105ea6ec 0x105ea808   (mask parse + per-bit dispatch)
+0x105ea6ec: 0f02           enter #8
+0x105ea6ee: 8ff0           stm (r11,r10,r9,r8)
+0x105ea6f0: dabf           call:d 0x105eac70
+0x105ea6f2: 8b48           mov r4,r8
+0x105ea6f4: c00c           ldi:8 #0x0,r12
+0x105ea6f6: 3ffc           st r12,@(r14,-4)
+0x105ea6f8: 8beb           mov r14,r11
+0x105ea6fa: a1cb           addn2 #-4,r11
+0x105ea6fc: 9f8a106f1438   ldi:32 #0x106f1438,r10
+0x105ea702: c1c9           ldi:8 #0x1c,r9
+0x105ea704: a289           addn r8,r9
+0x105ea706: 9b0507ff       ldi:20 #0x7ff,r5
+0x105ea70a: 8b94           mov r9,r4
+0x105ea70c: 8bb6           mov r11,r6
+0x105ea70e: 9f8c101f4e50   ldi:32 #0x101f4e50,r12
+0x105ea714: 9f1c           call:d @r12
+0x105ea716: 04a7           ld @r10,r7
+0x105ea718: 2ff5           ld @(r14,-4),r5
+0x105ea71a: 9b0c07ff       ldi:20 #0x7ff,r12
+0x105ea71e: 82c5           and r12,r5
+0x105ea720: 9f8c101f4e30   ldi:32 #0x101f4e30,r12
+0x105ea726: 9f1c           call:d @r12
+0x105ea728: 8b94           mov r9,r4
+0x105ea72a: 2ff0           ld @(r14,-4),r0
+0x105ea72c: c019           ldi:8 #0x1,r9
+0x105ea72e: 8b0c           mov r0,r12
+0x105ea730: 829c           and r9,r12
+0x105ea732: e205           beq 0x105ea73e
+0x105ea734: 8b84           mov r8,r4
+0x105ea736: da12           call:d 0x105eab5c
+0x105ea738: c015           ldi:8 #0x1,r5
+0x105ea73a: f066           bra:d 0x105ea808
+0x105ea73c: 2ff0           ld @(r14,-4),r0
+0x105ea73e: 8b0c           mov r0,r12
+0x105ea740: b5ec           lsl2 #14,r12
+0x105ea742: e705           bp 0x105ea74e
+0x105ea744: 8b84           mov r8,r4
+0x105ea746: da0a           call:d 0x105eab5c
+0x105ea748: c005           ldi:8 #0x0,r5
+0x105ea74a: f05e           bra:d 0x105ea808
+0x105ea74c: 2ff0           ld @(r14,-4),r0
+0x105ea74e: 8b0c           mov r0,r12
+0x105ea750: b5dc           lsl2 #13,r12
+0x105ea752: e715           bp 0x105ea77e
+0x105ea754: 9f8504000004   ldi:32 #0x04000004,r5
+0x105ea75a: c3cd           ldi:8 #0x3c,r13
+0x105ea75c: 9f8c10594c34   ldi:32 #0x10594c34,r12
+0x105ea762: 9f1c           call:d @r12
+0x105ea764: 0084           ld @(r13,r8),r4
+0x105ea766: c28d           ldi:8 #0x28,r13
+0x105ea768: 004c           ld @(r13,r4),r12
+0x105ea76a: c04d           ldi:8 #0x4,r13
+0x105ea76c: a08c           addn #8,r12
+0x105ea76e: 05c0           lduh @r12,r0
+0x105ea770: 00cc           ld @(r13,r12),r12
+0x105ea772: 97a0           extsh r0
+0x105ea774: a204           addn r0,r4
+0x105ea776: 9f1c           call:d @r12
+0x105ea778: c015           ldi:8 #0x1,r5
+0x105ea77a: f046           bra:d 0x105ea808
+0x105ea77c: 2ff0           ld @(r14,-4),r0
+0x105ea77e: 8b0c           mov r0,r12
+0x105ea780: b5cc           lsl2 #12,r12
+0x105ea782: e707           bp 0x105ea792
+0x105ea784: d883           call:d 0x105ea88c
+0x105ea786: 8b84           mov r8,r4
+0x105ea788: 8b84           mov r8,r4
+0x105ea78a: d8b5           call:d 0x105ea8f6
+0x105ea78c: c005           ldi:8 #0x0,r5
+0x105ea78e: f03c           bra:d 0x105ea808
+0x105ea790: 2ff0           ld @(r14,-4),r0
+0x105ea792: 8b0c           mov r0,r12
+0x105ea794: b5bc           lsl2 #11,r12
+0x105ea796: e707           bp 0x105ea7a6
+0x105ea798: d879           call:d 0x105ea88c
+0x105ea79a: 8b84           mov r8,r4
+0x105ea79c: 8b84           mov r8,r4
+0x105ea79e: d8ab           call:d 0x105ea8f6
+0x105ea7a0: c015           ldi:8 #0x1,r5
+0x105ea7a2: f032           bra:d 0x105ea808
+0x105ea7a4: 2ff0           ld @(r14,-4),r0
+0x105ea7a6: b5a0           lsl2 #10,r0
+0x105ea7a8: e704           bp 0x105ea7b2
+0x105ea7aa: d870           call:d 0x105ea88c
+0x105ea7ac: 8b84           mov r8,r4
+0x105ea7ae: f01c           bra:d 0x105ea7e8
+0x105ea7b0: c005           ldi:8 #0x0,r5
+0x105ea7b2: 2ff0           ld @(r14,-4),r0
+0x105ea7b4: 8b0c           mov r0,r12
+0x105ea7b6: b59c           lsl2 #9,r12
+0x105ea7b8: e704           bp 0x105ea7c2
+0x105ea7ba: d868           call:d 0x105ea88c
+0x105ea7bc: 8b84           mov r8,r4
+0x105ea7be: f014           bra:d 0x105ea7e8
+0x105ea7c0: c015           ldi:8 #0x1,r5
+0x105ea7c2: 8b0c           mov r0,r12
+0x105ea7c4: b58c           lsl2 #8,r12
+0x105ea7c6: e707           bp 0x105ea7d6
+0x105ea7c8: d861           call:d 0x105ea88c
+0x105ea7ca: 8b84           mov r8,r4
+0x105ea7cc: 8b84           mov r8,r4
+0x105ea7ce: d893           call:d 0x105ea8f6
+0x105ea7d0: c005           ldi:8 #0x0,r5
+0x105ea7d2: f00a           bra:d 0x105ea7e8
+0x105ea7d4: c005           ldi:8 #0x0,r5
+0x105ea7d6: 8b0c           mov r0,r12
+0x105ea7d8: b57c           lsl2 #7,r12
+0x105ea7da: e70a           bp 0x105ea7f0
+0x105ea7dc: d857           call:d 0x105ea88c
+0x105ea7de: 8b84           mov r8,r4
+0x105ea7e0: 8b84           mov r8,r4
+0x105ea7e2: d889           call:d 0x105ea8f6
+0x105ea7e4: c015           ldi:8 #0x1,r5
+0x105ea7e6: c015           ldi:8 #0x1,r5
+0x105ea7e8: d8fd           call:d 0x105ea9e4
+0x105ea7ea: 8b84           mov r8,r4
+0x105ea7ec: f00d           bra:d 0x105ea808
+0x105ea7ee: 2ff0           ld @(r14,-4),r0
+0x105ea7f0: 8b0c           mov r0,r12
+0x105ea7f2: b56c           lsl2 #6,r12
+0x105ea7f4: e704           bp 0x105ea7fe
+0x105ea7f6: d970           call:d 0x105eaad8
+0x105ea7f8: 8b84           mov r8,r4
+0x105ea7fa: f006           bra:d 0x105ea808
+0x105ea7fc: 2ff0           ld @(r14,-4),r0
+0x105ea7fe: b550           lsl2 #5,r0
+0x105ea800: e702           bp 0x105ea806
+0x105ea802: d98b           call:d 0x105eab1a
+0x105ea804: 8b84           mov r8,r4
+0x105ea806: 2ff0           ld @(r14,-4),r0
+
+Bit map (lsl2 #N tests bit 31-N of mask word @(r14,-4); handler runs if bit set):
+  and #1        -> 0x105eab5c            code 0x04000002 path
+  lsl2 #14 (b17)-> 0x105eab5c
+  lsl2 #13 (b18)-> code 0x04000004 (0x10594c34)
+  lsl2 #12 (b19)-> 0x105ea88c / 0x105ea8f6
+  lsl2 #11 (b20)-> 0x105ea88c / 0x105ea8f6
+  lsl2 #10..#7  -> further 0x105ea88c handlers (codes 0x04000003/0x04000005)
+  lsl2 #6  (b25)-> 0x105eaad8  PC DEBUG
+  lsl2 #5  (b26)-> 0x105eab1a  PC VENDOR
+Mask is parsed at entry via 0x101f4e50 (mask 0x7ff) from object buffer obj+0x1c;
+0x106f1438 (loaded to r10) is the global logger object, NOT the mask source.
+
+### H. 'DEBUG MODE' / '$ .PC VENDOR' string pool (display/menu labels) ###
+$ python3 grange.py 0x10710220 0x10710260
+0x10710231	$ .PC VENDOR
+0x10710240	DEBUG MODE
+raw bytes: 24 20 2e 50 43 20 56 45 4e 44 4f 52 00 ('$ .PC VENDOR') then 'DEBUG MODE'
+$ python3 xref.py 0x10710240 0x10710231
+=== refs to 0x10710240 ===
+  0x10245f6c  ldi:32 -> r5
+=== refs to 0x10710231 ===
+'DEBUG MODE' referenced only at 0x10245f6c (on-screen menu/display code region),
+not from the USB stack. '$ .PC VENDOR' has no 32-bit ref (base+offset table access).
+
+### I. USB stack -> SCRIPT ENGINE?  NEGATIVE ###
+Script loader 0x10609468 and '$' handler 0x1060b03a refs:
+$ python3 rcall.py 0x10609468 0x1060b03a ; python3 xref.py 0x10609468 0x1060b03a
+=== 0x10609468 ===
+  relative calls: 1
+    0x106093de  call:d
+  32-bit immediates/words: 0
+=== 0x1060b03a ===
+  relative calls: 0
+  32-bit immediates/words: 1
+    0x10609764  ldi:32
+=== refs to 0x10609468 ===
+=== refs to 0x1060b03a ===
+  0x10609764  ldi:32 -> r12
+
+USB region (0x105e0000-0x10608000) refs into 0x10609000-0x1060c000 page (4 total):
+  0x105e3c12->0x106098f8 (singleton init, C0006... globals)
+  0x105e4aa6->0x106092b4 (accessor/getter)
+  0x1060783a->0x10609010 (C++ ctor, stores vtable 0x1079e4c0)
+  0x106078da->0x10609030 (C++ ctor, stores vtable 0x1079e4c0)
+All four are ordinary helpers/ctors that merely reside in the same 64KB page as the
+script engine. NONE targets the loader 0x10609468 or '$' handler 0x1060b03a.
+CONCLUSION I: No statically-established call path from the USB device stack into the
+script engine or '$' command handler. Subsystems are adjacent but not linked here.
+
+### J. C++ vtables of the USB endpoint/handler object (multiple-inheritance layout) ###
+vtable dumps (this-adjust word + funcptr pairs):
+  0x1079e100: 00000000 00000000 00000000 106078a4 00000000 10607920 00000000 10607962
+  0x1079e200: 00040000 00000000 fffc0000 106078a4 fffc0000 10607cb0 00180000 00000000
+  0x1079e218: 00180000 00000000 ffe80000 106078a4 ffe80000 106079e2 ffe80000 106079fc
+  0x1079e2a0: 001c0000 00000000 ffe40000 10607b8c ffe40000 10607bb4 ffe40000 10607bdc
+Virtual methods land in 0x10607xxx (endpoint/transfer callbacks). CBW parser 0x105f219e
+and mask fn 0x105ea6ec have no PC-relative callers => invoked through vtables.
+======================================================================
+END OF RAW EVIDENCE

@@ -1,0 +1,367 @@
+================================================================================
+USB "PC DEBUG" / "PC VENDOR" personality analysis — raw evidence
+================================================================================
+ROM:      k5ii.rom  (Pentax K-5 II v1.04, deobfuscated)
+SHA-256:  c551371f44c89adc88efcffe245d34c2586c9dda6ab70ba7193018ac2c66899c
+CPU:      Fujitsu FR-family (FR80-class). Disassembler is a CONSERVATIVE FR30
+          subset (fr_subset.py); some 32/48-bit FR80 words show as UNKNOWN.
+Addressing: runtime address = file offset + 0x10000000.
+Analyst boundary: READ / UNDERSTAND / DOCUMENT only. No exploit sequence built.
+
+String anchors (verified via strings_off.py):
+  0x1079b098  "PC DEBUG"          (ldi:32 xref: 0x105eaaee -> r5)
+  0x1079b0a1  "PC VENDOR"         (ldi:32 xref: 0x105eab30 -> r5)
+  0x10710231  "$ .PC VENDOR"      (NO ldi:32 xref -> table/OSD string)
+  0x10710240  "DEBUG MODE"        (menu string)
+  0x1070794c  "DEBUG MODE DISABLE"
+  0x10760c50  "DISABLE DEBUG MODE ?"
+================================================================================
+
+################################################################################
+# SECTION A — the '0x105ea6ec gate' is a C++ DISPLAY-OBJECT virtual method
+#   True function entry is 0x105ea6ea (st dr1,@-r15 ; enter #8).  It appears as
+#   a vtable slot word at 0x1079b0e0 and 0x1079b110 (NOT called by rel-call or
+#   by any literal-pointer call: xref/rcall = 0).
+################################################################################
+
+--- FR lsl2 semantics: LSL2 #u4 shifts by (u4+16); bit tested = 31-(u4+16) ---
+--- The 11-bit mask (0x7ff) is read from obj+0x1c via 0x101f4e50; ladder: ---
+---   bit0 (and #1) .. bit10 (lsl2 #5). PC DEBUG = bit 9 (lsl2 #6 @105ea7f2),
+---   PC VENDOR = bit 10 (lsl2 #5 @105ea7fe). [prior finding's 25/26 = decode err]
+
+=== dispatch ladder + PC DEBUG/PC VENDOR calls (0x105ea72c..0x105ea808) ===
+0x105ea72c: c019           ldi:8 #0x1,r9
+0x105ea72e: 8b0c           mov r0,r12
+0x105ea730: 829c           and r9,r12
+0x105ea732: e205           beq 0x105ea73e
+0x105ea734: 8b84           mov r8,r4
+0x105ea736: da12           call:d 0x105eab5c
+0x105ea738: c015           ldi:8 #0x1,r5
+0x105ea73a: f066           bra:d 0x105ea808
+0x105ea73c: 2ff0           ld @(r14,-4),r0
+0x105ea73e: 8b0c           mov r0,r12
+0x105ea740: b5ec           lsl2 #14,r12
+0x105ea742: e705           bp 0x105ea74e
+0x105ea744: 8b84           mov r8,r4
+0x105ea746: da0a           call:d 0x105eab5c
+0x105ea748: c005           ldi:8 #0x0,r5
+0x105ea74a: f05e           bra:d 0x105ea808
+0x105ea74c: 2ff0           ld @(r14,-4),r0
+0x105ea74e: 8b0c           mov r0,r12
+0x105ea750: b5dc           lsl2 #13,r12
+0x105ea752: e715           bp 0x105ea77e
+0x105ea754: 9f8504000004   ldi:32 #0x04000004,r5
+0x105ea75a: c3cd           ldi:8 #0x3c,r13
+0x105ea75c: 9f8c10594c34   ldi:32 #0x10594c34,r12
+0x105ea762: 9f1c           call:d @r12
+0x105ea764: 0084           ld @(r13,r8),r4
+0x105ea766: c28d           ldi:8 #0x28,r13
+0x105ea768: 004c           ld @(r13,r4),r12
+0x105ea76a: c04d           ldi:8 #0x4,r13
+0x105ea76c: a08c           addn #8,r12
+0x105ea76e: 05c0           lduh @r12,r0
+0x105ea770: 00cc           ld @(r13,r12),r12
+0x105ea772: 97a0           extsh r0
+0x105ea774: a204           addn r0,r4
+0x105ea776: 9f1c           call:d @r12
+0x105ea778: c015           ldi:8 #0x1,r5
+0x105ea77a: f046           bra:d 0x105ea808
+0x105ea77c: 2ff0           ld @(r14,-4),r0
+0x105ea77e: 8b0c           mov r0,r12
+0x105ea780: b5cc           lsl2 #12,r12
+0x105ea782: e707           bp 0x105ea792
+0x105ea784: d883           call:d 0x105ea88c
+0x105ea786: 8b84           mov r8,r4
+0x105ea788: 8b84           mov r8,r4
+0x105ea78a: d8b5           call:d 0x105ea8f6
+0x105ea78c: c005           ldi:8 #0x0,r5
+0x105ea78e: f03c           bra:d 0x105ea808
+0x105ea790: 2ff0           ld @(r14,-4),r0
+0x105ea792: 8b0c           mov r0,r12
+0x105ea794: b5bc           lsl2 #11,r12
+0x105ea796: e707           bp 0x105ea7a6
+0x105ea798: d879           call:d 0x105ea88c
+0x105ea79a: 8b84           mov r8,r4
+0x105ea79c: 8b84           mov r8,r4
+0x105ea79e: d8ab           call:d 0x105ea8f6
+0x105ea7a0: c015           ldi:8 #0x1,r5
+0x105ea7a2: f032           bra:d 0x105ea808
+0x105ea7a4: 2ff0           ld @(r14,-4),r0
+0x105ea7a6: b5a0           lsl2 #10,r0
+0x105ea7a8: e704           bp 0x105ea7b2
+0x105ea7aa: d870           call:d 0x105ea88c
+0x105ea7ac: 8b84           mov r8,r4
+0x105ea7ae: f01c           bra:d 0x105ea7e8
+0x105ea7b0: c005           ldi:8 #0x0,r5
+0x105ea7b2: 2ff0           ld @(r14,-4),r0
+0x105ea7b4: 8b0c           mov r0,r12
+0x105ea7b6: b59c           lsl2 #9,r12
+0x105ea7b8: e704           bp 0x105ea7c2
+0x105ea7ba: d868           call:d 0x105ea88c
+0x105ea7bc: 8b84           mov r8,r4
+0x105ea7be: f014           bra:d 0x105ea7e8
+0x105ea7c0: c015           ldi:8 #0x1,r5
+0x105ea7c2: 8b0c           mov r0,r12
+0x105ea7c4: b58c           lsl2 #8,r12
+0x105ea7c6: e707           bp 0x105ea7d6
+0x105ea7c8: d861           call:d 0x105ea88c
+0x105ea7ca: 8b84           mov r8,r4
+0x105ea7cc: 8b84           mov r8,r4
+0x105ea7ce: d893           call:d 0x105ea8f6
+0x105ea7d0: c005           ldi:8 #0x0,r5
+0x105ea7d2: f00a           bra:d 0x105ea7e8
+0x105ea7d4: c005           ldi:8 #0x0,r5
+0x105ea7d6: 8b0c           mov r0,r12
+0x105ea7d8: b57c           lsl2 #7,r12
+0x105ea7da: e70a           bp 0x105ea7f0
+0x105ea7dc: d857           call:d 0x105ea88c
+0x105ea7de: 8b84           mov r8,r4
+0x105ea7e0: 8b84           mov r8,r4
+0x105ea7e2: d889           call:d 0x105ea8f6
+0x105ea7e4: c015           ldi:8 #0x1,r5
+0x105ea7e6: c015           ldi:8 #0x1,r5
+0x105ea7e8: d8fd           call:d 0x105ea9e4
+0x105ea7ea: 8b84           mov r8,r4
+0x105ea7ec: f00d           bra:d 0x105ea808
+0x105ea7ee: 2ff0           ld @(r14,-4),r0
+0x105ea7f0: 8b0c           mov r0,r12
+0x105ea7f2: b56c           lsl2 #6,r12
+0x105ea7f4: e704           bp 0x105ea7fe
+0x105ea7f6: d970           call:d 0x105eaad8
+0x105ea7f8: 8b84           mov r8,r4
+0x105ea7fa: f006           bra:d 0x105ea808
+0x105ea7fc: 2ff0           ld @(r14,-4),r0
+0x105ea7fe: b550           lsl2 #5,r0
+0x105ea800: e702           bp 0x105ea806
+0x105ea802: d98b           call:d 0x105eab1a
+0x105ea804: 8b84           mov r8,r4
+0x105ea806: 2ff0           ld @(r14,-4),r0
+
+################################################################################
+# SECTION B — class identity: ctor 0x105ea450 installs 3 MI vtables
+#   obj+0x00 <- vtable 0x1079b0ac (primary)
+#   obj+0x04 <- vtable 0x1079b0e4 (secondary base, negative this-adjustors)
+#   obj+0x18 <- vtable 0x1079b0fc (tertiary base)
+#   obj+0x1c  = an 11-bit BITSET member (init 0x101f4dbe; test/set/clear via
+#               0x101f4e50/0x101f4e30/0x101f4e18) -> the 'enable/visibility mask'
+#   ctor has 0 direct callers; reached only via its own vtable slots
+#   (0x1079b0b8/0x1079b0f0/0x1079b108) => object built by a generic factory.
+################################################################################
+
+=== primary+secondary vtable words (8-byte [this-adjustor][fnptr] entries) ===
+  0x1079b0ac: 00000000
+  0x1079b0b0: 00000000
+  0x1079b0b4: 00000000
+  0x1079b0b8: 105ea450
+  0x1079b0bc: 00000000
+  0x1079b0c0: 105ea4d0
+  0x1079b0c4: 00000000
+  0x1079b0c8: 105ea510
+  0x1079b0cc: 00000000
+  0x1079b0d0: 105ea514
+  0x1079b0d4: 00000000
+  0x1079b0d8: 105ea530
+  0x1079b0dc: 00000000
+  0x1079b0e0: 105ea6ea
+  0x1079b0e4: 00040000
+  0x1079b0e8: 00000000
+  0x1079b0ec: fffc0000
+  0x1079b0f0: 105ea450
+  0x1079b0f4: fffc0000
+  0x1079b0f8: 105ea530
+  0x1079b0fc: 00080000
+  0x1079b100: 00000000
+  0x1079b104: fff80000
+  0x1079b108: 105ea450
+  0x1079b10c: fff80000
+  0x1079b110: 105ea6ea
+
+=== ID->item map: method 0x105ea530 maps event IDs 0x01150001..0x0115000b ===
+===   through jump table 0x1079b168 (11 entries), each sets a mask bit.      ===
+0x105ea530: 1781           st dr1,@-r15
+0x105ea532: 9f8c01150001   ldi:32 #0x01150001,r12
+0x105ea538: aec5           subn r12,r5
+0x105ea53a: a8b5           cmp #11,r5
+0x105ea53c: e50f           bnc 0x105ea55c
+0x105ea53e: 9f8d1079b168   ldi:32 #0x1079b168,r13
+0x105ea544: b425           lsl #2,r5
+0x105ea546: 005c           ld @(r13,r5),r12
+0x105ea548: 970c           jmp @r12
+0x105ea54a: c1cc           ldi:8 #0x1c,r12
+0x105ea54c: a24c           addn r4,r12
+0x105ea54e: 8bc4           mov r12,r4
+0x105ea550: c205           ldi:8 #0x20,r5
+0x105ea552: 9f8c101f4e18   ldi:32 #0x101f4e18,r12
+0x105ea558: 9f1c           call:d @r12
+0x105ea55a: b585           lsl2 #8,r5
+0x105ea55c: 0781           ld @r15+,dr1
+0x105ea55e: c004           ldi:8 #0x0,r4
+0x105ea560: 9720           ret
+
+################################################################################
+# SECTION C — PC DEBUG (0x105eaad8) & PC VENDOR (0x105eab1a) item handlers
+#   BOTH: r=0x10594c34(*(obj+0x3c), modecode=0x04000005)  [get child display
+#   item], then 0x101f756e(child, name)  [set item name = 'PC DEBUG'/'PC VENDOR'],
+#   then a C++ virtual call at child.vtable+0xc.  No memory/flash/exec, no MMIO.
+#   0x10594c34 itself = virtual dispatch: calls *(*(this+0x2c)+0x28)+0x118,
+#   passing the modecode in r5 (unresolved past vtable).
+################################################################################
+
+0x105eaad8: 1781           st dr1,@-r15
+0x105eaada: 1708           st r8,@-r15
+0x105eaadc: 9f8504000005   ldi:32 #0x04000005,r5
+0x105eaae2: c3cd           ldi:8 #0x3c,r13
+0x105eaae4: 9f8c10594c34   ldi:32 #0x10594c34,r12
+0x105eaaea: 9f1c           call:d @r12
+0x105eaaec: 0044           ld @(r13,r4),r4
+0x105eaaee: 9f851079b098   ldi:32 #0x1079b098,r5
+0x105eaaf4: 9f8c101f756e   ldi:32 #0x101f756e,r12
+0x105eaafa: 9f1c           call:d @r12
+0x105eaafc: 8b48           mov r4,r8
+0x105eaafe: c28d           ldi:8 #0x28,r13
+0x105eab00: 008c           ld @(r13,r8),r12
+0x105eab02: c04d           ldi:8 #0x4,r13
+0x105eab04: a08c           addn #8,r12
+0x105eab06: 05c0           lduh @r12,r0
+0x105eab08: 00cc           ld @(r13,r12),r12
+0x105eab0a: 97a0           extsh r0
+0x105eab0c: a208           addn r0,r8
+0x105eab0e: 8b84           mov r8,r4
+0x105eab10: 9f1c           call:d @r12
+0x105eab12: c015           ldi:8 #0x1,r5
+0x105eab14: 0708           ld @r15+,r8
+0x105eab16: 0781           ld @r15+,dr1
+0x105eab18: 9720           ret
+0x105eab1a: 1781           st dr1,@-r15
+0x105eab1c: 1708           st r8,@-r15
+0x105eab1e: 9f8504000005   ldi:32 #0x04000005,r5
+0x105eab24: c3cd           ldi:8 #0x3c,r13
+0x105eab26: 9f8c10594c34   ldi:32 #0x10594c34,r12
+0x105eab2c: 9f1c           call:d @r12
+0x105eab2e: 0044           ld @(r13,r4),r4
+0x105eab30: 9f851079b0a1   ldi:32 #0x1079b0a1,r5
+0x105eab36: 9f8c101f756e   ldi:32 #0x101f756e,r12
+0x105eab3c: 9f1c           call:d @r12
+0x105eab3e: 8b48           mov r4,r8
+0x105eab40: c28d           ldi:8 #0x28,r13
+0x105eab42: 008c           ld @(r13,r8),r12
+0x105eab44: c04d           ldi:8 #0x4,r13
+0x105eab46: a08c           addn #8,r12
+0x105eab48: 05c0           lduh @r12,r0
+0x105eab4a: 00cc           ld @(r13,r12),r12
+0x105eab4c: 97a0           extsh r0
+0x105eab4e: a208           addn r0,r8
+0x105eab50: 8b84           mov r8,r4
+0x105eab52: 9f1c           call:d @r12
+0x105eab54: c015           ldi:8 #0x1,r5
+0x105eab56: 0708           ld @r15+,r8
+0x105eab58: 0781           ld @r15+,dr1
+0x105eab5a: 9720           ret
+
+=== mode-code lookup 0x10594c34 (virtual dispatch @ vtable+0x118) ===
+0x10594c34: 1781           st dr1,@-r15
+0x10594c36: c2cd           ldi:8 #0x2c,r13
+0x10594c38: 0044           ld @(r13,r4),r4
+0x10594c3a: c28d           ldi:8 #0x28,r13
+0x10594c3c: 004c           ld @(r13,r4),r12
+0x10594c3e: 9b000118       ldi:20 #0x118,r0
+0x10594c42: a20c           addn r0,r12
+0x10594c44: 05c0           lduh @r12,r0
+0x10594c46: c04d           ldi:8 #0x4,r13
+0x10594c48: 00cc           ld @(r13,r12),r12
+0x10594c4a: 97a0           extsh r0
+0x10594c4c: 9f1c           call:d @r12
+0x10594c4e: a204           addn r0,r4
+0x10594c50: 0781           ld @r15+,dr1
+0x10594c52: 9720           ret
+
+################################################################################
+# SECTION D — sibling items render TELEMETRY (firmware versions) for DISPLAY
+#   0x105ea8f6 -> format string 0x1079b114 'DSP VER:%d.%02d.%02d.%02d'
+#                                0x1079b130 'VER:%d.%02d'
+#   0x105ea9e4 -> format string 0x1079b13c 'CPU VER:%d.%02d.%02d.%02d'
+#                                0x1079b158 'CPU VER:%d.%02d'
+#   Both call formatter 0x106ee182 (856 ldi:32 call sites => shared OSD/print).
+#   'Telemetry' here = ON-SCREEN version text, NOT a USB read channel.
+################################################################################
+
+=== mode-code enum 0x0400000X xrefs (all in OSD/display handlers) ===
+
+=== xref to 0x04000001 : 5 ldi:32 sites ===
+  0x10544008 -> r0
+  0x105ea8a4 -> r5
+  0x105eacf6 -> r5
+  0x10637bec -> r5
+  0x10a668d4 -> r0
+
+=== xref to 0x04000002 : 5 ldi:32 sites ===
+  0x1054404c -> r12
+  0x105ea996 -> r5
+  0x105eab78 -> r5
+  0x105ead1e -> r5
+  0x10637c1a -> r5
+
+=== xref to 0x04000003 : 5 ldi:32 sites ===
+  0x1054405e -> r12
+  0x105eaa8a -> r5
+  0x105eab9a -> r5
+  0x105ead44 -> r5
+  0x10637bbe -> r5
+
+=== xref to 0x04000004 : 3 ldi:32 sites ===
+  0x105ea754 -> r5
+  0x105eabc0 -> r5
+  0x105ead6a -> r5
+
+=== xref to 0x04000005 : 4 ldi:32 sites ===
+  0x105eaadc -> r5
+  0x105eab1e -> r5
+  0x105eabe6 -> r5
+  0x105ead9e -> r5
+
+################################################################################
+# SECTION E — NEGATIVES (verify/extend prior claims)
+#
+# E1. Display cluster [0x105ea400,0x105eae00) makes NO call to any USB anchor
+#     (CBW 0x105f219e, CSW 0x105f22ee, PtpFileService 0x105f694c,
+#      MTPClassDriver 0x10601ef2, factory 0x10605b42): distinct-target scan = NONE.
+# E2. Class vtable 0x1079b0ac referenced only at 0x105ea40a/0x105ea45c (self).
+#     'PC DEBUG'/'PC VENDOR' strings referenced ONCE each, both in this cluster.
+#     => the USB transport stack does NOT reference this object.  It is isolated.
+# E3. Script engine 0x10609468: exactly ONE caller 0x106093de (call:d), inside
+#     the 0x1060xxxx script cluster (neighbours 0x1060bb82/0x1060b034).
+# E4. '$' handler 0x1060b03a: exactly ONE ref, ldi:32 @0x10609764, a vtable
+#     thunk in the same 0x1060xxxx cluster (neighbours 0x1060a8fc/0x1060b034).
+# E5. String '$ .PC VENDOR' @0x10710231: ZERO references (rcall+xref). It is an
+#     entry in an 8-byte-record data table (words 0x1024202X + inline text) in
+#     the menu/OSD data region, adjacent to 'DEBUG MODE' @0x10710240 which is
+#     referenced by menu code ldi:32 @0x10245f6c.
+#   => NO static USB path to the script engine or the '$' handler. Prior
+#      NEGATIVE claim CONFIRMED and extended.
+################################################################################
+
+=== raw: the 8-byte-record menu table around '$ .PC VENDOR' (0x10710200) ===
+  0x10710200  10 24 20 24 00 00 00 00 10 24 20 26 00 00 00 00  .$ $.....$ &....
+  0x10710210  10 24 20 28 00 00 00 00 10 24 5a 66 00 00 00 00  .$ (.....$Zf....
+  0x10710220  10 24 20 2a 00 00 00 00 10 24 20 2c 00 00 00 00  .$ *.....$ ,....
+  0x10710230  10 24 20 2e 50 43 20 56 45 4e 44 4f 52 00 00 00  .$ .PC VENDOR...
+  0x10710240  44 45 42 55 47 20 4d 4f 44 45 00 00 00 00 00 00  DEBUG MODE......
+
+################################################################################
+# SECTION F — command-surface classification of the analyzed cluster
+#
+# Every item handler (bits 0..10) does ONLY: (a) look up a child display item by
+# mode-code via virtual dispatch 0x10594c34; (b) set its name string; (c) call a
+# child virtual method; (d) for version items, sprintf a version string via the
+# shared formatter 0x106ee182.  NO instruction in [0x105ea400,0x105eae00) loads a
+# raw RAM/flash pointer for read or write, performs an erase/program, touches
+# 0x40xxxxxx / low-I/O MMIO, or transfers control to data.  => This cluster
+# exposes NO read/write/exec command set of its own; classification = DISPLAY/OSD.
+# (CRITICAL-BOUNDARY note: no memory-write / flash-write / exec vendor command was
+#  found here, so none is withheld.)
+#
+# The mode-code enum 0x04000001..0x04000005 is shared by other OSD/state handlers
+# (e.g. 0x10637b90 dispatches on 0x00708001/2/3 then reuses these codes; a block
+# at 0x10544008..0x1054405e also uses them). It is a display-item-type enum, not a
+# USB personality selector.
+################################################################################

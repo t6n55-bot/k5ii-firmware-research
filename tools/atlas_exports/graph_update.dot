@@ -1,0 +1,14 @@
+digraph update {
+  node [shape=box,fontsize=9]; rankdir=LR;
+  n104b3b56 [label="updater_entry\n0x104b3b56", style=filled, fillcolor=lightyellow];
+  n104b4868 [label="flash_block_loop\n0x104b4868", style=filled, fillcolor=lightyellow];
+  n104b4e56 [label="updater_structural_checks\n0x104b4e56", style=filled, fillcolor=lightyellow];
+  n104b569a [label="flash_program_block\n0x104b569a", style=filled, fillcolor=lightyellow];
+  n104b585c [label="flash_readback_verify\n0x104b585c", style=filled, fillcolor=lightyellow];
+  n104b6814 [label="updater_filename_region_map\n0x104b6814", style=filled, fillcolor=lightyellow];
+  n1058f8b8 [label="flash_helper_a (CRE_RECOVERY_FW)\n0x1058f8b8", style=filled, fillcolor=lightyellow];
+  n1058f924 [label="flash_helper_b\n0x1058f924", style=filled, fillcolor=lightyellow];
+  n10610ca8 [label="devmenu_item_CRE_RECOVERY_FW\n0x10610ca8", style=filled, fillcolor=lightyellow];
+  n104b39fc [label="0x104b39fc\n0x104b39fc", color=gray];
+  n104b3b56 -> n104b39fc;
+}

@@ -1,0 +1,45 @@
+lo,hi,name,kind,evidence,confidence,source
+0x0,0x1000,"FR on-chip I/O (port banks 0x90..0xa3/0xb0..0xc3, serial 0x510/0x540.., GPIO 0x5a4/0x5ae, handshake 0xa2)",mmio,EXECUTED,HIGH,uart/M16
+0x10000000,0x10a00000,main FR application image (BE sum-to-zero checksum),rom,STATIC,HIGH,M1
+0x10000000,0x10000100,"ROM header: model id 0x00012f70 @0x14, version 0x0104 @0x1c",rom-header,STATIC,HIGH,M1
+0x10001c00,0x10002000,vector table (TBR; vector n at 0x10001ffc-4n),vectors,STATIC,HIGH,M20
+0x1000ac08,0x1000fb60,.data initial image (0x4f58 bytes -> 0xc0004590),data-image,EXECUTED,HIGH,M17/M20 crt0 trace
+0x100f0000,0x100ff000,RTOS kernel + crt0,code,STATIC,HIGH,M20
+0x100f0000,0x100fdf08,code bank (functions 409),code,STATIC,MEDIUM,generated: function hull
+0x100fdf08,0x100fe31c,kernel configuration block + 40 init routines,kernel-config,STATIC,HIGH,M20
+0x100fe0f4,0x100fe27c,"kernel service-call table (49 {entry, fc} pairs)",syscall-table,STATIC,HIGH,M20
+0x10100008,0x10103e78,icon descriptor table (20 B/entry),rodata,EXECUTED,HIGH,M9.1
+0x101f17d6,0x106f0e1a,code bank (functions 39500),code,STATIC,MEDIUM,generated: function hull
+0x106f14f8,0x106f1578,RTOS memory-pool table (8 pools),pool-table,EXECUTED,HIGH,M19
+0x1077121c,0x1077f1cc,code bank (functions 132),code,STATIC,MEDIUM,generated: function hull
+0x1079e73c,0x1079e7a0,AUTORUN command pointer table (25),rodata,STATIC,HIGH,master §5
+0x1079f6b8,0x1079fa40,service-script command table (56 inline names),rodata,EXECUTED,HIGH,M19/M20
+0x107a000c,0x107ab81a,code bank (functions 180),code,STATIC,MEDIUM,generated: function hull
+0x107c0004,0x107c0604,"LUT colour records (6 bytes {Y,Cb,Cr,type,alpha,remap})",rodata,EXECUTED,HIGH,M17
+0x10800000,0x10a00000,second code bank of the main image (own marker at 0x1080000c),code,STATIC,MEDIUM,M20 (dense call sites; functions discovered at 0x1084xxxx)
+0x10840310,0x1085a5e6,code bank (functions 270),code,STATIC,MEDIUM,generated: function hull
+0x10a00000,0x10a80000,"second firmware region (header ""PENTAX K-5I"" @+0x40; compressed)",region2,STATIC,HIGH,M1
+0x10a80000,0x10ac0000,packed tail: DSP firmware (high entropy),packed-tail,STATIC,HIGH,M4/M9.1
+0x40040000,0x40040800,"LCD controller block A (640x480 panel timing, OSD 0x245400->0xbc5400)",mmio,EXECUTED,HIGH,M18
+0x40040400,0x40040800,LUT bank A (256 x 32-bit),mmio,EXECUTED,HIGH,M17
+0x40040800,0x40041000,LCD controller block B (720-wide; OSD base 0xb1c800),mmio,EXECUTED,HIGH,M18
+0x40040c00,0x40041000,LUT bank B,mmio,EXECUTED,HIGH,M17
+0x40050000,0x40050800,LCD controller block C,mmio,EXECUTED,HIGH,M18
+0x40050400,0x40050800,LUT bank C,mmio,EXECUTED,HIGH,M17
+0x50000000,0x50000004,halfword read by board init 0x10481da6 (& 0xf000),mmio,STATIC,MEDIUM,M20
+0x5c009000,0x5c00a000,LCD/OSD controller window (M17 lead),mmio,STATIC,LOW,M16
+0x67000000,0x67000100,peripheral block polled by the boot task (status word +0x24 bit 0x20000); only reference 0x100f0f32,mmio,EXECUTED,MEDIUM,M20
+0x6a010000,0x6a015800,"on-chip SRAM: initial stack 0x6a010800, kernel object pools (0x6a010838..0x6a012048), task stacks 0x6a014620/0x6a014720",sram,STATIC,HIGH,M20
+0x6a015800,0x6a017000,RTOS pool 6 (on-chip SRAM),pool,EXECUTED,MEDIUM,M19/M20
+0x6a017000,0x6a030000,RTOS pool 7 (on-chip SRAM),pool,EXECUTED,MEDIUM,M19/M20
+0x80200000,0x80300000,RTOS pool 5 (blksz 0x80): task stacks (all 60 acre_tsk packets take their stack here),pool,EXECUTED,HIGH,M19/M20
+0x80300000,0x80700000,RTOS pool 4: small C++ objects (0x101f55f0),pool,EXECUTED,HIGH,M19
+0x80700000,0x80900000,RTOS pool 3 (window 0x80000000: physical mapping UNKNOWN),pool,EXECUTED,MEDIUM,M19
+0xc0000000,0xc0004590,low RAM (kernel work area / uninitialised; 0xc0000750.. filled by 0x100f253c),ram,STATIC,MEDIUM,M20
+0xc0004590,0xc00094e8,.data (initialised globals; static module rows),ram-data,EXECUTED,HIGH,M20
+0xc00094e8,0xc00778d0,".bss (cleared by crt0; service registry at its start, object registry at its end)",ram-bss,EXECUTED,HIGH,M20
+0xc0900000,0xc0980000,RTOS pool 2 (blksz 0x14),pool,EXECUTED,HIGH,M19
+0xc0980000,0xdff00000,"RTOS pool 1: main DRAM heap (display surfaces, C++ objects via index 4 only for small)",pool,EXECUTED,HIGH,M19
+0xc0aac000,0xc0b1c800,image plane YCbCr 4:2:0 (0xaac000/0xaf7000/0xb09c00 physical),framebuffer,EXECUTED,HIGH,M19
+0xc0b1c800,0xc0b70c00,OSD draw surface (720x480 8bpp) = pool 1 + 0x19c800; LCD register value 0xb1c800,framebuffer,EXECUTED,HIGH,M19
+0xe0000000,0x100000000,RTOS pool 0 (0x20000000 bytes; window role UNKNOWN),pool,STATIC,LOW,M19

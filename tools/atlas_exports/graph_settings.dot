@@ -1,0 +1,22 @@
+digraph settings {
+  node [shape=box,fontsize=9]; rankdir=LR;
+  n10245f40 [label="debug_mode_menu_entry\n0x10245f40", style=filled, fillcolor=lightyellow];
+  n104a59e8 [label="ae_singleton_accessor (0xc005c868)\n0x104a59e8", style=filled, fillcolor=lightyellow];
+  n104a5a76 [label="sysparam_present_getter (table 0x107805d4)\n0x104a5a76", style=filled, fillcolor=lightyellow];
+  n104a5dda [label="ae_dump_serialize\n0x104a5dda", style=filled, fillcolor=lightyellow];
+  n104a5e7a [label="sysparam_reader (C:\SYSPARAM.TXT)\n0x104a5e7a", style=filled, fillcolor=lightyellow];
+  n104a6024 [label="sysparam_scan_line\n0x104a6024", style=filled, fillcolor=lightyellow];
+  n104a7822 [label="sysparam_store_handler\n0x104a7822", style=filled, fillcolor=lightyellow];
+  n105331aa [label="sysparam_apply_fn (one-shot flag 0xc0006474)\n0x105331aa", style=filled, fillcolor=lightyellow];
+  n105cf9c0 [label="settings_serialize\n0x105cf9c0", style=filled, fillcolor=lightyellow];
+  n105cfa64 [label="settings_deserialize\n0x105cfa64", style=filled, fillcolor=lightyellow];
+  n10615fc0 [label="settings_service_call (NULL in emulation)\n0x10615fc0", style=filled, fillcolor=lightyellow];
+  n10615fca [label="setting_getter_debug\n0x10615fca", style=filled, fillcolor=lightyellow];
+  n1061600c [label="setting_getter_carddoor\n0x1061600c", style=filled, fillcolor=lightyellow];
+  n1061604e [label="setting_getter_c\n0x1061604e", style=filled, fillcolor=lightyellow];
+  n10616090 [label="setting_getter_d\n0x10616090", style=filled, fillcolor=lightyellow];
+  n106160d2 [label="setting_getter_e\n0x106160d2", style=filled, fillcolor=lightyellow];
+  n1061616e [label="setting_getter_f\n0x1061616e", style=filled, fillcolor=lightyellow];
+  n10594c34 [label="0x10594c34\n0x10594c34", color=gray];
+  n10245f40 -> n10594c34;
+}

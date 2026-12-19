@@ -1,0 +1,1047 @@
+{
+ "boundaries": {
+  "module-init order": "RECONSTRUCTED: CHAIN/HOLDERS order chosen by dependency (NULL-lookup logging); inits are original firmware",
+  "scratch instances": "RECONSTRUCTED for 0x1067d4c4 and 0x10698272 (no static-instance row found)",
+  "FR I/O model": "0x0..0xfff and 0x40000000..0x5fffffff read 0 except 0xa2 whose bit1 toggles per read (LCD handshake); writes logged",
+  "VRAM": "plain emulated memory at the addresses the firmware programs (0x19c800.. for the OSD surface)",
+  "inherited": "allocator 0x101f55ae, int #0x40 -> 0, display notify 0x104a9486 -> 0 (M14)",
+  "data image": "RECONSTRUCTED: ROM 0x1000ac00..0x1000f800 copied to RAM +0xafff9988 before bring-up (bootloader's job in the camera)",
+  "YCbCr->RGB": "RECONSTRUCTED: BT.601 full-range matrix for colour exports; alpha mode 7/3/0 -> 255/128/0 (INFERRED from the LUT field 0x104af87a..)"
+ },
+ "stubs_remaining": [
+  "0x101f55ae"
+ ],
+ "bring_up": [
+  {
+   "step": "ctor hal-factory ids 0x11..0x93 (scratch inst)",
+   "entry": "0x1067f66c",
+   "status": "halt",
+   "insns": 1688,
+   "ret": "0xc0900000",
+   "secs": 0.008
+  },
+  {
+   "step": "init hal-factory ids 0x11..0x93 (scratch inst)",
+   "entry": "0x1067d4c4",
+   "status": "halt",
+   "insns": "0x9053",
+   "ret": 1,
+   "secs": 0.155
+  },
+  {
+   "step": "ctor ids 0..0x10",
+   "entry": "0x106839c2",
+   "status": "halt",
+   "insns": 194,
+   "ret": "0xc006d440",
+   "secs": 0.001
+  },
+  {
+   "step": "init ids 0..0x10",
+   "entry": "0x10683122",
+   "status": "halt",
+   "insns": "0x22be",
+   "ret": 1,
+   "secs": 0.035
+  },
+  {
+   "step": "ctor ids 0xa7..0xae",
+   "entry": "0x10681f70",
+   "status": "halt",
+   "insns": 109,
+   "ret": "0xc006d40c",
+   "secs": 0.001
+  },
+  {
+   "step": "init ids 0xa7..0xae",
+   "entry": "0x10681a1a",
+   "status": "halt",
+   "insns": 2300,
+   "ret": 1,
+   "secs": 0.01
+  },
+  {
+   "step": "ctor ids 0xc3..0xc7",
+   "entry": "0x10686144",
+   "status": "halt",
+   "insns": 92,
+   "ret": "0xc006d4e8",
+   "secs": 0.0
+  },
+  {
+   "step": "init ids 0xc3..0xc7",
+   "entry": "0x10685c6a",
+   "status": "halt",
+   "insns": 2020,
+   "ret": 1,
+   "secs": 0.008
+  },
+  {
+   "step": "ctor id 0xe7",
+   "entry": "0x10686784",
+   "status": "halt",
+   "insns": 42,
+   "ret": "0xc006d504",
+   "secs": 0.0
+  },
+  {
+   "step": "init id 0xe7",
+   "entry": "0x10686654",
+   "status": "halt",
+   "insns": 295,
+   "ret": 1,
+   "secs": 0.001
+  },
+  {
+   "step": "ctor ids 0x9b..0xa6",
+   "entry": "0x10684f0a",
+   "status": "halt",
+   "insns": 225,
+   "ret": "0xc006d494",
+   "secs": 0.001
+  },
+  {
+   "step": "init ids 0x9b..0xa6",
+   "entry": "0x106844dc",
+   "status": "halt",
+   "insns": "0x1420",
+   "ret": 1,
+   "secs": 0.021
+  },
+  {
+   "step": "ctor ids 0x95..0x9a",
+   "entry": "0x106808e6",
+   "status": "halt",
+   "insns": 92,
+   "ret": "0xc006d3d4",
+   "secs": 0.0
+  },
+  {
+   "step": "init ids 0x95..0x9a",
+   "entry": "0x106804fe",
+   "status": "halt",
+   "insns": 1946,
+   "ret": 1,
+   "secs": 0.008
+  },
+  {
+   "step": "ctor id 0xb5",
+   "entry": "0x10680efe",
+   "status": "halt",
+   "insns": 41,
+   "ret": "0xc006d3f4",
+   "secs": 0.0
+  },
+  {
+   "step": "init id 0xb5",
+   "entry": "0x10680dc6",
+   "status": "halt",
+   "insns": 329,
+   "ret": 1,
+   "secs": 0.001
+  },
+  {
+   "step": "ctor id 0xbf",
+   "entry": "0x106827bc",
+   "status": "halt",
+   "insns": 41,
+   "ret": "0xc006d434",
+   "secs": 0.0
+  },
+  {
+   "step": "init id 0xbf",
+   "entry": "0x1068262c",
+   "status": "halt",
+   "insns": 431,
+   "ret": 1,
+   "secs": 0.002
+  },
+  {
+   "step": "ctor drivers 0xcb..0xe1 (scratch inst)",
+   "entry": "0x1069913a",
+   "status": "halt",
+   "insns": 118,
+   "ret": "0xc0902000",
+   "secs": 0.001
+  },
+  {
+   "step": "init drivers 0xcb..0xe1 (scratch inst)",
+   "entry": "0x10698272",
+   "status": "halt",
+   "insns": "0x1c1a",
+   "ret": 1,
+   "secs": 0.029
+  },
+  {
+   "step": "ctor ids 0xe5,0xe6",
+   "entry": "0x1061e3cc",
+   "status": "halt",
+   "insns": 34,
+   "ret": "0xc006c6e8",
+   "secs": 0.0
+  },
+  {
+   "step": "init ids 0xe5,0xe6",
+   "entry": "0x1061e242",
+   "status": "halt",
+   "insns": 336,
+   "ret": 1,
+   "secs": 0.002
+  },
+  {
+   "step": "ctor id 0xe3",
+   "entry": "0x1061c994",
+   "status": "halt",
+   "insns": 30,
+   "ret": "0xc006c654",
+   "secs": 0.0
+  },
+  {
+   "step": "init id 0xe3",
+   "entry": "0x1061c8a4",
+   "status": "halt",
+   "insns": 171,
+   "ret": 1,
+   "secs": 0.001
+  },
+  {
+   "step": "ctor LCD module id 0xb8",
+   "entry": "0x10699df0",
+   "status": "halt",
+   "insns": 41,
+   "ret": "0xc006d58c",
+   "secs": 0.0
+  },
+  {
+   "step": "init LCD module id 0xb8",
+   "entry": "0x10699d10",
+   "status": "halt",
+   "insns": 830,
+   "ret": 1,
+   "secs": 0.004
+  },
+  {
+   "step": "ctor LCD driver ids 0xb1,0xb2,0xb3,0xe2",
+   "entry": "0x1069f58e",
+   "status": "halt",
+   "insns": 44,
+   "ret": "0xc006d598",
+   "secs": 0.0
+  },
+  {
+   "step": "init LCD driver ids 0xb1,0xb2,0xb3,0xe2",
+   "entry": "0x1069f2d8",
+   "status": "halt",
+   "insns": 666,
+   "ret": 1,
+   "secs": 0.003
+  },
+  {
+   "step": "ctor display state id 0xe8",
+   "entry": "0x10621b0e",
+   "status": "halt",
+   "insns": 26,
+   "ret": "0xc006c710",
+   "secs": 0.0
+  },
+  {
+   "step": "init display state id 0xe8",
+   "entry": "0x10621852",
+   "status": "halt",
+   "insns": 937,
+   "ret": 1,
+   "secs": 0.004
+  },
+  {
+   "step": "getter 0xc005ccb0",
+   "entry": "0x104b00d2",
+   "status": "halt",
+   "insns": 44,
+   "ret": "0xc005ccb0",
+   "secs": 0.0
+  },
+  {
+   "step": "holder-init 0xc005ccb0",
+   "entry": "0x104b0104",
+   "status": "halt",
+   "insns": 2303,
+   "ret": 1,
+   "secs": 0.01
+  },
+  {
+   "step": "getter 0xc005c284",
+   "entry": "0x1048efd8",
+   "status": "halt",
+   "insns": 94,
+   "ret": "0xc005c284",
+   "secs": 0.0
+  },
+  {
+   "step": "holder-init 0xc005c284",
+   "entry": "0x1048f00a",
+   "status": "halt",
+   "insns": "0x4394",
+   "ret": 1,
+   "secs": 0.078
+  },
+  {
+   "step": "getter 0xc005e164",
+   "entry": "0x10518f58",
+   "status": "halt",
+   "insns": 77,
+   "ret": "0xc005e164",
+   "secs": 0.0
+  },
+  {
+   "step": "holder-init 0xc005e164",
+   "entry": "0x10518f90",
+   "status": "halt",
+   "insns": "0x1b35",
+   "ret": 1,
+   "secs": 0.028
+  },
+  {
+   "step": "getter 0xc006c644",
+   "entry": "0x1061b592",
+   "status": "halt",
+   "insns": 46,
+   "ret": "0xc006c644",
+   "secs": 0.0
+  },
+  {
+   "step": "holder-init 0xc006c644",
+   "entry": "0x1061b5c4",
+   "status": "halt",
+   "insns": 1721,
+   "ret": 1,
+   "secs": 0.007
+  },
+  {
+   "step": "display slot1 (service lookups)",
+   "entry": "0x104a8b4c",
+   "status": "halt",
+   "insns": 424,
+   "ret": 1,
+   "secs": 0.002
+  },
+  {
+   "step": "display slot2 (bring-up + surfaces)",
+   "entry": "0x104a8c44",
+   "status": "halt",
+   "insns": "0x2a3f9",
+   "ret": 1,
+   "secs": 0.741
+  }
+ ],
+ "bring_up_secs": 7.12,
+ "registered_ids": 212,
+ "surfaces_after_bring_up": {
+  "184": {
+   "object": "0xc005cc10",
+   "current(+0x40)": 2,
+   "descriptors": [
+    {
+     "addr": "0xc005cc10",
+     "type": 0,
+     "fmt": "0x1000000",
+     "base": 0,
+     "width": 640,
+     "height": 480,
+     "vt": "0x107a0e84",
+     "vt2": "0x107a0e64"
+    },
+    {
+     "addr": "0xc005cc30",
+     "type": 3,
+     "fmt": 0,
+     "base": 0,
+     "width": 0,
+     "height": 0,
+     "vt": "0x107a0e84",
+     "vt2": "0x107a0e64"
+    }
+   ]
+  },
+  "188": {
+   "object": "0xc005cc50",
+   "current(+0x40)": 0,
+   "descriptors": [
+    {
+     "addr": "0xc005cc50",
+     "type": 2,
+     "fmt": "0x1000000",
+     "base": "0x70800",
+     "width": 640,
+     "height": 480,
+     "vt": "0x107a0e84",
+     "vt2": "0x107a0e64"
+    },
+    {
+     "addr": "0xc005cc70",
+     "type": 0,
+     "fmt": "0x106f1440",
+     "base": 0,
+     "width": "0x106f",
+     "height": "0x1440",
+     "vt": "0x106f1578",
+     "vt2": "0x106f1578"
+    }
+   ]
+  },
+  "192": {
+   "object": "0xc005cae0",
+   "current(+0x40)": "0xc005cae0",
+   "descriptors": [
+    {
+     "addr": "0xc005cae0",
+     "type": 0,
+     "fmt": "0x1000000",
+     "base": "0xbb800",
+     "width": 640,
+     "height": 480,
+     "vt": "0x107a0e84",
+     "vt2": "0x107a0e64"
+    },
+    {
+     "addr": "0xc005cb00",
+     "type": 0,
+     "fmt": "0x1000000",
+     "base": "0x12c000",
+     "width": 640,
+     "height": 480,
+     "vt": "0x107a0e84",
+     "vt2": "0x107a0e64"
+    }
+   ]
+  },
+  "196": {
+   "object": "0xc005cb2c",
+   "current(+0x40)": "0xc005cb2c",
+   "descriptors": [
+    {
+     "addr": "0xc005cb2c",
+     "type": 2,
+     "fmt": "0x1000000",
+     "base": "0x19c800",
+     "width": 640,
+     "height": 480,
+     "vt": "0x107a0e84",
+     "vt2": "0x107a0e64"
+    },
+    {
+     "addr": "0xc005cb4c",
+     "type": 2,
+     "fmt": "0x1000000",
+     "base": "0x1e7800",
+     "width": 640,
+     "height": 480,
+     "vt": "0x107a0e84",
+     "vt2": "0x107a0e64"
+    }
+   ]
+  }
+ },
+ "osd_surface_base": "0x19c800",
+ "pitch": 720,
+ "height": 480,
+ "observer_calls": {
+  "0x106212a8": {
+   "target": "0x106a9fc2",
+   "count": 2
+  },
+  "0x10621268": {
+   "target": "0x10620d1c",
+   "count": 1
+  }
+ },
+ "data_image": {
+  "rom": [
+   "0x1000ac00",
+   "0x1000f800"
+  ],
+  "delta": "0xafff9988",
+  "bytes": "0x4c00"
+ },
+ "lut": {
+  "0x40040400": {
+   "entries": 256,
+   "writer_pcs": [
+    "0x1061f14c",
+    "0x1061f164",
+    "0x1061f17a",
+    "0x1061f18c",
+    "0x1061f19e",
+    "0x1069b2b2",
+    "0x1069b2ca",
+    "0x1069b2e0",
+    "0x1069b2f2",
+    "0x1069b304",
+    "0x1069e146",
+    "0x1069e15e",
+    "0x1069e174",
+    "0x1069e186",
+    "0x1069e198"
+   ],
+   "used_by_menu": {
+    "0": {
+     "reg": "0x7008080",
+     "rgba": [
+      0,
+      0,
+      0,
+      255
+     ]
+    },
+    "127": {
+     "reg": "0x69d4ea",
+     "rgba": [
+      254,
+      0,
+      254,
+      0
+     ]
+    },
+    "143": {
+     "reg": "0x74c54ff",
+     "rgba": [
+      254,
+      0,
+      0,
+      255
+     ]
+    },
+    "162": {
+     "reg": "0x70ebf75",
+     "rgba": [
+      0,
+      0,
+      126,
+      255
+     ]
+    },
+    "255": {
+     "reg": "0x7ff7f80",
+     "rgba": [
+      255,
+      255,
+      253,
+      255
+     ]
+    }
+   }
+  },
+  "0x40040c00": {
+   "entries": 256,
+   "writer_pcs": [
+    "0x1061f14c",
+    "0x1061f164",
+    "0x1061f17a",
+    "0x1061f18c",
+    "0x1061f19e",
+    "0x1069b2b2",
+    "0x1069b2ca",
+    "0x1069b2e0",
+    "0x1069b2f2",
+    "0x1069b304",
+    "0x1069e146",
+    "0x1069e15e",
+    "0x1069e174",
+    "0x1069e186",
+    "0x1069e198"
+   ],
+   "used_by_menu": {
+    "0": {
+     "reg": "0x7008080",
+     "rgba": [
+      0,
+      0,
+      0,
+      255
+     ]
+    },
+    "127": {
+     "reg": "0x69d4ea",
+     "rgba": [
+      254,
+      0,
+      254,
+      0
+     ]
+    },
+    "143": {
+     "reg": "0x74c54ff",
+     "rgba": [
+      254,
+      0,
+      0,
+      255
+     ]
+    },
+    "162": {
+     "reg": "0x70ebf75",
+     "rgba": [
+      0,
+      0,
+      126,
+      255
+     ]
+    },
+    "255": {
+     "reg": "0x7ff7f80",
+     "rgba": [
+      255,
+      255,
+      253,
+      255
+     ]
+    }
+   }
+  },
+  "0x40050400": {
+   "entries": 256,
+   "writer_pcs": [
+    "0x1061f14c",
+    "0x1061f164",
+    "0x1061f17a",
+    "0x1061f18c",
+    "0x1061f19e",
+    "0x1069b2b2",
+    "0x1069b2ca",
+    "0x1069b2e0",
+    "0x1069b2f2",
+    "0x1069b304",
+    "0x1069e146",
+    "0x1069e15e",
+    "0x1069e174",
+    "0x1069e186",
+    "0x1069e198"
+   ],
+   "used_by_menu": {
+    "0": {
+     "reg": "0x7008080",
+     "rgba": [
+      0,
+      0,
+      0,
+      255
+     ]
+    },
+    "127": {
+     "reg": "0x69d4ea",
+     "rgba": [
+      254,
+      0,
+      254,
+      0
+     ]
+    },
+    "143": {
+     "reg": "0x74c54ff",
+     "rgba": [
+      254,
+      0,
+      0,
+      255
+     ]
+    },
+    "162": {
+     "reg": "0x70ebf75",
+     "rgba": [
+      0,
+      0,
+      126,
+      255
+     ]
+    },
+    "255": {
+     "reg": "0x7ff7f80",
+     "rgba": [
+      255,
+      255,
+      253,
+      255
+     ]
+    }
+   }
+  }
+ },
+ "io_reads_top": [
+  [
+   "0x5ae",
+   "0x1067d174",
+   492
+  ],
+  [
+   "0x5ae",
+   "0x1067d1b2",
+   431
+  ],
+  [
+   "0xa2",
+   "0x10685418",
+   427
+  ],
+  [
+   "0x5a4",
+   "0x1067d1b2",
+   108
+  ],
+  [
+   "0x5a4",
+   "0x1067d174",
+   107
+  ],
+  [
+   "0x1c",
+   "0x101f5004",
+   41
+  ],
+  [
+   "0x0",
+   "0x106ee1fa",
+   27
+  ],
+  [
+   "0x5af",
+   "0x1067d1b2",
+   24
+  ],
+  [
+   "0x5c00309a",
+   "0x10684412",
+   15
+  ],
+  [
+   "0x40040828",
+   "0x1069edbc",
+   13
+  ],
+  [
+   "0x40040028",
+   "0x1069cd3c",
+   13
+  ],
+  [
+   "0xa1",
+   "0x106851c4",
+   12
+  ]
+ ],
+ "frames": {
+  "devmenu1_initial": {
+   "name": "devmenu1_initial",
+   "base": "0x19c800",
+   "size": "0x54600",
+   "width": 720,
+   "height": 480,
+   "pitch": 720,
+   "pixel_format": "8bpp index/OSD (LUT unknown)",
+   "sha256": "050d05ba57fcdc0f0b1ae9b9d9ec0a88ade10106253c5957329dd3ef62d35377",
+   "nonzero": "0x2df8f",
+   "distinct_values": [
+    0,
+    127,
+    143,
+    162,
+    255
+   ],
+   "firmware_writes": "0x39600",
+   "writer_pcs": [
+    "0x104837da",
+    "0x104837ea",
+    "0x104837f6",
+    "0x10483800",
+    "0x10483810",
+    "0x1048381c",
+    "0x10483828",
+    "0x10483832",
+    "0x10483842",
+    "0x10483852",
+    "0x1048385c",
+    "0x10483866"
+   ],
+   "dirty_bbox": [
+    24,
+    48,
+    599,
+    479
+   ],
+   "host_writes": 0,
+   "export_secs": 0.04,
+   "after": "SHOW halt 2481127 insns"
+  },
+  "devmenu1_idle": {
+   "name": "devmenu1_idle",
+   "base": "0x19c800",
+   "size": "0x54600",
+   "width": 720,
+   "height": 480,
+   "pitch": 720,
+   "pixel_format": "8bpp index/OSD (LUT unknown)",
+   "sha256": "050d05ba57fcdc0f0b1ae9b9d9ec0a88ade10106253c5957329dd3ef62d35377",
+   "nonzero": "0x2df8f",
+   "distinct_values": [
+    0,
+    127,
+    143,
+    162,
+    255
+   ],
+   "firmware_writes": 0,
+   "writer_pcs": [],
+   "dirty_bbox": null,
+   "host_writes": 0,
+   "export_secs": 0.041,
+   "after": "idle halt 709 insns"
+  },
+  "devmenu1_down": {
+   "name": "devmenu1_down",
+   "base": "0x19c800",
+   "size": "0x54600",
+   "width": 720,
+   "height": 480,
+   "pitch": 720,
+   "pixel_format": "8bpp index/OSD (LUT unknown)",
+   "sha256": "64ce00ffa3c69aade293a30b0a9dffb69fffc26984afce5a1b7c0dc4da53eb2c",
+   "nonzero": "0x2df8f",
+   "distinct_values": [
+    0,
+    127,
+    143,
+    162,
+    255
+   ],
+   "firmware_writes": "0x39600",
+   "writer_pcs": [
+    "0x104837da",
+    "0x104837ea",
+    "0x104837f6",
+    "0x10483800",
+    "0x10483810",
+    "0x1048381c",
+    "0x10483828",
+    "0x10483832",
+    "0x10483842",
+    "0x10483852",
+    "0x1048385c",
+    "0x10483866"
+   ],
+   "dirty_bbox": [
+    24,
+    48,
+    599,
+    479
+   ],
+   "host_writes": 0,
+   "export_secs": 0.042,
+   "after": "DOWN halt sel=3"
+  },
+  "devmenu2": {
+   "name": "devmenu2",
+   "base": "0x19c800",
+   "size": "0x54600",
+   "width": 720,
+   "height": 480,
+   "pitch": 720,
+   "pixel_format": "8bpp index/OSD (LUT unknown)",
+   "sha256": "6e11801e988acb983466186744997c21e95848a38309c9e207f2dc328ab4f644",
+   "nonzero": "0x2f83a",
+   "distinct_values": [
+    0,
+    127,
+    143,
+    162,
+    255
+   ],
+   "firmware_writes": "0x14ac00",
+   "writer_pcs": [
+    "0x104837da",
+    "0x104837ea",
+    "0x104837f6",
+    "0x10483800",
+    "0x10483810",
+    "0x1048381c",
+    "0x10483828",
+    "0x10483832",
+    "0x10483842",
+    "0x10483852",
+    "0x1048385c",
+    "0x10483866"
+   ],
+   "dirty_bbox": [
+    24,
+    48,
+    599,
+    479
+   ],
+   "host_writes": 0,
+   "export_secs": 0.04,
+   "after": "DOWN at boundary: transition verified=True []"
+  },
+  "devmenu1_return": {
+   "name": "devmenu1_return",
+   "base": "0x19c800",
+   "size": "0x54600",
+   "width": 720,
+   "height": 480,
+   "pitch": 720,
+   "pixel_format": "8bpp index/OSD (LUT unknown)",
+   "sha256": "f9aa1e200916e345585f8e62dec572bb8c7056b0194d0bd8078ff758c3d14ab7",
+   "nonzero": "0x2df8f",
+   "distinct_values": [
+    0,
+    127,
+    143,
+    162,
+    255
+   ],
+   "firmware_writes": "0x39600",
+   "writer_pcs": [
+    "0x104837da",
+    "0x104837ea",
+    "0x104837f6",
+    "0x10483800",
+    "0x10483810",
+    "0x1048381c",
+    "0x10483828",
+    "0x10483832",
+    "0x10483842",
+    "0x10483852",
+    "0x1048385c",
+    "0x10483866"
+   ],
+   "dirty_bbox": [
+    24,
+    48,
+    599,
+    479
+   ],
+   "host_writes": 0,
+   "export_secs": 0.041,
+   "after": "UP at top: transition verified=True [] sel=8"
+  },
+  "devmenu1_reopen": {
+   "name": "devmenu1_reopen",
+   "base": "0x19c800",
+   "size": "0x54600",
+   "width": 720,
+   "height": 480,
+   "pitch": 720,
+   "pixel_format": "8bpp index/OSD (LUT unknown)",
+   "sha256": "f9aa1e200916e345585f8e62dec572bb8c7056b0194d0bd8078ff758c3d14ab7",
+   "nonzero": "0x2df8f",
+   "distinct_values": [
+    0,
+    127,
+    143,
+    162,
+    255
+   ],
+   "firmware_writes": "0x39600",
+   "writer_pcs": [
+    "0x104837da",
+    "0x104837ea",
+    "0x104837f6",
+    "0x10483800",
+    "0x10483810",
+    "0x1048381c",
+    "0x10483828",
+    "0x10483832",
+    "0x10483842",
+    "0x10483852",
+    "0x1048385c",
+    "0x10483866"
+   ],
+   "dirty_bbox": [
+    24,
+    48,
+    599,
+    479
+   ],
+   "host_writes": 0,
+   "export_secs": 0.041,
+   "after": "MENU close (active=0:True) then SHOW halt"
+  }
+ },
+ "frame_order": [
+  "devmenu1_initial",
+  "devmenu1_idle",
+  "devmenu1_down",
+  "devmenu2",
+  "devmenu1_return",
+  "devmenu1_reopen"
+ ],
+ "diffs": {
+  "devmenu1_initial vs devmenu1_idle": {
+   "changed_bytes": 0,
+   "bbox": null
+  },
+  "devmenu1_initial vs devmenu1_down": {
+   "changed_bytes": "0x8748",
+   "bbox": [
+    26,
+    96,
+    599,
+    191
+   ]
+  },
+  "devmenu1_initial vs devmenu2": {
+   "changed_bytes": "0x10b45",
+   "bbox": [
+    26,
+    50,
+    599,
+    431
+   ]
+  },
+  "devmenu1_initial vs devmenu1_return": {
+   "changed_bytes": "0x8e6a",
+   "bbox": [
+    26,
+    96,
+    599,
+    431
+   ]
+  },
+  "devmenu1_down vs devmenu1_return": {
+   "changed_bytes": "0x87ae",
+   "bbox": [
+    26,
+    144,
+    599,
+    431
+   ]
+  },
+  "devmenu1_return vs devmenu1_reopen": {
+   "changed_bytes": 0,
+   "bbox": null
+  }
+ },
+ "timings": [
+  [
+   "create session",
+   0.02
+  ],
+  [
+   "SHOW (DevMenu1 onOpen + draw)",
+   9.81
+  ],
+  [
+   "idle event",
+   0.0
+  ],
+  [
+   "DOWN (redraw)",
+   8.93
+  ],
+  [
+   "page transition DevMenu1->page2",
+   6.81
+  ],
+  [
+   "page transition page2->DevMenu1",
+   8.97
+  ]
+ ],
+ "total_secs": 97.6
+}

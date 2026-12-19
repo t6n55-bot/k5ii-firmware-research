@@ -1,0 +1,12 @@
+# K5II — Ranked research backlog after M51
+
+Re-evaluated after M51 (`K5II_M51_REPORT.md`): the power-off sequence is complete and writes no device; the settings block is
+re-initialised from the ROM defaults at every boot of the emulated camera, so a retained block does not survive yet.
+
+| rank | item | why | first step | evidence to date |
+|---|---|---|---|---|
+| 1 | **The boot-time settings reset and the power-on cause**: the boot task copies the ROM default block `0x10004000` over `0xc005a790` (`0x104895bc`, 0.8 M) before the startup classification; find its condition (the power-on cause from the sub-CPU report 0x58 — absent in the model — the backup object's header, or the validity test that today runs on the ROM image) and, with the right cause, boot with the retained block: the emulated power cycle | settings persistence (RAM retention) and the end of the first-start branch without the host marker step | the boot function trace around 0.8 M (task 1); `P3NTAX_POWERON_CAUSE` sweep with the retained block | §38 |
+| 2 | **The 0x46 report's dial fields**: the record builder's second half (`0x104b7f40..0x104b8300`) turns the unpacked block, ROM tables `0x1077c068/70/88`, `0x1077bf58` and the three-record history into record bytes 12–16; locate the dial counts (block offsets outside 1–24) and drive a numeric editor with them | the inputs the pad cannot give | data flow of the second half; one-byte sweeps of block offsets 25–90 with the Date editor open | §36–§38 |
+| 3 | **The sub-CPU's real replies**: message 0x45 / 0x50 contents, the 26-byte status words the firmware stores, the 0x70 reply (48 bytes) — from the sub-CPU firmware image in the update file (static), to replace the all-zero RECONSTRUCTED payloads | fidelity of every round trip (M24–M26's "waits forever" family is closed, the contents are not) | the sub-CPU image's command dispatcher | §37, related-work memory |
+| 4 | **The playback side**: the playback button (lever pins GPIO 0x5a3 / which key) and the playback menu from the firmware's own path | the session without host steps | keys 0x2c..0x2e; the controller's class-2 builder | §26, §32 |
+| 5 | Carried over: the settings mapper's third id range (`0x1b8` × 5 blocks from +0x468), A0's present handler, the first card write, the remaining key codes, the font-job selector, display-controller semantics, the city editor's redraw timer | — | — | §25–§38 |

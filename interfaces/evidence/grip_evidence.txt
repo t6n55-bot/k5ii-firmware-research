@@ -1,0 +1,157 @@
+================================================================================
+GRIP CONNECTOR (D-BG4) — RAW STATIC-ANALYSIS EVIDENCE
+Pentax K-5 II v1.04, k5ii.rom (deobfuscated). Offline. runtime = fileoffset + 0x10000000.
+All commands run from interfaces-branch/tools/.
+================================================================================
+
+--------------------------------------------------------------------------------
+[0] STRING INVENTORY — every literal containing "GRIP" (case-insensitive)
+--------------------------------------------------------------------------------
+$ grep -inwE "GRIP|grip|Grip" evidence/all_strings.txt
+  0x1078aec4  [STATE LEVEL GRIP]
+  0x1078af00  [GRIP NO LOAD A/D]
+  0x1078af14  [GRIP LOAD A/D]
+
+=> The ONLY three "GRIP" strings in the entire image are battery-related.
+   No string for grip shutter / dial / e-dial / AF / AE-L / green / detect / D-BG.
+
+Broader control-term sweep (grep for key/switch/dial/port/gpio/front/rear/AFL/AEL):
+  0x1077ded4  SetCpuSwitchInformationData Assert
+  0x1077bc10  SetBatteryCheckInformationData Assert
+  0x10797ff0  15 : CPU Port1        (factory test menu item)
+  0x10798000  16 : CPU Port2        (factory test menu item)
+  0x10797f0c  COMMAND: %02X HEX
+  0x1078af84  [SWS-SWR Time]        (single shutter SW1/SW2 pair; SR section)
+  0x1079f758  SWITCH_TEST / 0x1079ff20 SWITCH TEST  (single factory test item)
+  0x107801c8  LV_DEBUG_SW
+  0x1077b8c4  CPUCOM ERROR Out = Code:%08x, Cmd:%02x, Size:%d
+  0x1077b8f8  CPUCOM ERROR In = Cmd:%02x, Size:%d
+  0x1077b920  CPUCOM ERROR Current Protocol = %d
+  0x1077b944  CPUCOM ERROR Out Data = %x
+  0x1077b960  CPUCOM ERROR In Data = %x
+No "attach/present/insert/D-BG/BG4/holder" strings exist (grep returned none relevant).
+
+--------------------------------------------------------------------------------
+[1] BATT-INFO DEBUG DUMP — proves grip battery labels and their accessors
+    Routine 0x104fde80-0x104fe060 ("--- <BATT INFO> ---" @0x1078ae90)
+--------------------------------------------------------------------------------
+Label string @  printed via accessor (selector in r5)   field
+  [KIND]            0x1078aea8  0x10492f90  sel 0        battery KIND (byte)
+  [STATE LEVEL BODY]0x1078aeb0  0x10492fae  sel 3        body state level (byte)
+  [STATE LEVEL GRIP]0x1078aec4  0x10492fcc  sel 2        grip state level (byte)
+  [BODY NO LOAD A/D]0x1078aed8  0x10492fea  sel 4        body no-load A/D (uhalf)
+  [BODY LOAD A/D]   0x1078aeec  0x10493008  sel 5        body load A/D (uhalf)
+  [GRIP NO LOAD A/D]0x1078af00  0x10493026  sel 8        grip no-load A/D (uhalf)
+  [GRIP LOAD A/D]   0x1078af14  0x10493044  sel 9        grip load A/D (uhalf)
+
+$ python3 xref.py 0x1078aec4 0x1078af00 0x1078af14
+  refs to 0x1078aec4 : 0x104fdf2e  ldi:32 -> r5   (only the dump routine)
+  refs to 0x1078af00 : 0x104fdfd6  ldi:32 -> r5
+  refs to 0x1078af14 : 0x104fe00e  ldi:32 -> r5
+
+Nearby BATT section labels ($ python3 grange.py 0x1078ae80 0x1078af60):
+  0x1078ae90 --- <BATT INFO> ---   0x1078aea8 [KIND]
+  0x1078aeb0 [STATE LEVEL BODY]    0x1078aec4 [STATE LEVEL GRIP]
+  0x1078aed8 [BODY NO LOAD A/D]    0x1078aeec [BODY LOAD A/D]
+  0x1078af00 [GRIP NO LOAD A/D]    0x1078af14 [GRIP LOAD A/D]
+
+--------------------------------------------------------------------------------
+[2] ACCESSOR FAMILY 0x10492f90..0x10493060 — identical C++ virtual-call thunks
+    (dump: python3 dis.py 0x10492f90 0x10493062)
+--------------------------------------------------------------------------------
+Each accessor (example 0x10492fcc = STATE LEVEL GRIP, sel 2):
+  1781  st dr1,@-r15
+  044c  ld @r4,r12          ; r12 = *this        (vtable pointer at obj+0)
+  c100  ldi:8 #0x10,r0
+  a20c  addn r0,r12         ; r12 = vtable + 0x10
+  05c0  lduh @r12,r0        ; r0  = halfword thunk-adjust at vtable+0x10
+  c04d  ldi:8 #0x4,r13
+  97a0  extsh r0            ; sign-extend (multiple-inheritance thunk)
+  a240  addn r4,r0          ; adjusted this
+  00cc  ld @(r13,r12),r12   ; r12 = fn ptr at vtable+0x14
+  8b04  mov r0,r4
+  9f1c  call:d @r12
+  c025  ldi:8 #0x2,r5       ; SELECTOR (varies per accessor: 0,3,2,4,5,8,9)
+  0781  ld @r15+,dr1
+  9794  extub r4            ; sel 0/2/3 return BYTE (extub)
+  9720  ret                 ; sel 4/5/8/9 return UHALF (extuh)  <-- A/D = 16-bit
+
+=> Grip battery A/D (sel 8/9) are 16-bit unsigned values (ADC results).
+   KIND / STATE LEVEL (sel 0/2/3) are bytes.
+
+--------------------------------------------------------------------------------
+[3] KIND SELECTS ACTIVE BATTERY — wrapper functions 0x10493062..0x10493144
+    (dump: python3 dis.py 0x10493062 0x10493160)
+--------------------------------------------------------------------------------
+Pattern (function 0x10493062 shown):
+  call 0x10492f90 (KIND, sel 0) -> r4
+  cmp #2,r4 ; beq -> call 0x10492fae (STATE LEVEL BODY, sel 3)
+  cmp #3,r4 ; beq -> call 0x10492fcc (STATE LEVEL GRIP, sel 2)
+Two more wrappers do the same for NO-LOAD A/D (sel 4 vs 8) and LOAD A/D (sel 5 vs 9).
+=> KIND == 2  => active/"VALID" battery is BODY
+   KIND == 3  => active/"VALID" battery is GRIP
+This is exactly the "VALID" battery dump strings @0x10710fe8-0x10711080:
+  VALID STATE %x / VALID AD NOLOAD %04X / VALID AD LOAD %04X / KIND %x /
+  BODY STATE %x / BODY AD NOLOAD %04X / BODY AD LOAD %04X
+Singleton lazy-init of the info object: 0x10493146 gates on SDRAM flag 0xc005c42c,
+  object storage at 0xc005c2f4 (SDRAM, not MMIO).
+
+--------------------------------------------------------------------------------
+[4] SWITCH + BATTERY DATA ARE OBJECT/EVENT DRIVEN (no raw MMIO in reachable code)
+--------------------------------------------------------------------------------
+SetCpuSwitchInformationData path (Assert str 0x1077ded4, ref 0x1049561c):
+  producer/queue at 0x104955f4 (dump 0x104955c0-0x10495640): pushes into a ring
+  (index update: addn #1; and #1,r9; lsl #15; or; st  -> valid-bit + wrap). Consumed
+  by dispatcher 0x10495340.. which switch()es and calls handlers
+  0x10495834 / 0x10495b82 / 0x10495a74 / 0x10495d44 / 0x104955f4, each preceded by
+  call 0x1049f358 (an obj+0x10 field getter). Handlers emit notifications by calling
+  message senders 0x101f3a00 / 0x101f3a40 with IDs 0x01020001 / 0x01020002.
+
+SetBatteryCheckInformationData path (Assert str 0x1077bc10, ref 0x10492ce6):
+  producer 0x10492b4a.. reads a small table @0x1077babc, calls setter 0x10492cc0
+  (same ring/valid-bit push), then emits msg 0x01020002 via 0x101f3a00.
+
+0x101f3a00 / 0x101f3a40 (dumps shown): both are C++ virtual dispatch
+  (ld @obj; +0x10 lduh thunk; +0x14 fn ptr; call) — a software event bus, NOT a
+  hardware register poke.
+
+0x1049f358 : returns obj field @+0x10 (ret:d ; ld @(r13=0x10,r4),r4). Pure struct access.
+
+--------------------------------------------------------------------------------
+[5] CPUCOM — internal bidirectional inter-CPU command/response protocol
+    (strings 0x1077b8c4-0x1077b960; error handler 0x10491ce0-0x10491da0)
+--------------------------------------------------------------------------------
+  "CPUCOM ERROR Out = Code:%08x, Cmd:%02x, Size:%d"
+  "CPUCOM ERROR In  = Cmd:%02x, Size:%d"
+  "CPUCOM ERROR Current Protocol = %d"
+  "CPUCOM ERROR Out Data = %x" / "In Data = %x"
+=> A framed, bidirectional protocol: direction (In/Out), Cmd byte, Size, Code,
+   and a "Current Protocol" selector. This is the transport that carries CpuSwitch
+   and BatteryCheck information from a sub/sequence CPU to the main FR SoC.
+   Error path 0x10491ce0.. is OO/framework code; no 0x40xxxxxx MMIO literal here.
+   (The physical UART/SIO register of the CPUCOM link was not resolved from these
+    strings within reachable main-CPU code.)
+
+--------------------------------------------------------------------------------
+[6] FACTORY "CPU Port1/Port2" TEST reads a CACHED port image, not raw MMIO
+--------------------------------------------------------------------------------
+Menu labels 0x10797ff0 "15 : CPU Port1", 0x10798000 "16 : CPU Port2" are rendered by
+  0x105d3296 / 0x105d32f0 (dump 0x105d3260-0x105d3360) — display only.
+Port-test action handler region 0x105d2400-0x105d2600 (grep for 0x40/0xc0 MMIO):
+  NO 0x40xxxxxx immediate anywhere; port value fetched via call-based accessors and
+  formatted with "COMMAND: %02X HEX" (0x10797f0c, ref 0x105d2478).
+Wider scan 0x105d0000-0x105d2e00 for 0x400x/0x401x reads: NONE.
+=> Even the factory switch/port test displays raw port bits obtained through the same
+   object framework; switches (body + any grip-paralleled lines) appear only as
+   anonymous port-bit words. No switch is named; no grip variant exists.
+
+--------------------------------------------------------------------------------
+[7] MESSAGE-ID FANOUT (context only)
+--------------------------------------------------------------------------------
+$ python3 xref.py 0x01020001 0x01020002   -> dozens of refs across 0x101b..-0x101d..
+  (the event/observer registration tables of the main-CPU task graph). Confirms
+  0x0102xxxx are software event IDs broadcast on the bus, not hardware addresses.
+
+================================================================================
+END RAW EVIDENCE
+================================================================================

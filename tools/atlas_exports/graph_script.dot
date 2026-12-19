@@ -1,0 +1,25 @@
+digraph script {
+  node [shape=box,fontsize=9]; rankdir=LR;
+  n10609468 [label="autorun_load\n0x10609468", style=filled, fillcolor=lightyellow];
+  n10609522 [label="autorun_dispatch (25 commands)\n0x10609522", style=filled, fillcolor=lightyellow];
+  n10609632 [label="autorun_PAUSE\n0x10609632", style=filled, fillcolor=lightyellow];
+  n106096a0 [label="autorun_WAIT\n0x106096a0", style=filled, fillcolor=lightyellow];
+  n10609700 [label="autorun_PRINT\n0x10609700", style=filled, fillcolor=lightyellow];
+  n1060975e [label="autorun_dollar_cmd\n0x1060975e", style=filled, fillcolor=lightyellow];
+  n10609770 [label="autorun_percent_assign\n0x10609770", style=filled, fillcolor=lightyellow];
+  n10609f60 [label="autorun_read_file_to_buffer\n0x10609f60", style=filled, fillcolor=lightyellow];
+  n1060b03a [label="autorun_dollar_request_builder\n0x1060b03a", style=filled, fillcolor=lightyellow];
+  n1060f300 [label="service_cmd_screen_ctor\n0x1060f300", style=filled, fillcolor=lightyellow];
+  n1060f4d8 [label="service_cmd_screen_open (SHOW mode 1)\n0x1060f4d8", style=filled, fillcolor=lightyellow];
+  n1060f50a [label="service_cmd_handler (slot0)\n0x1060f50a", style=filled, fillcolor=lightyellow];
+  n1060f56e [label="service_cmd_onOpen (slot1)\n0x1060f56e", style=filled, fillcolor=lightyellow];
+  n1060f5b6 [label="service_cmd_onClose (slot2)\n0x1060f5b6", style=filled, fillcolor=lightyellow];
+  n1060f704 [label="service_cmd_task_body (slot5)\n0x1060f704", style=filled, fillcolor=lightyellow];
+  n1060f75a [label="script_reader\n0x1060f75a", style=filled, fillcolor=lightyellow];
+  n1060f9aa [label="script_cascade (strcmp against 56 names)\n0x1060f9aa", style=filled, fillcolor=lightyellow];
+  n1060fe94 [label="script_dispatch_OPEN_DEBUG_MENU\n0x1060fe94", style=filled, fillcolor=lightyellow];
+  n10610068 [label="script_executor(ctx, req)\n0x10610068", style=filled, fillcolor=lightyellow];
+  n10616c34 [label="line_reader (CR-terminated)\n0x10616c34", style=filled, fillcolor=lightyellow];
+  n1060a10c [label="0x1060a10c\n0x1060a10c", color=gray];
+  n10609468 -> n1060a10c;
+}

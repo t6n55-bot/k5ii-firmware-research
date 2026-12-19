@@ -1,0 +1,167 @@
+================================================================================
+RAW EVIDENCE — PC-sync terminal / remote-release / IR / accessory-test contacts
+Pentax K-5 II v1.04 firmware (k5ii.rom, offline static analysis, FR CPU)
+Runtime = fileoffset + 0x10000000. All addresses runtime unless noted.
+Author scope: PC-sync, remote/cable release, IR remote, other exposed test/accessory
+contacts. Excludes USB, battery grip, hot shoe, and the AUTORUN problem.
+================================================================================
+
+Keep this file RAW (commands + output). Conclusions live in
+findings/pcsync_remote_findings.md.
+
+--------------------------------------------------------------------------------
+[1] STRING SWEEP OF evidence/all_strings.txt (case-insensitive)
+--------------------------------------------------------------------------------
+Command form: grep -inE -- "<kw>" evidence/all_strings.txt
+
+sync / SYNC / xsync / x-sync :
+  ONLY:
+    0x107ba860  [Vsync time us]
+    0x107ba874  [Hsync time us]
+  --> DISPLAY/VIDEO sync timing (per task disambiguation). NO PC flash-sync string.
+  No "xsync", "x-sync", "X flash", "Xsw", "X_SYNC", "XSYNC".
+
+remote / remo / Rmt / RMT / IRRC / RC / remocon / receiver / wireless :
+  No "remote", "remocon", "receiver".
+  "remo" matches only 0x10783a30 "[Mode] ExposureMode" (substring false hit).
+  "RC"/"Rmt"/"RMT" matches only high-address binary/compressed-region noise
+    (0x10a8xxxx region: "RmTU", "bi}Rc$") — not code strings.
+  wireless: ONLY 0x107a0bc4 " WIRELESS CH: %6d"  (see [5] — flash P-TTL channel)
+
+cable / CS-205 / CS205 / "PC term" / "PC SYNC" / PCSYNC / 2.5mm / corded / wired :
+  NONE. "Wire" matches only the WIRELESS CH string.
+
+IR / infrared / IrDA / photo(diode) :
+  No standalone "IR"/"infrared"/"IrDA".
+  "photo" matches only 0x10783c04 "[P-Line] ESensorMode / LvPreview / AvPhotometry".
+
+release :
+  0x10780204  ENABLE_RELEASE_LAP_TIME_DISPLAY   (debug flag)
+  0x1078029c  ENABLE_DUMMY_RELEASE              (debug flag)
+  0x1078af28  --- <RELEASE COUNT> ---
+  0x1079f780  RELEASE_AGING
+  0x1079ff38  RELEASE AGING   <MAN >
+  0x1079ff50  RELEASE AGING   <AUTO>
+  0x107a0af8  RELEASE TIMES
+  0x1078c444  [BRB] ATTACHED BUF RELEASE ERROR  (buffer, unrelated)
+
+strobe / flash :
+  0x106fbdcc  STROBE ALL INFO
+  0x1077df78  SetStrobeInformationData Assert
+  0x1078ad58  --- <STROBE INFO> ---
+  0x1078adfc  --- <STROBE PRE-ACH RAMDUMP> ---
+  0x1078ae20  --- <STROBE PRE-BCH RAMDUMP> ---
+  0x10797fdc  14 : Flash Memory   (NAND self-test, not photoflash)
+  0x10798140  36 : FLASH INIT
+  --> "flash" here = NAND/flash memory OR flash-strobe control subsystem (hot shoe,
+      out of scope). No X-sync terminal string.
+
+jig / checker / tool / inspect / accessory / terminal / factory :
+  No "jig" (only binary noise), "checker", "inspect", "accessory", "terminal".
+  factory: 0x1079df80 "(CUsbDeviceProtocolFactory)"  (USB vendor protocol object)
+
+test (selected — factory BOARD TEST menu, see [3]) :
+  0x10797ef8 BOARD TEST START ; 0x10797f28 TEST START ; many "NN : <unit>" items.
+
+switch state debug (see [2]) :
+  0x10710a30  SW00- %02X  %02X  %02X  %02X  %02X  %02X  %02X
+  0x10710a60  SW07- %02X  %02X  %02X  %02X  %02X  %02X  %02X
+  0x10710a14  RLS  %5d(D)
+  0x1078c100  SW EX ENABLE      (image-sensor SW gain, NOT a switch input — see note)
+  0x1078c110  SW LEVEL
+
+NOTE: 0x1078c100/0x1078c110 ("SW EX ENABLE"/"SW LEVEL") sit inside an image-quality
+DPC/gain debug block (neighbors: "[Set Up Dpc]","HW ENABLE","Cis Proper Gain",
+"Bayer Boost"). "SW" there = software(-path) exposure/DPC, NOT a physical switch.
+Do not promote.
+
+--------------------------------------------------------------------------------
+[2] SWITCH-STATE DEBUG DUMP  (button/switch aggregation display)
+--------------------------------------------------------------------------------
+xref.py 0x10710a30 -> 0x10247cc4 (ldi:32 r5)  [only ref]
+
+dis.py 0x10247bc0 0x10247d40 (excerpt):
+  0x10247be0: 00a4   ld @(r13,r10),r4        ; r13=0x54  -> reads *(obj+0x54)
+  ...repeated pattern: ldub @(r14,-N),rX  (pulls 14 bytes SW00..SW13 from stack buf)
+  0x10247cc2: 9f85 10710a30  ldi:32 #0x10710a30,r5   ; "SW00- %02X..."
+  0x10247cf0: 9f85 10710a60  ldi:32 #0x10710a60,r5   ; "SW07- %02X..."
+  printf helper repeatedly = 0x106ee182 (call:d @r12)
+  string-copy/format helper = 0x104f8782 / 0x104f8864 / 0x104f893c / 0x104f8984
+Interpretation: this is a formatted DEBUG SCREEN that prints ~14 bytes of switch/port
+state copied from an object at +0x54 (object base in r10). It is a CONSUMER/printf,
+not the GPIO scanner. Source that fills obj+0x54 not traced (see findings unresolved).
+Adjacent line "RLS %5d(D)" (0x10710a14) = release counter debug.
+
+--------------------------------------------------------------------------------
+[3] FACTORY BOARD-TEST MENU  (service/jig test infrastructure)
+--------------------------------------------------------------------------------
+grange.py 0x10797e00 0x10798200 (menu item strings):
+  0x10797ef8 BOARD TEST START     0x10797f0c COMMAND: %02X HEX
+  0x10797f28 TEST START           0x10797f34 10 : RTC1
+  0x10797f84 11 : SD CARD         0x10797fa8 13 : SDRAM
+  0x10797fdc 14 : Flash Memory     0x10797ff0 15 : CPU Port1
+  0x10798000 16 : CPU Port2        0x10798010 17 : DPU In 1 ... 0x10798080 24 : DPU In 8
+  0x10798090 25 : AUDIO IC 1       0x107980a0 26 : AUDIO IC 2
+  0x107980b0 27 : DPU Out 1        0x107980c0 28 : DPU Out 2
+  0x107980d0 29 : DPU Analog       0x107980e0 30 : SRIC Out 1 ... 31 : SRIC Out 2
+  0x10798100 32 : SRIC In 1        0x10798110 33 : SRIC In 2
+  0x10798120 34 : AFE              0x1079812c 35 : O300 & SDLED
+  0x10798140 36 : FLASH INIT       0x10798150 37 : CPU ADJ INIT   0x10798164 38 : RTC2
+
+xref.py 0x10797ff0 ("15 : CPU Port1") -> 0x105d32aa (ldi:32 r7)
+
+dis.py 0x105d3260 0x105d3320 (CPU Port1/Port2 test emit):
+  0x105d329c: ... ldi:8 #0x14,r11 ; ldi:8 #0x7f,r10 ; ldi:32 #0x10797ff0,r7("CPU Port1")
+              stores id=0x14, mask/param=0x7f, str ptr; call:d 0x105d26ec ; call 0x105d2e6e
+  0x105d32f0: ... same with ldi:32 #0x10798000,r7 ("CPU Port2")
+  => test descriptor {id, 0x7f(=7 bits), name}. mask 0x7f suggests 7 port bits tested.
+
+dis.py 0x105d26ec 0x105d2760 (report/emit helper):
+  reads object via 0x104ac144 (returns base), fields at +0x58, +0xc, +0xe;
+  formats into report buffer with string 0x10797f24; workers 0x1061b89a, 0x10483512.
+  --> RESULT-REPORTING layer; no MMIO 0x40xxxxxx immediate in this window.
+  grep of dis.py 0x105d3320 0x105d3420 for 0x40xxxxxx: NO hits (no direct GPIO imm here).
+Interpretation: manufacturing/service test executor. "CPU Port1/2" exercises internal
+CPU GPIO port bits (7-bit) for board continuity. Reached over the vendor/debug USB
+protocol (see [4]) — transport is OUT OF SCOPE for this branch. Whether any tested
+port maps to an EXTERNALLY exposed accessory contact is not shown by these strings.
+
+--------------------------------------------------------------------------------
+[4] TEST/DEBUG TRANSPORT (context only; USB is out of scope)
+--------------------------------------------------------------------------------
+  0x1079b098 PC DEBUG      0x1079b0a1 PC VENDOR      0x10710231 $ .PC VENDOR
+  0x1079df80 (CUsbDeviceProtocolFactory)
+  --> factory/service commands arrive over USB vendor protocol; drives BOARD TEST [3].
+
+--------------------------------------------------------------------------------
+[5] "WIRELESS CH" — CLARIFICATION (NOT a terminal / radio)
+--------------------------------------------------------------------------------
+  0x107a0bc4 " WIRELESS CH: %6d"
+  xref.py -> 0x10618b4a, 0x10618c12 (ldi:32 r0)  [flash-control code region]
+  --> P-TTL OPTICAL wireless FLASH channel index (1-4). Part of the strobe/flash
+      subsystem (hot shoe / built-in flash commander). NOT an externally exposed
+      electrical accessory contact. Excluded from interface set.
+
+--------------------------------------------------------------------------------
+[6] DEBUG ENABLE-FLAG TABLE (subsystem census; 0x1077fe00-0x10780600)
+--------------------------------------------------------------------------------
+All flags are imaging/exposure/sensor oriented. Release-relevant:
+  0x10780204 ENABLE_RELEASE_LAP_TIME_DISPLAY
+  0x1078029c ENABLE_DUMMY_RELEASE
+  0x10780558 ENABLE_SR_TRIGGER_26KHZ    (SR = shake reduction unit trigger, internal)
+NO flag mentions sync / PC term / remote / IR / cable / accessory.
+Absence of any such string across the whole table reinforces the negative result.
+
+--------------------------------------------------------------------------------
+[7] STROBE / FLASH CONTROL CODE (context; X-sync origin)
+--------------------------------------------------------------------------------
+xref.py 0x1078ad58 ("--- <STROBE INFO> ---") -> 0x104fd538
+dis.py 0x104fd500 0x104fd560: pure printf/dump sequence (calls 0x104fccc8, 0x104fcd5c,
+  0x104fcda4 with STROBE string ptrs). No MMIO immediate in window; this is a RAM-dump
+  of strobe state, not the X-sync fire path. The flash-fire (X-sync) trigger itself was
+  not located via strings (there is none); it is emitted by the exposure/shutter timing
+  engine as a hardware pulse. Not resolved to a specific 0x40xxxxxx register here.
+
+================================================================================
+END RAW EVIDENCE
+================================================================================

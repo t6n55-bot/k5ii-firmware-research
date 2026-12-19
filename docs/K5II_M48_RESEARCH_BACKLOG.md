@@ -1,0 +1,13 @@
+# K5II — Ranked research backlog after M47
+
+Re-evaluated after M47 (`K5II_M47_REPORT.md`): the firmware's menu reads out page by page at every base-register flip, the
+pad is named by the firmware itself, and OK opens and confirms an item's dialog, offline.
+
+| rank | item | why | first step | evidence to date |
+|---|---|---|---|---|
+| 1 | **Camera time during draws**: keys scheduled while a page is drawn pile up right after the present, and frame times are inflated — the idle fast-forward jumps to the next scripted key while tasks wait on device completions | key spacing and the 3-minute / 1-minute alarms are only trustworthy outside draws | give the device models a completion time (µs per transfer, RECONSTRUCTED) or hold the fast-forward while any transfer is armed; re-run `_m47c` and compare the record times with the script | §33 |
+| 2 | **The settings store**: find the writer that the dialog's OK runs (JPEG Quality ★★★ → ★★ changed the page and the shots counter 109 → 192) and the setting id table it uses; verify the value in the settings object | the offline, reversible path from a menu confirm to the RAM settings object (and whether anything is queued for flash) | write-watch on the settings object (M28 markers region) during `_m47g`'s confirm; the id-lookup `0x1048e632` callers | §33, §28 |
+| 3 | **More item kinds**: items that open sub-pages (AF Settings, Button Customization, Date Adjustment, World Time), toggles, numeric editors; what MENU does inside a dialog (cancel) | the editing paths of the menu | OK on each item of Rec 1, Rec 5, Set-up 1 in camera time; read the pages; keep away from Format / Pixel Mapping / Sensor Cleaning / Reset (destructive even on a virtual card — observe their dialogs at most, never confirm) | §33 |
+| 4 | **The return from the menu**: MENU closes the menu and nothing redraws (no session); find what redraws the status screen on the camera (the session? the manager's own 0xab path?) and whether MENU re-opens the menu from that state | a complete firmware-only shooting-mode loop | the class-2 transition after exit value 0; the status-screen mode 0x3000d trigger (M39 wake keys) after a close | §33, §25 |
+| 5 | **The playback side**: the playback button (lever pins GPIO 0x5a3 / which key) and the playback menu from the firmware's own path (the session appears only after a host request so far) | the session without host steps | keys 0x2c..0x2e; the controller's class-2 builder | §26, §32 |
+| 6 | Carried over: A0's present handler, the first card write, the remaining key codes, the font-job selector, display-controller semantics (`0x400400c2` bit 7, the per-frame words 0x1d1d / 0xe0e) | — | — | §25–§33 |

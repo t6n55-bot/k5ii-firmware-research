@@ -1,0 +1,31 @@
+{
+  "activation_entry": "0x106114f8",
+  "status": "halt",
+  "instructions": 1278,
+  "firmware_vtable_install": {
+    "addr": "0xc006c148+0x58",
+    "value": "0x1079fcf0"
+  },
+  "deferred_registration": {
+    "queue": "0xc00778cc",
+    "pushed_node": "0xc0006ebc",
+    "node_next": "0xc00055ac",
+    "mechanism": "open routine pushes node; later the walker 0x106f0b2e calls node+8(node+4, phase=2)"
+  },
+  "onOpen_caller": {
+    "function": "queue walker 0x106f0b2e",
+    "call": "node+8(node+4, 2)",
+    "onopen_slot": "vtable+0x14",
+    "called_during_open": false
+  },
+  "cached_handler": {
+    "during_open_routine": "NOT cached",
+    "during_ctor_onOpen_M11": "NOT cached",
+    "during_framework_activation": "UNTESTED (blocked on node boot-init)"
+  },
+  "blocker": {
+    "what": "deferred node 0xc0006ebc callback fields +4(obj)/+8(fn) are boot-initialised",
+    "evidence": "node referenced only at open-routine push 0x10611514; node+4/+8 = 0 after construction+push",
+    "consequence": "draining the queue calls @0 (runs away); cannot reach onOpen without modelling boot static-init"
+  }
+}

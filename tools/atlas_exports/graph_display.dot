@@ -1,0 +1,32 @@
+digraph display {
+  node [shape=box,fontsize=9]; rankdir=LR;
+  n102d2306 [label="display_present_b\n0x102d2306", style=filled, fillcolor=lightyellow];
+  n10348974 [label="display_present_a\n0x10348974", style=filled, fillcolor=lightyellow];
+  n1048e632 [label="theme_index_getter\n0x1048e632", style=filled, fillcolor=lightyellow];
+  n104a8b4c [label="display_slot1 (service lookups 0xb8,0xb2,0xb3,0xb1,0xe2,0xe8,0x29)\n0x104a8b4c", style=filled, fillcolor=lightyellow];
+  n104a8c44 [label="display_slot2 (LCD bring-up + surfaces) / ScreenControl\n0x104a8c44", style=filled, fillcolor=lightyellow];
+  n104a8f0e [label="display_on_impl\n0x104a8f0e", style=filled, fillcolor=lightyellow];
+  n104a9486 [label="display_notify\n0x104a9486", style=filled, fillcolor=lightyellow];
+  n104ac144 [label="display_buffer_getter_a\n0x104ac144", style=filled, fillcolor=lightyellow];
+  n104ac14e [label="display_buffer_getter_b\n0x104ac14e", style=filled, fillcolor=lightyellow];
+  n104af78c [label="lut_upload (256 entries from 0xc000876c records)\n0x104af78c", style=filled, fillcolor=lightyellow];
+  n104af87a [label="lut_alpha_field_site\n0x104af87a", style=filled, fillcolor=lightyellow];
+  n105daa42 [label="text_widget_drawText (slot4)\n0x105daa42", style=filled, fillcolor=lightyellow];
+  n105dad76 [label="text_adapter_draw\n0x105dad76", style=filled, fillcolor=lightyellow];
+  n1061ad54 [label="lut_write_bank_c\n0x1061ad54", style=filled, fillcolor=lightyellow];
+  n1061b908 [label="osd_surface_program (720x480 8bpp)\n0x1061b908", style=filled, fillcolor=lightyellow];
+  n10620d1c [label="display_observer_a\n0x10620d1c", style=filled, fillcolor=lightyellow];
+  n10621268 [label="driver_observer_call_site (call @0 when state missing)\n0x10621268", style=filled, fillcolor=lightyellow];
+  n106212a8 [label="driver_observer_call_site_b\n0x106212a8", style=filled, fillcolor=lightyellow];
+  n10621852 [label="display_state_init (id 0xe8)\n0x10621852", style=filled, fillcolor=lightyellow];
+  n10685414 [label="lcd_handshake_poll (I/O 0xa2 bit1)\n0x10685414", style=filled, fillcolor=lightyellow];
+  n1069947c [label="lcd_module_register (id 0xb8)\n0x1069947c", style=filled, fillcolor=lightyellow];
+  n10699d10 [label="lcd_module_init (id 0xb8)\n0x10699d10", style=filled, fillcolor=lightyellow];
+  n1069b28c [label="lut_write_bank_a\n0x1069b28c", style=filled, fillcolor=lightyellow];
+  n1069b85c [label="image_plane_flip\n0x1069b85c", style=filled, fillcolor=lightyellow];
+  n1069e120 [label="lut_write_bank_b\n0x1069e120", style=filled, fillcolor=lightyellow];
+  n1069f2d8 [label="lcd_driver_init (ids 0xb1,0xb2,0xb3,0xe2)\n0x1069f2d8", style=filled, fillcolor=lightyellow];
+  n106a9fc2 [label="display_observer_b\n0x106a9fc2", style=filled, fillcolor=lightyellow];
+  n104a8b14 [label="devmenu_subinit_b\n0x104a8b14", color=gray];
+  n102d2306 -> n104a8b14;
+}

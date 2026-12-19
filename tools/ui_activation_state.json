@@ -1,0 +1,60 @@
+{
+  "phase_B_constructor": {
+    "entry": "0x10611458",
+    "base_ctor": "0x1060ca62",
+    "object_addr": "0xc0100000",
+    "size_bytes": "0x6c",
+    "status": "halt",
+    "instructions": 1000000,
+    "vtable_installed_by_firmware": {
+      "addr": "obj+0x58",
+      "value": "0x1079fcf0",
+      "writer_instructions": [
+        "0x1060ca88 (base vtable)",
+        "0x10611488 (derived vtable)"
+      ]
+    },
+    "selection": {
+      "addr": "obj+0x54",
+      "value": 2
+    },
+    "firmware_initialized_fields": {
+      "obj+0x04": "0xc005ca18",
+      "obj+0x3c": "0x4",
+      "obj+0x40": "0x4",
+      "obj+0x4c": "0x2",
+      "obj+0x50": "0x8",
+      "obj+0x54": "0x2",
+      "obj+0x58": "0x1079fcf0"
+    }
+  },
+  "phase_C_activation": {
+    "onOpen": "0x10611674",
+    "status": "limit",
+    "reads_live_settings_via": [
+      "0x10615fca",
+      "0x1061600c",
+      "0x1061604e",
+      "0x10616090",
+      "0x106160d2",
+      "0x1061616e"
+    ],
+    "display_on": "0x1060c730 -> 0x104a8f0e"
+  },
+  "phase_D_cached_handler_hypothesis": {
+    "hypothesis": "firmware resolves *(0x1079fcf0+0xc)=0x1061152a at registration and caches it",
+    "verdict": "REFUTED",
+    "evidence": "handler fnptr 0x1061152a is NEVER written to RAM during construction or onOpen",
+    "ctor_handler_writes": [],
+    "onopen_handler_writes": []
+  },
+  "registration_observed": {
+    "mechanism": "callback-queue push 0x106f0b6a onto 0xc00778cc",
+    "push_sites": [
+      "0x10615b8c",
+      "0x104a8b40",
+      "0x10483538"
+    ],
+    "note": "pushes register FRAMEWORK singletons during construction, not the menu handler"
+  }
+}

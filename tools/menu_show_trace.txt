@@ -1,0 +1,209 @@
+=== M14: ORIGINAL menu SHOW lifecycle executed in fr_emu (ROM + private RAM) ===
+
+[boundary]
+  allocator_stub: 0x101f55ae
+  display_notify_stub: 0x104a9486
+  rtos_syscall_model: int #0x40 -> 0 (opt-in)
+  python_wrote: key-state record only (encoded by firmware table 0x1077bf18)
+
+[A_create_session]
+  status: halt
+  insns: 0x16a0
+  return: 1
+  session: 0xc0400000
+  session_vtable: 0x1079ecb0
+  session_vt_writer_pc: [0x1060bee2]
+  display_handle: 0xc005ca18
+  event_vtable_at_sess54: 0x107810d4
+  event_vt_writer_pc: [0x104b71dc]
+  dev_open_called_from: [0x1060c4ec, 0x1060c4f8, 0x1060c50e, 0x1060c52e, 0x1060c5c8]
+  dev_vtable: 0x1079fcf0
+  dev_selection: 2
+  ring_next_of_dev: 0xc006c2e4
+  ring_prev_of_dev: 0xc006c1b8
+  rtos_syscalls: 0x18
+
+[B_show]
+  status: halt
+  insns: 0x22be73
+  mode: 3
+  open_routine_called: [0x1060c296]
+  onopen_calls: [{caller_pc: 0x1060c2c2, object: 0xc006c148, vtable: 0x1079fcf0, slot: 1, fnptr_addr: 0x1079fd04, fn: 0x10611674, adjustor: 0}]
+  onopen_entries: [{pc: 0x10611674, this: 0xc006c148, return_addr: 0x1060c2c6}]
+  onclose_calls: []
+  current_screen: 0xc006c148
+  current_screen_writers: [0x1060c29c, 0x1060c2cc]
+  opened_flag: 1
+  opened_flag_writers: [0x1060c2a8, 0x1060c304]
+  handler_cached: []
+  rtos_syscalls_in_show: 0x1a
+
+[C_event_idle]
+  post_status: halt
+  post_insns: 0x139
+  keycodes: []
+  phase: 2
+  status: halt
+  insns: 0x2c5
+  dispatch_return: 1
+  handler_calls: [{caller_pc: 0x1060c350, object: 0xc006c148, vtable: 0x1079fcf0, fn: 0x1061152a, phase: 2, event: 0xc0400054}]
+  handler_entries: [{pc: 0x1061152a, this: 0xc006c148, phase: 2, event: 0xc0400054, return_addr: 0x1060c354}]
+  event_vtable: 0x107810d4
+  iskey_calls: [0x1060c83c, 0x1060c85e, 0x1060c8a0, 0x1060c8c2, 0x1060c904, 0x1060c926, 0x1060c968, 0x1060c98a, 0x10611602, 0x10611624, 0x1060c9e2, 0x1060c9e2]
+  selection_before: 2
+  selection_after: 2
+  selection_writers: []
+  current_screen: 0xc006c148
+  screen_switch: []
+
+[D_event_down]
+  post_status: halt
+  post_insns: 0x139
+  keycodes: [0x12]
+  phase: 2
+  status: halt
+  insns: 0x22be0a
+  dispatch_return: 1
+  handler_calls: [{caller_pc: 0x1060c350, object: 0xc006c148, vtable: 0x1079fcf0, fn: 0x1061152a, phase: 2, event: 0xc0400054}]
+  handler_entries: [{pc: 0x1061152a, this: 0xc006c148, phase: 2, event: 0xc0400054, return_addr: 0x1060c354}]
+  event_vtable: 0x107810d4
+  iskey_calls: [0x1060c83c, 0x1060c85e, 0x1060c8a0]
+  selection_before: 2
+  selection_after: 3
+  selection_writers: [0x106115a8]
+  current_screen: 0xc006c148
+  screen_switch: []
+
+[E_event_down_again]
+  post_status: halt
+  post_insns: 0x139
+  keycodes: [0x12]
+  phase: 2
+  status: halt
+  insns: 0x22be0a
+  dispatch_return: 1
+  handler_calls: [{caller_pc: 0x1060c350, object: 0xc006c148, vtable: 0x1079fcf0, fn: 0x1061152a, phase: 2, event: 0xc0400054}]
+  handler_entries: [{pc: 0x1061152a, this: 0xc006c148, phase: 2, event: 0xc0400054, return_addr: 0x1060c354}]
+  event_vtable: 0x107810d4
+  iskey_calls: [0x1060c83c, 0x1060c85e, 0x1060c8a0]
+  selection_before: 3
+  selection_after: 4
+  selection_writers: [0x106115a8]
+  current_screen: 0xc006c148
+  screen_switch: []
+
+[F_event_up]
+  post_status: halt
+  post_insns: 0x139
+  keycodes: [0x11]
+  phase: 2
+  status: halt
+  insns: 0x22bd98
+  dispatch_return: 1
+  handler_calls: [{caller_pc: 0x1060c350, object: 0xc006c148, vtable: 0x1079fcf0, fn: 0x1061152a, phase: 2, event: 0xc0400054}]
+  handler_entries: [{pc: 0x1061152a, this: 0xc006c148, phase: 2, event: 0xc0400054, return_addr: 0x1060c354}]
+  event_vtable: 0x107810d4
+  iskey_calls: [0x1060c83c]
+  selection_before: 4
+  selection_after: 3
+  selection_writers: [0x1061157a]
+  current_screen: 0xc006c148
+  screen_switch: []
+
+[G_event_right]
+  post_status: halt
+  post_insns: 0x139
+  keycodes: [0x14]
+  phase: 2
+  status: halt
+  insns: 0x22bac4
+  dispatch_return: 1
+  handler_calls: [{caller_pc: 0x1060c350, object: 0xc006c148, vtable: 0x1079fcf0, fn: 0x1061152a, phase: 2, event: 0xc0400054}]
+  handler_entries: [{pc: 0x1061152a, this: 0xc006c148, phase: 2, event: 0xc0400054, return_addr: 0x1060c354}]
+  event_vtable: 0x107810d4
+  iskey_calls: [0x1060c83c, 0x1060c85e, 0x1060c8a0, 0x1060c8c2, 0x1060c904]
+  selection_before: 3
+  selection_after: 3
+  selection_writers: []
+  current_screen: 0xc006c148
+  screen_switch: []
+
+[H_event_idle_after_switch]
+  post_status: halt
+  post_insns: 0x139
+  keycodes: []
+  phase: 2
+  status: halt
+  insns: 0x2c5
+  dispatch_return: 1
+  handler_calls: [{caller_pc: 0x1060c350, object: 0xc006c148, vtable: 0x1079fcf0, fn: 0x1061152a, phase: 2, event: 0xc0400054}]
+  handler_entries: [{pc: 0x1061152a, this: 0xc006c148, phase: 2, event: 0xc0400054, return_addr: 0x1060c354}]
+  event_vtable: 0x107810d4
+  iskey_calls: [0x1060c83c, 0x1060c85e, 0x1060c8a0, 0x1060c8c2, 0x1060c904, 0x1060c926, 0x1060c968, 0x1060c98a, 0x10611602, 0x10611624, 0x1060c9e2, 0x1060c9e2]
+  selection_before: 3
+  selection_after: 3
+  selection_writers: []
+  current_screen: 0xc006c148
+  screen_switch: []
+
+call log (stage order, firmware PCs -> targets), last 60:
+  0x1060c816 -> 0x10483544
+  0x104835ac -> 0x104835ca
+  0x104835ac -> 0x104835ca
+  0x104835ac -> 0x104835ca
+  0x104835ac -> 0x104835ca
+  0x104835ac -> 0x104835ca
+  0x104835ac -> 0x104835ca
+  0x10611b5a -> 0x1060c77c
+  0x1060c794 -> 0x104ac144
+  0x1060c79e -> 0x1061b89a
+  0x1060c7aa -> 0x104ac144
+  0x1060c7ba -> 0x104ac144
+  0x1060c7f4 -> 0x10483512
+  0x1060c816 -> 0x10483544
+  0x104835ac -> 0x104835ca
+  0x104835ac -> 0x104835ca
+  0x104835ac -> 0x104835ca
+  0x104835ac -> 0x104835ca
+  0x10611b7c -> 0x1060c77c
+  0x1060c794 -> 0x104ac144
+  0x1060c79e -> 0x1061b89a
+  0x1060c7aa -> 0x104ac144
+  0x1060c7ba -> 0x104ac144
+  0x1060c7f4 -> 0x10483512
+  0x1060c816 -> 0x10483544
+  0x104835ac -> 0x104835ca
+  0x104835ac -> 0x104835ca
+  0x10611b80 -> 0x10611b9e
+  0x1060c0c2 -> 0x101f4e18
+  0x1060c350 -> 0x1061152a
+  0x10611568 -> 0x1060c824
+  0x1060c83c -> 0x104b73f6
+  0x104b7402 -> 0x104b7280
+  0x1060c85e -> 0x104b734a
+  0x104b735a -> 0x104b7280
+  0x10611596 -> 0x1060c888
+  0x1060c8a0 -> 0x104b73f6
+  0x104b7402 -> 0x104b7280
+  0x1060c8c2 -> 0x104b734a
+  0x104b735a -> 0x104b7280
+  0x106115be -> 0x1060c8ec
+  0x1060c904 -> 0x104b73f6
+  0x104b7402 -> 0x104b7280
+  0x1060c926 -> 0x104b734a
+  0x104b735a -> 0x104b7280
+  0x106115da -> 0x1060c950
+  0x1060c968 -> 0x104b73f6
+  0x104b7402 -> 0x104b7280
+  0x1060c98a -> 0x104b734a
+  0x104b735a -> 0x104b7280
+  0x10611602 -> 0x104b73f6
+  0x104b7402 -> 0x104b7280
+  0x10611624 -> 0x104b73f6
+  0x104b7402 -> 0x104b7280
+  0x10611634 -> 0x1060c9d0
+  0x1060c9e2 -> 0x104b7480
+  0x104b7490 -> 0x104b7280
+  0x10611650 -> 0x1060c9d0
+  0x1060c9e2 -> 0x104b7480
+  0x104b7490 -> 0x104b7280

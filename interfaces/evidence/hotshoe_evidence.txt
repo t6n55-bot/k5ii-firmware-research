@@ -1,0 +1,160 @@
+HOT SHOE / FLASH P-TTL — RAW EVIDENCE
+Pentax K-5 II v1.04, k5ii.rom (deobfuscated). FR-family CPU. runtime = fileoffset + 0x10000000.
+Offline static analysis only. No camera. Raw dumps below; conclusions live in findings/hotshoe_findings.md.
+=====================================================================================
+
+--------------------------------------------------------------------
+[0] String sweep (evidence/all_strings.txt) — flash/strobe/sync terms
+--------------------------------------------------------------------
+Commands:
+  grep -inE "strob|flash|ttl|sync|trig|fire|charg|ready|shoe|preflash" all_strings.txt
+
+Results (only these hits exist in the image):
+  0x106fbdcc  STROBE ALL INFO
+  0x1077df78  SetStrobeInformationData Assert
+  0x1078ad58  --- <STROBE INFO> ---
+  0x1078ad70  [STATUS]
+  0x1078ad7c  [MODE]
+  0x1078ad84  [EXT MODE]
+  0x1078ad90  [MAG]
+  0x1078ad98  [TTLDAAchUp]
+  0x1078ada8  [TTLDAAchDown]
+  0x1078adb8  [TTLDABchUp]
+  0x1078adc8  [TTLDABchDown]
+  0x1078adfc  --- <STROBE PRE-ACH RAMDUMP> ---
+  0x1078ae20  --- <STROBE PRE-BCH RAMDUMP> ---
+  0x107a0bc4   WIRELESS CH: %6d           (inside "CAMERA LOG DATA" dump block)
+  0x10780558  ENABLE_SR_TRIGGER_26KHZ     (SR = shake reduction, NOT strobe)
+  0x107ba860  [Vsync time us] / [Hsync time us]  (display/sensor, NOT flash)
+NOTE: There are NO driver-level strings for X-sync, flash-detect, charge/ready,
+hot-shoe pins, or a flash serial port anywhere in the image. Flash "14 : Flash Memory"
+and "36 : FLASH INIT" refer to NAND/flash memory, not the strobe.
+
+--------------------------------------------------------------------
+[1] xref of the confirmed strobe anchors
+--------------------------------------------------------------------
+  python3 xref.py 0x1078ad58 0x1078ad70 0x1078ad98 0x1078ada8 0x1078adb8 0x1078adc8 0x1078adfc 0x1078ae20 0x106fbdcc 0x1077df78
+  0x1078ad58 <- 0x104fd538 ldi:32->r5   (STROBE INFO header)
+  0x1078ad70 <- 0x104fd54a ldi:32->r5   ([STATUS])
+  0x1078ad98 <- 0x104fd678 ldi:32->r5   ([TTLDAAchUp])
+  0x1078ada8 <- 0x104fd6c2 ldi:32->r5   ([TTLDAAchDown])
+  0x1078adb8 <- 0x104fd708 ldi:32->r5   ([TTLDABchUp])
+  0x1078adc8 <- 0x104fd74e ldi:32->r5   ([TTLDABchDown])
+  0x1078adfc <- 0x104fd894 ldi:32->r5   (PRE-ACH RAMDUMP)
+  0x1078ae20 <- 0x104fd98a ldi:32->r5   (PRE-BCH RAMDUMP)
+  0x106fbdcc <- 0x106fbb70 (raw word)   ("STROBE ALL INFO" — pointer inside a debug-menu table record)
+  0x1077df78 <- 0x10495864 ldi:32->r4   (assert-string arg inside SetStrobeInformationData)
+=> All the [TTLDA...] / STROBE-INFO strings are consumed by ONE debug-dump function
+   (single contiguous block 0x104fd480..0x104fda30). They are printf labels, not I/O.
+
+--------------------------------------------------------------------
+[2] Debug dump function — object-accessor pattern (NOT hardware)
+--------------------------------------------------------------------
+  python3 dis.py 0x104fd520 0x104fd6d0   (excerpt)
+  0x104fd558: 2f41  ld @(r14,-48),r1      ; r1 = context object (dump arg)
+  0x104fd55c: c9c0  ldi #0x9c,r0
+  0x104fd55e: a210  addn r1,r0            ; strobe-info sub-object = ctx + 0x9C
+  0x104fd560: 3fd0  st r0,@(r14,-12)
+  0x104fd562: 040c  ld @r0,r12            ; r12 = [obj]  (data-table / vtable ptr)
+  0x104fd564: 2fe0  ld @(r14,-8),r0       ; r0 = field selector
+  0x104fd568: a20c  addn r0,r12
+  0x104fd56a: 05c4  lduh @r12,r4          ; read 16-bit field
+  0x104fd56e: 97a4  extsh r4              ; sign-extend (values are signed 16-bit)
+  0x104fd570: 00cc  ld @(r13,r12),r12     ; r13=4 -> method ptr at +4
+  0x104fd574: 9f1c  call:d @r12           ; format/convert
+Each of STATUS/MODE/EXT MODE/MAG and the four TTLDA fields is read the same way:
+a signed 16-bit value fetched from the strobe-info data object via a vtable accessor.
+
+Pre-flash RAMDUMP loop (channel A), reads a second sub-object at ctx+0x188:
+  python3 dis.py 0x104fd9ba 0x104fda30   (excerpt)
+  0x104fd9ba: 2f40  ld @(r14,-48),r0
+  0x104fd9bc: 9b0a0188 ldi:20 #0x188,r10
+  0x104fd9c0: a20a  addn r0,r10           ; pre-flash A-ch object = ctx + 0x188
+  0x104fd9c2: 04ac  ld @r10,r12           ; [obj] = accessor table
+  0x104fd9c4: c10b  ldi #0x10,r11
+  0x104fd9c6: a2bc  addn r11,r12          ; method at +0x10
+  0x104fd9c8: 05c4  lduh @r12,r4          ; 16-bit selector
+  0x104fd9d2: 9f1c  call:d @r12           ; obj->get(i) in a counted loop (bp:d @0x104fd948)
+=> Pre-flash A/B metering samples live in a RAM data object read through accessors,
+   not read from a hardware FIFO in this routine.
+
+Accessor family cited in the task (battery/strobe share it): 0x10492f90..
+  python3 dis.py 0x10492f90 0x10492ff0
+  ld @r4,r12 ; addn #0x10,r12 ; lduh @r12,r0 ; ld @(4,r12),r12 ; call:d @r12 ; extub r4
+  => generic "obj->virtual_get(selector) -> byte/half", reused across info objects.
+
+--------------------------------------------------------------------
+[3] "STROBE ALL INFO" is a debug-menu label, not a handler
+--------------------------------------------------------------------
+  Words around 0x106fbb70 (20-byte records {id, type, strptr, 0x02, 0}):
+  0x106fbb68: 0x010b0086  0x00000011  0x106fbdcc(->"STROBE ALL INFO")  0x00000002  0
+  => menu entry id 0x010b0086. No code pointer; dispatched by id elsewhere. Dead end for HW.
+
+--------------------------------------------------------------------
+[4] SetStrobeInformationData (0x10495834) + its dispatcher
+--------------------------------------------------------------------
+  python3 rcall.py 0x10495834
+   0x10495834 <- relative call:d from 0x10495332 and 0x1049534e (same parent switch)
+
+  python3 dis.py 0x10495834 0x10495908   (excerpt)
+  0x10495834: enter... ; mov r4,r8
+  0x1049583e: ldi:20 #0x13c,r9 ; addn r8,r9      ; field at obj+0x13C
+  0x10495848: addn #1,r10
+  0x1049584c: ldi:20 #0x8000,r12
+  0x10495850: and r5,r10 ; or r10,r12 ; st r12,@r9 ; set bit0x8000 (dirty/valid flag)
+  0x1049585e: cmp r12,r0 ; bne ... ; ldi:32 #0x1077df78,r4 ; call assert  (SetStrobeInformationData Assert)
+  0x104958a0: ldi #0xac,r1 ; addn r8,r1 ; ld @(r13<<2,r1),r5   ; array of sub-objects at obj+0xAC
+  0x104958ca: ld @r4,r12 ; addn #0x28,r12 ; ld @(4,r12),r12 ; call:d @r12  ; sub-obj vtable +0x28
+  0x104958f0: ldi:32 #0x10496af0,r12 ; call:d @r12
+  => Manages a strobe state object: dirty-bit at +0x13C, array of per-item sub-objects
+     at +0xAC each with a vtable. Pure software model. No MMIO touched.
+
+Parent switch / message dispatcher (entry 0x10495462):
+  python3 dis.py 0x10495462 0x104954d6   (excerpt)
+  0x10495464: enter #20
+  0x1049546e: ldi #0x21,r0 ; cmp r0,r12 ; blt ...      ; selector bound-check: max 0x21 (33)
+  0x1049548a: ldi:32 #0x1077bd84,r12                   ; message/id table base
+  0x10495486: lsl #4,r8                                 ; 16-byte stride
+  0x104954a2: ld @r0,r12 ; addn #0x10,r12 ; call vtable(+0x10)  ; subscriber->getId()
+  0x104954be: addn #0x18,... ; call vtable(+0x18)               ; subscriber->handle(msg)
+  => Observer / publish-subscribe dispatch: walks a list of subscriber objects,
+     matches message id, calls handler. Confirms a message-driven subsystem.
+
+  Table at 0x1077bd84 holds EVENT IDs, not code pointers:
+  python3 (word dump):
+   000a0001 000a0002 ... 000a001b  (event group 0x000A, ids 1..0x1B = 27 message types)
+   then a second parameter table (bitmask,value pairs).
+
+--------------------------------------------------------------------
+[5] MMIO scans — the strobe module has NO hardware register access
+--------------------------------------------------------------------
+  Strobe command/dispatch/info module 0x10495000..0x10497000:
+    ldi:32 MMIO-immediate scan (0x4xxxxxxx / 0xCxxxxxxx) => COUNT 0. None.
+  Debug-dump module 0x104f0000..0x10510000 (contains STROBE INFO/RAMDUMP printers):
+    0x40600000(4) 0x40900000 0x40a00000 0x40c30000(2) ... 0xc0050000(33) 0xc0000000(38)
+    => these are UART/console + SDRAM debug-buffer accesses of the print path, not flash.
+  CIS/capture region 0x104a0000..0x104b0000 (WAIT_CLOSING_CURTAIN etc.):
+    0x40ff8000(1), 0xc0005xxx / 0xc005cxxx vars => CMOS-image-sensor readout driver.
+    "WAIT_CLOSING_CURTAIN" @0x107804cc is a CIS readout-timing flag (neighbors:
+    CIS_DIRECT_GAIN, CAPTURE_ALL_PIXEL, CHANGE_CIS_AD_TIMING), NOT the mechanical
+    shutter's flash-sync contact.
+
+--------------------------------------------------------------------
+[6] Feature-level confirmation
+--------------------------------------------------------------------
+  0x107a0bc4 " WIRELESS CH: %6d"  referenced from 0x10618b4a and 0x10618c12
+   (inside "CAMERA LOG DATA" logging block). Confirms the camera tracks a wireless
+   P-TTL channel number -> the A-ch/B-ch pre-flash buffers are the two wireless
+   flash groups of the P-TTL protocol. (Logged value; not the driver.)
+
+=====================================================================================
+WHAT WAS SEARCHED AND NOT FOUND (negative evidence, deliberately recorded):
+- No string or code anchor for an X-sync trigger output GPIO.
+- No string or code anchor for a flash-detect ("shoe occupied") input.
+- No string or code anchor for a flash charge/ready ("flash ready") input.
+- No synchronous-serial / SIO / SPI peripheral tied to a flash-comms routine was
+  located (no naming, and the strobe module issues no MMIO to search from).
+- No flash-timing interrupt/timer handler identified (no anchor to pivot from).
+The physical hot-shoe electrical layer is not reachable from the strobe strings; the
+strobe subsystem in this image is a message/event + data-object layer with zero MMIO.
+=====================================================================================

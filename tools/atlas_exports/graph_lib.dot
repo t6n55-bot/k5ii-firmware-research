@@ -1,0 +1,15 @@
+digraph lib {
+  node [shape=box,fontsize=9]; rankdir=LR;
+  n101f5282 [label="pool_manager_getter\n0x101f5282", style=filled, fillcolor=lightyellow];
+  n101f52b4 [label="pool_alloc_impl\n0x101f52b4", style=filled, fillcolor=lightyellow];
+  n101f52fc [label="pool_free_impl\n0x101f52fc", style=filled, fillcolor=lightyellow];
+  n101f55ae [label="operator_new_like (bump-allocated by the harness)\n0x101f55ae", style=filled, fillcolor=lightyellow];
+  n101f55f0 [label="cxx_pool_alloc\n0x101f55f0", style=filled, fillcolor=lightyellow];
+  n101f5610 [label="cxx_pool_free\n0x101f5610", style=filled, fillcolor=lightyellow];
+  n106ed352 [label="atoi\n0x106ed352", style=filled, fillcolor=lightyellow];
+  n106ee182 [label="sprintf\n0x106ee182", style=filled, fillcolor=lightyellow];
+  n106ee506 [label="strcmp\n0x106ee506", style=filled, fillcolor=lightyellow];
+  n106ee51a [label="stdio_like_layer\n0x106ee51a", style=filled, fillcolor=lightyellow];
+  n101f536e [label="pool_manager_ctor_a\n0x101f536e", color=gray];
+  n101f5282 -> n101f536e;
+}

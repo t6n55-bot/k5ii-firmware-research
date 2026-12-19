@@ -1,0 +1,215 @@
+{
+ "checks": [
+  {
+   "name": "firmware sha256 matches the M1 decoded image",
+   "passed": true,
+   "detail": "c551371f44c89adc88efcffe245d34c2586c9dda6ab70ba7193018ac2c66899c"
+  },
+  {
+   "name": "header model id 0x00012f70 / version 1.04",
+   "passed": true,
+   "detail": "0x12f70 1.04"
+  },
+  {
+   "name": "execution traces loaded",
+   "passed": true,
+   "detail": "['boot', 'boot_ready', 'crt0', 'script_path', 'ui_devmenu'] pcs=139192"
+  },
+  {
+   "name": "static extraction produced functions",
+   "passed": true,
+   "detail": "40564"
+  },
+  {
+   "name": "curated function addresses found by the static walker",
+   "passed": true,
+   "detail": "1 missing: ['0x100f8ee4']"
+  },
+  {
+   "name": "curated class vtables found by the vtable scan",
+   "passed": true,
+   "detail": "18/19"
+  },
+  {
+   "name": "service ids registered once each in the executed boot",
+   "passed": true,
+   "detail": "duplicates: []"
+  },
+  {
+   "name": "M21 strict run imported with zero compat events",
+   "passed": true,
+   "detail": "compat=0"
+  },
+  {
+   "name": "M21: every wake-up names its producer",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "every function lies inside the main image",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "no function entry is odd",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "function extents do not overlap",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "call-edge rows are unique per site (no duplicates from overrunning walks)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "CONFIRMED functions are executed or curated EXECUTED",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "resolved call edges point at functions",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "vtable slots point at functions",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "service ids are 0..255",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "curated memory regions do not conflict in kind",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "pool table has 8 pools with the M19 main pool",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "OSD surface = pool 1 base + 0x19c800",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "every finding has at least one evidence row",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "finding ids unique",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "syscall table: M19 behavioural names agree with the uITRON function codes",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "vector 64 (int #0x40) target is the syscall gate",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "40 init routines, all executed in trace boot",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "56 script commands",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "executed boot registered >= 200 services",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "name": "M19 storage/UI anchors executed in traces",
+   "passed": true,
+   "detail": ""
+  }
+ ],
+ "meta": {
+  "dynamic_only_edges": 1,
+  "data_refs_constants_dropped": 70596,
+  "subsystem_propagated_by_callers": 275,
+  "subsystem_by_keywords": 20,
+  "stats": "{\"functions\": 40565, \"confirmed\": 3695, \"probable\": 18456, \"candidate\": 18414, \"executed_functions\": 3654, \"named_functions\": 329, \"call_sites_unique\": 176934, \"tiny_functions_le2\": 2877, \"tiny_ret_stubs\": 2479, \"confirmed_not_executed\": 41, \"direct_edges\": 9647, \"tail_edges\": 759, \"indirect_sites\": 166527, \"indirect_resolved_static\": 140198, \"indirect_resolved_dynamic\": 7895, \"indirect_unresolved\": 25238, \"indexed_sites\": 25368, \"dynamic_only_edges\": 1, \"vtables\": 1738, \"vtable_slots\": 19864, \"fnptr_tables\": 72, \"classes_curated\": 19, \"services\": 220, \"service_providers_executed\": 220, \"service_consumer_sites\": 242, \"service_register_sites_static\": 77, \"tasks\": 65, \"rtos_objects\": 349, \"event_flags\": 96, \"memory_pools\": 8, \"regions\": 44, \"mmio_registers\": 17, \"io_refs\": 643, \"interrupt_vectors_distinct\": 51, \"syscall_entries\": 49, \"syscall_wrappers\": 190, \"strings\": 57522, \"string_refs\": 1755, \"data_references\": 175990, \"findings\": 33, \"unknowns\": 14, \"traces\": 5, \"subsystem_functions\": {\"boot\": 10, \"display\": 48, \"graphics\": 15, \"imaging\": 78, \"io\": 26, \"lib\": 10, \"power\": 18, \"rtos\": 71, \"script\": 44, \"services\": 56, \"settings\": 20, \"storage\": 97, \"ui\": 85, \"update\": 21, \"usb\": 12, \"video\": 13}, \"checks_passed\": 28, \"checks_total\": 28}"
+ },
+ "stats": {
+  "functions": 40565,
+  "confirmed": 3695,
+  "probable": 18456,
+  "candidate": 18414,
+  "executed_functions": 3654,
+  "named_functions": 329,
+  "call_sites_unique": 176934,
+  "tiny_functions_le2": 2877,
+  "tiny_ret_stubs": 2479,
+  "confirmed_not_executed": 41,
+  "direct_edges": 9647,
+  "tail_edges": 759,
+  "indirect_sites": 166527,
+  "indirect_resolved_static": 140198,
+  "indirect_resolved_dynamic": 7895,
+  "indirect_unresolved": 25238,
+  "indexed_sites": 25368,
+  "dynamic_only_edges": 1,
+  "vtables": 1738,
+  "vtable_slots": 19864,
+  "fnptr_tables": 72,
+  "classes_curated": 19,
+  "services": 220,
+  "service_providers_executed": 220,
+  "service_consumer_sites": 242,
+  "service_register_sites_static": 77,
+  "tasks": 65,
+  "rtos_objects": 349,
+  "event_flags": 96,
+  "memory_pools": 8,
+  "regions": 44,
+  "mmio_registers": 17,
+  "io_refs": 643,
+  "interrupt_vectors_distinct": 51,
+  "syscall_entries": 49,
+  "syscall_wrappers": 190,
+  "strings": 57522,
+  "string_refs": 1755,
+  "data_references": 175990,
+  "findings": 33,
+  "unknowns": 14,
+  "traces": 5,
+  "subsystem_functions": {
+   "boot": 10,
+   "display": 48,
+   "graphics": 15,
+   "imaging": 78,
+   "io": 26,
+   "lib": 10,
+   "power": 18,
+   "rtos": 71,
+   "script": 44,
+   "services": 56,
+   "settings": 20,
+   "storage": 97,
+   "ui": 85,
+   "update": 21,
+   "usb": 12,
+   "video": 13
+  },
+  "checks_passed": 28,
+  "checks_total": 28
+ }
+}

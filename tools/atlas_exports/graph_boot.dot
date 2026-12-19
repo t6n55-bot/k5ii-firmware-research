@@ -1,0 +1,11 @@
+digraph boot {
+  node [shape=box,fontsize=9]; rankdir=LR;
+  n100f04ae [label="reset_handler\n0x100f04ae", style=filled, fillcolor=lightyellow];
+  n100f242a [label="crt0_start\n0x100f242a", style=filled, fillcolor=lightyellow];
+  n100f24e0 [label="kernel_init_hook\n0x100f24e0", style=filled, fillcolor=lightyellow];
+  n10481cf6 [label="init_hook_tail (empty)\n0x10481cf6", style=filled, fillcolor=lightyellow];
+  n10481cf8 [label="boot_task\n0x10481cf8", style=filled, fillcolor=lightyellow];
+  n10482170 [label="boot_manager_getter\n0x10482170", style=filled, fillcolor=lightyellow];
+  n100f0000 [label="0x100f0000\n0x100f0000", color=gray];
+  n100f04ae -> n100f0000;
+}

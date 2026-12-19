@@ -1,0 +1,15 @@
+# K5II — Ranked research backlog after M37
+
+Re-evaluated after M37 (the screens now render with text; `K5II_M37_REPORT.md`).  Items 2–5 of the M37 backlog are
+carried over with updated first steps; two new items come from what the rendered screens show.
+
+| rank | item | why | first step | evidence to date |
+|---|---|---|---|---|
+| 1 | **Navigate the menu with keys**: scripted DOWN / RIGHT / OK after screen 0x1 is shown (≥ 40.1 M, reports on); read the item text of each page and sub-page from the rendered frames | with text rendered, the emulated menu can now be *read*; a key-driven walk maps every menu item to its screen and setting id without a camera | `P3NTAX_KEY_SCRIPT` on the `_m37e2` setup (budget ≥ 25 M); dispatch sites `0x105e5796..`, manager key push `0x102aeff8`; the displayed-frame observer gives one PNG per presented frame | §20–§23 |
+| 2 | **The Destination Name character strip** (screen 0xa7): the row of selectable characters inside the blue box is not drawn | the last visible gap in the rendered screens; probably a second font (the 18-cell 41 472-byte job or the 29 184-byte job of the unit, both with control 0x40a8) or a widget path not exercised (types 7/8/24 are never drawn) | watch the blits into the strip's rectangle in `_m37f2`; list the unit jobs' destinations and which blit reads them; check what the list/editor widget draws for the strip | §23 |
+| 3 | **The hardware selector of the three-level output**: which unit register or table property makes unit 0x40090000 emit 0x00/0x7f/0xff for the font job | the only RECONSTRUCTED step in the text path; bit 7 of the control register was ruled out | compare every register the driver `0x10694afa..` writes for the font job vs the 0x40a8 icon jobs (+0x04/+0x06 equal; look at the job message fields in task 15 and the code-table *values*: the font table's symbol 0 code length 1 with 2 → 3 → 5-bit codes may itself be the "levels" signal) | §23, `_m37d` |
+| 4 | **Why the status screen is blanked** and the no-lens state: the manager's apply = 0 at 36.31 M and its choice of 0xab/0x1b; with text now rendered, read what 0x1b/0xab say (budget past 40.2 M or request-free run) | completes the power-on picture; the message text names the condition the emulated camera is in | run `_m36n2` setup with the scaled atlas and `P3NTAX_PHASE_BUDGET` ≥ 25 M; snapshot plane A at the 0xab/0x1b presents; then model a lens report if the text says so | §22, §23 |
+| 5 | **The real MENU key**: the key record that makes the display manager exit with a class-2 value mapped to 0x30011 | the firmware's own path to the menu instead of the host request | watch `0x102b1572/0x102b1f84` and the class-2 builder `0x105e84b8` across the 21 key codes after 40 M | §21, §22 |
+| 6 | Display controller semantics (present-on-base-write vs apply bit; per-plane masks; layer format 0x83) | removes an UNKNOWN from the displayed-frame model | public Milbeaut documentation if any; otherwise keep both readings | §22 |
+
+Recommended **M38**: items 1–2 — walk the menu with keys and read it; close the character-strip gap.

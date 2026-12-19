@@ -1,0 +1,31 @@
+digraph services {
+  node [shape=box,fontsize=9]; rankdir=LR;
+  n101f3cca [label="registry_helper_a\n0x101f3cca", style=filled, fillcolor=lightyellow];
+  n101f3daa [label="register_service(obj,id)\n0x101f3daa", style=filled, fillcolor=lightyellow];
+  n101f3eaa [label="register_service_b(obj,id)\n0x101f3eaa", style=filled, fillcolor=lightyellow];
+  n101f3f0e [label="registry_create\n0x101f3f0e", style=filled, fillcolor=lightyellow];
+  n101f3f40 [label="registry_register(reg,id,obj)\n0x101f3f40", style=filled, fillcolor=lightyellow];
+  n101f3f7a [label="registry_find(reg,id)\n0x101f3f7a", style=filled, fillcolor=lightyellow];
+  n1048efd8 [label="holder_getter_0xc005c284\n0x1048efd8", style=filled, fillcolor=lightyellow];
+  n104b00d2 [label="holder_getter_0xc005ccb0\n0x104b00d2", style=filled, fillcolor=lightyellow];
+  n10518f58 [label="holder_getter_0xc005e164\n0x10518f58", style=filled, fillcolor=lightyellow];
+  n1061b592 [label="holder_getter_0xc006c644\n0x1061b592", style=filled, fillcolor=lightyellow];
+  n1061c8a4 [label="module_init_id_e3\n0x1061c8a4", style=filled, fillcolor=lightyellow];
+  n1061e242 [label="module_init_ids_e5_e6\n0x1061e242", style=filled, fillcolor=lightyellow];
+  n1067d06e [label="hal_factory_register_loop (ids 0x11..0x93)\n0x1067d06e", style=filled, fillcolor=lightyellow];
+  n1067d4c4 [label="hal_factory_init (ids 0x11..0x93)\n0x1067d4c4", style=filled, fillcolor=lightyellow];
+  n106804fe [label="module_init_ids_95_9a\n0x106804fe", style=filled, fillcolor=lightyellow];
+  n10680dc6 [label="module_init_id_b5\n0x10680dc6", style=filled, fillcolor=lightyellow];
+  n10681a1a [label="module_init_ids_a7_ae\n0x10681a1a", style=filled, fillcolor=lightyellow];
+  n1068262c [label="module_init_id_bf\n0x1068262c", style=filled, fillcolor=lightyellow];
+  n10682cb0 [label="register_ids_0_b\n0x10682cb0", style=filled, fillcolor=lightyellow];
+  n10683122 [label="module_init_ids_0_10\n0x10683122", style=filled, fillcolor=lightyellow];
+  n106844dc [label="module_init_ids_9b_a6\n0x106844dc", style=filled, fillcolor=lightyellow];
+  n10685c6a [label="module_init_ids_c3_c7\n0x10685c6a", style=filled, fillcolor=lightyellow];
+  n10686654 [label="module_init_id_e7\n0x10686654", style=filled, fillcolor=lightyellow];
+  n10698272 [label="driver_init_ids_cb_e1\n0x10698272", style=filled, fillcolor=lightyellow];
+  n106f0b2e [label="objreg_walker (dead: 0 callers)\n0x106f0b2e", style=filled, fillcolor=lightyellow];
+  n106f0b6a [label="objreg_push (global object registry 0xc00778cc)\n0x106f0b6a", style=filled, fillcolor=lightyellow];
+  n101f55ae [label="operator_new_like (bump-allocated by the harness)\n0x101f55ae", color=gray];
+  n101f3cca -> n101f55ae;
+}

@@ -1,0 +1,11 @@
+digraph power {
+  node [shape=box,fontsize=9]; rankdir=LR;
+  n101f523e [label="queue_worker\n0x101f523e", style=filled, fillcolor=lightyellow];
+  n10492f90 [label="battery_ad_reader\n0x10492f90", style=filled, fillcolor=lightyellow];
+  n105e42ea [label="transition_builder\n0x105e42ea", style=filled, fillcolor=lightyellow];
+  n105e4e0c [label="transition_dispatcher\n0x105e4e0c", style=filled, fillcolor=lightyellow];
+  n105e4f30 [label="transition_consumer\n0x105e4f30", style=filled, fillcolor=lightyellow];
+  n105e5072 [label="transition_consumer_stop\n0x105e5072", style=filled, fillcolor=lightyellow];
+  n101f5030 [label="0x101f5030\n0x101f5030", color=gray];
+  n101f523e -> n101f5030;
+}

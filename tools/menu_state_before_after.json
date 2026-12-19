@@ -1,0 +1,305 @@
+{
+  "handler": "0x1061152a",
+  "selection_field": "this+0x54",
+  "keycodes": {
+    "UP": "0x11",
+    "DOWN": "0x12",
+    "LEFT": "0x13",
+    "RIGHT": "0x14"
+  },
+  "injected_stub": "event.isKey(code) leaf primitive only (hardware keypress); firmware computes the result",
+  "transitions": [
+    {
+      "key": "DOWN",
+      "before": 2,
+      "after": 3,
+      "insns": 92,
+      "status": "bp@0x106115ea",
+      "ctx_writes": {
+        "0xc010003c": [
+          4,
+          0
+        ],
+        "0xc0100040": [
+          4,
+          0
+        ],
+        "0xc0100054": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "key": "DOWN",
+      "before": 3,
+      "after": 4,
+      "insns": 92,
+      "status": "bp@0x106115ea",
+      "ctx_writes": {
+        "0xc010003c": [
+          4,
+          0
+        ],
+        "0xc0100040": [
+          4,
+          0
+        ],
+        "0xc0100054": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "key": "DOWN",
+      "before": 4,
+      "after": 5,
+      "insns": 92,
+      "status": "bp@0x106115ea",
+      "ctx_writes": {
+        "0xc010003c": [
+          4,
+          0
+        ],
+        "0xc0100040": [
+          4,
+          0
+        ],
+        "0xc0100054": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "key": "DOWN",
+      "before": 5,
+      "after": 6,
+      "insns": 92,
+      "status": "bp@0x106115ea",
+      "ctx_writes": {
+        "0xc010003c": [
+          4,
+          0
+        ],
+        "0xc0100040": [
+          4,
+          0
+        ],
+        "0xc0100054": [
+          4,
+          6
+        ]
+      }
+    },
+    {
+      "key": "DOWN",
+      "before": 6,
+      "after": 7,
+      "insns": 92,
+      "status": "bp@0x106115ea",
+      "ctx_writes": {
+        "0xc010003c": [
+          4,
+          0
+        ],
+        "0xc0100040": [
+          4,
+          0
+        ],
+        "0xc0100054": [
+          4,
+          7
+        ]
+      }
+    },
+    {
+      "key": "DOWN",
+      "before": 7,
+      "after": 8,
+      "insns": 92,
+      "status": "bp@0x106115ea",
+      "ctx_writes": {
+        "0xc010003c": [
+          4,
+          0
+        ],
+        "0xc0100040": [
+          4,
+          0
+        ],
+        "0xc0100054": [
+          4,
+          8
+        ]
+      }
+    },
+    {
+      "key": "DOWN",
+      "before": 8,
+      "after": 8,
+      "insns": 97,
+      "status": "halt",
+      "ctx_writes": {
+        "0xc010003c": [
+          4,
+          0
+        ],
+        "0xc0100040": [
+          4,
+          0
+        ]
+      }
+    },
+    {
+      "key": "DOWN",
+      "before": 9,
+      "after": 9,
+      "insns": 97,
+      "status": "halt",
+      "ctx_writes": {
+        "0xc010003c": [
+          4,
+          0
+        ],
+        "0xc0100040": [
+          4,
+          0
+        ]
+      }
+    },
+    {
+      "key": "UP",
+      "before": 2,
+      "after": 2,
+      "insns": 55,
+      "status": "halt",
+      "ctx_writes": {
+        "0xc010003c": [
+          4,
+          0
+        ]
+      }
+    },
+    {
+      "key": "UP",
+      "before": 3,
+      "after": 2,
+      "insns": 50,
+      "status": "bp@0x106115ea",
+      "ctx_writes": {
+        "0xc010003c": [
+          4,
+          0
+        ],
+        "0xc0100054": [
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "key": "UP",
+      "before": 4,
+      "after": 3,
+      "insns": 50,
+      "status": "bp@0x106115ea",
+      "ctx_writes": {
+        "0xc010003c": [
+          4,
+          0
+        ],
+        "0xc0100054": [
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "key": "UP",
+      "before": 5,
+      "after": 4,
+      "insns": 50,
+      "status": "bp@0x106115ea",
+      "ctx_writes": {
+        "0xc010003c": [
+          4,
+          0
+        ],
+        "0xc0100054": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "key": "UP",
+      "before": 6,
+      "after": 5,
+      "insns": 50,
+      "status": "bp@0x106115ea",
+      "ctx_writes": {
+        "0xc010003c": [
+          4,
+          0
+        ],
+        "0xc0100054": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "key": "UP",
+      "before": 7,
+      "after": 6,
+      "insns": 50,
+      "status": "bp@0x106115ea",
+      "ctx_writes": {
+        "0xc010003c": [
+          4,
+          0
+        ],
+        "0xc0100054": [
+          4,
+          6
+        ]
+      }
+    },
+    {
+      "key": "UP",
+      "before": 8,
+      "after": 7,
+      "insns": 50,
+      "status": "bp@0x106115ea",
+      "ctx_writes": {
+        "0xc010003c": [
+          4,
+          0
+        ],
+        "0xc0100054": [
+          4,
+          7
+        ]
+      }
+    },
+    {
+      "key": "UP",
+      "before": 9,
+      "after": 8,
+      "insns": 50,
+      "status": "bp@0x106115ea",
+      "ctx_writes": {
+        "0xc010003c": [
+          4,
+          0
+        ],
+        "0xc0100054": [
+          4,
+          8
+        ]
+      }
+    }
+  ]
+}

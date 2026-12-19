@@ -1,0 +1,25 @@
+digraph io {
+  node [shape=box,fontsize=9]; rankdir=LR;
+  n101f5a02 [label="uart_init (baud 0x2be @0x66)\n0x101f5a02", style=filled, fillcolor=lightyellow];
+  n101f5a5c [label="uart_putchar\n0x101f5a5c", style=filled, fillcolor=lightyellow];
+  n101f5a8c [label="console_init_wrapper\n0x101f5a8c", style=filled, fillcolor=lightyellow];
+  n101f5ac6 [label="debug_printf\n0x101f5ac6", style=filled, fillcolor=lightyellow];
+  n101f5b10 [label="assert_printer\n0x101f5b10", style=filled, fillcolor=lightyellow];
+  n101f5b76 [label="memory_dump_printer (dead)\n0x101f5b76", style=filled, fillcolor=lightyellow];
+  n10481db8 [label="board_init_1\n0x10481db8", style=filled, fillcolor=lightyellow];
+  n10481e88 [label="board_init_2\n0x10481e88", style=filled, fillcolor=lightyellow];
+  n10481ec4 [label="board_init_3\n0x10481ec4", style=filled, fillcolor=lightyellow];
+  n10481f44 [label="board_init_4\n0x10481f44", style=filled, fillcolor=lightyellow];
+  n10481f66 [label="board_init_5\n0x10481f66", style=filled, fillcolor=lightyellow];
+  n10482120 [label="board_init_6\n0x10482120", style=filled, fillcolor=lightyellow];
+  n10482146 [label="board_init_7\n0x10482146", style=filled, fillcolor=lightyellow];
+  n104821a8 [label="console_init (UART)\n0x104821a8", style=filled, fillcolor=lightyellow];
+  n10495462 [label="information_data_dispatcher (CPUCOM ids 0x000a00xx)\n0x10495462", style=filled, fillcolor=lightyellow];
+  n104a00b0 [label="wait_hw_ready (boot task)\n0x104a00b0", style=filled, fillcolor=lightyellow];
+  n104a3672 [label="hw_status_bit_poll (bit 0x20000 of *(*(obj+0xc)+0x24))\n0x104a3672", style=filled, fillcolor=lightyellow];
+  n104a36b4 [label="hw_status_bit_poll_b\n0x104a36b4", style=filled, fillcolor=lightyellow];
+  n10685cb4 [label="serial_bank_builder (0x510/0x540..0x564)\n0x10685cb4", style=filled, fillcolor=lightyellow];
+  n101f5a94 [label="0x101f5a94\n0x101f5a94", color=gray];
+  n101f5a8c -> n101f5a02;
+  n101f5ac6 -> n101f5a94;
+}

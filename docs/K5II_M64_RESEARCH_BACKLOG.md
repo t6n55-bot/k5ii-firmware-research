@@ -1,0 +1,18 @@
+# K5II — Ranked research backlog after M63
+
+Re-evaluated after M63 (`K5II_M63_REPORT.md`): the playback screen's four display modes, the INFO key (switch code 0x09), the e-dial zoom
+path and block B (the TV encoder) are mapped; the open ends are the resize unit's second output mode, the software histogram, and the
+warning icon's draw.
+
+| rank | item | why | first step | evidence to date |
+|---|---|---|---|---|
+| 1 | **The resize unit's expanded output mode** (op 2 with +0x2c/+0x2e set: the zoom jobs — "+0x18/+0x1a = 2048 × 3040" for luma vs 5120 × 1520 for chroma, destination pitch 10 240, the next job reading the result at another address): the real geometry (a tiled / striped canvas? an expansion factor in +0x2c?) so that the zoom and navigation views carry the picture | the zoom view's pixels; the thumbnail / index screens | static on the descriptor builders that set desc+0x54/+0x56 (the zoom path in 0x104cf47c..0x104d04c4) and the coefficient tables; a zoom run with register snapshots of every job and a check of which bytes of the destination the next job reads | §49–§50 |
+| 2 | **The histogram page**: task 50's floating-point loop over the full-size planes (> 128 M instructions in `_m63m1b` without finishing; on the model's unmaterialised planes) — what it computes (RGB conversion per sample?), whether it terminates on real data, and the page it draws | the last display mode without a picture | static on `0x105b38e2..0x105b3a50` and the float helpers; a run with the preview-size planes only (smaller image) | §50 |
+| 3 | **The warning icon's draw**: the flag reaches the icon element (+8 = 1, dirty byte +9) but the presented frames of the copyright sub-page were identical for the verified and the tampered file in the preset runs — the redraw path after `0x101f8f70` (which task consumes the dirty byte, when the page is recomposed) and the icon's appearance on a pad-driven page change (`_m63t3/c3`) | closes the digest story with the negative case on the panel | diff the sub-page frames of `_m63t3` vs `_m63c3`; static on the dirty-byte consumer | §49–§50 |
+| 4 | **Playback navigation and deletion with the full model**: RIGHT / LEFT to the next file (the chain restarts), DELETE's confirmation, the index screen (front dial further) | the playback session end to end | key / dial scripts after 46 s with `P3NTAX_M62_RESIZE=1` | §39–§50 |
+| 5 | **Block B's enable path**: the TV-out cable detect / the "Video Out" setting id behind the settings bridge's this+0xb7 (0x10224620), and whether the encoder output is switched on (0x40040802 = 0x8040) without a cable | the external display | static on the settings bridge's jump table 0x1070cffc (28 cases) | §50 |
+| 6 | **The JPEG encoder 0x40150000** (group bit 10): the capture-side job (`0x10521ece`, quantisation tables, quality factor `0x10522418`) — reachable only through a capture / resave path | the write side of the image pipeline | static first; a RAW-development run later | §49 |
+| 7 | **The dial consumer** `0x105e7536` and the dial law statically; **the 0x45 reply payload** (carried) | model fidelity | static | §44–§50 |
+| 8 | Which chip runs the second FR image; the TX 0x46/0x48 payload layout (carried) | the image's role | static | §43–§50 |
+| 9 | The service engine's actions through the direct handler call — carried unchanged; not pursued | — | — | §39–§50 |
+| 10 | Carried over: flash geometry; settings mapper's third id range; font-job selector; city editor's redraw timer; key 0x22; status-screen exposure values; the switch codes 0x08 and 0x0c..0x20 (no visible effect in playback within the sweep's budget) | — | — | §25–§50 |

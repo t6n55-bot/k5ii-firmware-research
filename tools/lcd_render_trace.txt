@@ -1,0 +1,111 @@
+=== M16 LCD pipeline evidence (original firmware rendering into emulated VRAM) ===
+
+stubs remaining: ['0x101f55ae']   registered service ids: 212
+
+[bring-up] step: status insns secs
+  ctor hal-factory ids 0x11..0x93 (scratch inst): halt 1688 0.008
+  init hal-factory ids 0x11..0x93 (scratch inst): halt 36947 0.155
+  ctor ids 0..0x10: halt 194 0.001
+  init ids 0..0x10: halt 8894 0.035
+  ctor ids 0xa7..0xae: halt 109 0.001
+  init ids 0xa7..0xae: halt 2300 0.01
+  ctor ids 0xc3..0xc7: halt 92 0.0
+  init ids 0xc3..0xc7: halt 2020 0.008
+  ctor id 0xe7: halt 42 0.0
+  init id 0xe7: halt 295 0.001
+  ctor ids 0x9b..0xa6: halt 225 0.001
+  init ids 0x9b..0xa6: halt 5152 0.021
+  ctor ids 0x95..0x9a: halt 92 0.0
+  init ids 0x95..0x9a: halt 1946 0.008
+  ctor id 0xb5: halt 41 0.0
+  init id 0xb5: halt 329 0.001
+  ctor id 0xbf: halt 41 0.0
+  init id 0xbf: halt 431 0.002
+  ctor drivers 0xcb..0xe1 (scratch inst): halt 118 0.001
+  init drivers 0xcb..0xe1 (scratch inst): halt 7194 0.029
+  ctor ids 0xe5,0xe6: halt 34 0.0
+  init ids 0xe5,0xe6: halt 336 0.002
+  ctor id 0xe3: halt 30 0.0
+  init id 0xe3: halt 171 0.001
+  ctor LCD module id 0xb8: halt 41 0.0
+  init LCD module id 0xb8: halt 830 0.004
+  ctor LCD driver ids 0xb1,0xb2,0xb3,0xe2: halt 44 0.0
+  init LCD driver ids 0xb1,0xb2,0xb3,0xe2: halt 666 0.003
+  ctor display state id 0xe8: halt 26 0.0
+  init display state id 0xe8: halt 937 0.004
+  getter 0xc005ccb0: halt 44 0.0
+  holder-init 0xc005ccb0: halt 2303 0.01
+  getter 0xc005c284: halt 94 0.0
+  holder-init 0xc005c284: halt 17300 0.078
+  getter 0xc005e164: halt 77 0.0
+  holder-init 0xc005e164: halt 6965 0.028
+  getter 0xc006c644: halt 46 0.0
+  holder-init 0xc006c644: halt 1721 0.007
+  display slot1 (service lookups): halt 424 0.002
+  display slot2 (bring-up + surfaces): halt 173049 0.741
+
+[surfaces after bring-up]
+  display+0xb8 obj 0xc005cc10 current(+0x40)=0x2
+     desc 0xc005cc10: type=0 fmt=0x1000000 base=0x0 640x480 vt=0x107a0e84
+     desc 0xc005cc30: type=3 fmt=0x0 base=0x0 0x0 vt=0x107a0e84
+  display+0xbc obj 0xc005cc50 current(+0x40)=0x0
+     desc 0xc005cc50: type=2 fmt=0x1000000 base=0x70800 640x480 vt=0x107a0e84
+     desc 0xc005cc70: type=0 fmt=0x106f1440 base=0x0 4207x5184 vt=0x106f1578
+  display+0xc0 obj 0xc005cae0 current(+0x40)=0xc005cae0
+     desc 0xc005cae0: type=0 fmt=0x1000000 base=0xbb800 640x480 vt=0x107a0e84
+     desc 0xc005cb00: type=0 fmt=0x1000000 base=0x12c000 640x480 vt=0x107a0e84
+  display+0xc4 obj 0xc005cb2c current(+0x40)=0xc005cb2c
+     desc 0xc005cb2c: type=2 fmt=0x1000000 base=0x19c800 640x480 vt=0x107a0e84
+     desc 0xc005cb4c: type=2 fmt=0x1000000 base=0x1e7800 640x480 vt=0x107a0e84
+
+[OSD surface used by the menu] base=0x19c800 pitch=720 height=480 (renderer args at 0x10483544: FB,[sp+6]=pitch,[sp+0xa]=height,[sp+0xe]=fg,[sp+0x12]=bg)
+
+[frames]
+  devmenu1_initial: after 'SHOW halt 2481127 insns' | firmware writes=235008 nonzero=188303 values=[0, 127, 143, 162, 255] dirty=[24, 48, 599, 479] sha256=050d05ba57fcdc0f writer PCs=['0x104837da', '0x104837ea', '0x104837f6', '0x10483800', '0x10483810', '0x1048381c', '0x10483828', '0x10483832', '0x10483842', '0x10483852', '0x1048385c', '0x10483866']
+  devmenu1_idle: after 'idle halt 709 insns' | firmware writes=0 nonzero=188303 values=[0, 127, 143, 162, 255] dirty=None sha256=050d05ba57fcdc0f writer PCs=[]
+  devmenu1_down: after 'DOWN halt sel=3' | firmware writes=235008 nonzero=188303 values=[0, 127, 143, 162, 255] dirty=[24, 48, 599, 479] sha256=64ce00ffa3c69aad writer PCs=['0x104837da', '0x104837ea', '0x104837f6', '0x10483800', '0x10483810', '0x1048381c', '0x10483828', '0x10483832', '0x10483842', '0x10483852', '0x1048385c', '0x10483866']
+  devmenu2: after 'DOWN at boundary: transition verified=True []' | firmware writes=1354752 nonzero=194618 values=[0, 127, 143, 162, 255] dirty=[24, 48, 599, 479] sha256=6e11801e988acb98 writer PCs=['0x104837da', '0x104837ea', '0x104837f6', '0x10483800', '0x10483810', '0x1048381c', '0x10483828', '0x10483832', '0x10483842', '0x10483852', '0x1048385c', '0x10483866']
+  devmenu1_return: after 'UP at top: transition verified=True [] sel=8' | firmware writes=235008 nonzero=188303 values=[0, 127, 143, 162, 255] dirty=[24, 48, 599, 479] sha256=f9aa1e200916e345 writer PCs=['0x104837da', '0x104837ea', '0x104837f6', '0x10483800', '0x10483810', '0x1048381c', '0x10483828', '0x10483832', '0x10483842', '0x10483852', '0x1048385c', '0x10483866']
+  devmenu1_reopen: after 'MENU close (active=0:True) then SHOW halt' | firmware writes=235008 nonzero=188303 values=[0, 127, 143, 162, 255] dirty=[24, 48, 599, 479] sha256=f9aa1e200916e345 writer PCs=['0x104837da', '0x104837ea', '0x104837f6', '0x10483800', '0x10483810', '0x1048381c', '0x10483828', '0x10483832', '0x10483842', '0x10483852', '0x1048385c', '0x10483866']
+
+[diffs]
+  devmenu1_initial vs devmenu1_idle: {'changed_bytes': 0, 'bbox': None}
+  devmenu1_initial vs devmenu1_down: {'changed_bytes': 34632, 'bbox': [26, 96, 599, 191]}
+  devmenu1_initial vs devmenu2: {'changed_bytes': 68421, 'bbox': [26, 50, 599, 431]}
+  devmenu1_initial vs devmenu1_return: {'changed_bytes': 36458, 'bbox': [26, 96, 599, 431]}
+  devmenu1_down vs devmenu1_return: {'changed_bytes': 34734, 'bbox': [26, 144, 599, 431]}
+  devmenu1_return vs devmenu1_reopen: {'changed_bytes': 0, 'bbox': None}
+
+[timings]
+  create session: 0.02s
+  SHOW (DevMenu1 onOpen + draw): 9.81s
+  idle event: 0.0s
+  DOWN (redraw): 8.93s
+  page transition DevMenu1->page2: 6.81s
+  page transition page2->DevMenu1: 8.97s
+  bring-up: 7.12s   total: 97.6s
+
+[observer calls at former NULL sites]
+  0x106212a8: {'target': '0x106a9fc2', 'count': 2}
+  0x10621268: {'target': '0x10620d1c', 'count': 1}
+
+[.data image restored] ROM ['0x1000ac00', '0x1000f800'] -> RAM +0xafff9988 (19456 bytes)
+[LUT programmed by firmware]
+  bank 0x40040400: 256 entries, writer PCs ['0x1061f14c', '0x1061f164', '0x1061f17a', '0x1061f18c', '0x1061f19e', '0x1069b2b2', '0x1069b2ca', '0x1069b2e0', '0x1069b2f2', '0x1069b304', '0x1069e146', '0x1069e15e', '0x1069e174', '0x1069e186', '0x1069e198']
+     index 0: reg 0x7008080 -> RGBA (0, 0, 0, 255)
+     index 127: reg 0x69d4ea -> RGBA (254, 0, 254, 0)
+     index 143: reg 0x74c54ff -> RGBA (254, 0, 0, 255)
+     index 162: reg 0x70ebf75 -> RGBA (0, 0, 126, 255)
+     index 255: reg 0x7ff7f80 -> RGBA (255, 255, 253, 255)
+  bank 0x40040c00: 256 entries, writer PCs ['0x1061f14c', '0x1061f164', '0x1061f17a', '0x1061f18c', '0x1061f19e', '0x1069b2b2', '0x1069b2ca', '0x1069b2e0', '0x1069b2f2', '0x1069b304', '0x1069e146', '0x1069e15e', '0x1069e174', '0x1069e186', '0x1069e198']
+     index 0: reg 0x7008080 -> RGBA (0, 0, 0, 255)
+     index 127: reg 0x69d4ea -> RGBA (254, 0, 254, 0)
+     index 143: reg 0x74c54ff -> RGBA (254, 0, 0, 255)
+     index 162: reg 0x70ebf75 -> RGBA (0, 0, 126, 255)
+     index 255: reg 0x7ff7f80 -> RGBA (255, 255, 253, 255)
+  bank 0x40050400: 256 entries, writer PCs ['0x1061f14c', '0x1061f164', '0x1061f17a', '0x1061f18c', '0x1061f19e', '0x1069b2b2', '0x1069b2ca', '0x1069b2e0', '0x1069b2f2', '0x1069b304', '0x1069e146', '0x1069e15e', '0x1069e174', '0x1069e186', '0x1069e198']
+     index 0: reg 0x7008080 -> RGBA (0, 0, 0, 255)
+     index 127: reg 0x69d4ea -> RGBA (254, 0, 254, 0)
+     index 143: reg 0x74c54ff -> RGBA (254, 0, 0, 255)
+     index 162: reg 0x70ebf75 -> RGBA (0, 0, 126, 255)
+     index 255: reg 0x7ff7f80 -> RGBA (255, 255, 253, 255)

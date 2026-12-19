@@ -1,0 +1,11 @@
+digraph graphics {
+  node [shape=box,fontsize=9]; rankdir=LR;
+  n101fbdf6 [label="icon_widget\n0x101fbdf6", style=filled, fillcolor=lightyellow];
+  n1040512c [label="icon_get_bitmap (async; 12 syscalls)\n0x1040512c", style=filled, fillcolor=lightyellow];
+  n1040548a [label="icon_source_getter\n0x1040548a", style=filled, fillcolor=lightyellow];
+  n104054d2 [label="icon_descriptor_loader (table 0x10100008)\n0x104054d2", style=filled, fillcolor=lightyellow];
+  n10483544 [label="string_renderer (glyph blit into 8bpp surface)\n0x10483544", style=filled, fillcolor=lightyellow];
+  n104837da [label="glyph_blit_loop\n0x104837da", style=filled, fillcolor=lightyellow];
+  n101fc472 [label="0x101fc472\n0x101fc472", color=gray];
+  n101fbdf6 -> n101fc472;
+}

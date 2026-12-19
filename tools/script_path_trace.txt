@@ -1,0 +1,58 @@
+P3NTAX M19 — service-script path OPEN_DEBUG_MENU, executed by the ORIGINAL firmware on the full stack (offline, private RAM)
+card dir: <project>/interfaces-branch/tools/virtual_card  script file: 00077680.536  content: b'[OPEN_DEBUG_MENU]\r\n'
+
+== host boundaries ==
+  module-init order: RECONSTRUCTED: CHAIN/HOLDERS order chosen by dependency (NULL-lookup logging); inits are original firmware
+  scratch instances: RECONSTRUCTED for 0x1067d4c4 and 0x10698272 (no static-instance row found)
+  FR I/O model: 0x0..0xfff and 0x40000000..0x5fffffff read 0 except 0xa2 whose bit1 toggles per read (LCD handshake); writes logged
+  VRAM: plain emulated memory at the addresses the firmware programs (0x19c800.. for the OSD surface)
+  inherited: allocator 0x101f55ae, int #0x40 -> 0, display notify 0x104a9486 -> 0 (M14)
+  data image: RECONSTRUCTED: ROM 0x1000ac00..0x1000f800 copied to RAM +0xafff9988 before bring-up (bootloader's job in the camera)
+  YCbCr->RGB: RECONSTRUCTED: BT.601 full-range matrix for colour exports; alpha mode 7/3/0 -> 255/128/0 (INFERRED from the LUT field 0x104af87a..)
+  RTOS flags: RECONSTRUCTED: int #0x40 gate for acre_flg/cre_flg/set_flg/clr_flg/wai_flg (kernel entries 0x100f98e8/0x100f9f8c/0x100fad28/0x100f9f20/0x100fc2c4, uITRON semantics: OR-wait when mode bit0 set); an unsatisfied wait on the scheduled task's flag or on a flag executed code has set stops the run (BLOCK); an unsatisfied wait on any other flag is answered without a pattern as in M14/M16 (recorded as foreign-ack); other syscalls return 0 as in M14
+  RTOS memory pool: RECONSTRUCTED: cre_mpl 0x100f9a10 records the firmware's pool table (0x106f14f8: pool 4 = 0x80300000, 4 MB); pget_mpl 0x100fd83c bump-allocates inside that pool's declared range; rel_mpl 0x100faa14 is a no-op; the physical mapping of the 0x80000000 window is UNKNOWN (it is where the firmware's own table puts its working buffers, including the display surfaces)
+  SD card: RECONSTRUCTED: host media-service object registered as id 0xb0 (what the card-mount module 0x104a5018 registers after the SD host controller identifies a card); it serves ready/present/read-sector from a host-built FAT16 image (p3ntax_vcard.py); every other slot traps; the firmware's FS object, FAT volume driver and FAT library run unchanged
+  card insertion: RECONSTRUCTED: the host calls the file manager's start (0x1058f182) and mount (0x1058f99e) methods, which the camera's boot sequence / card-detect handler would call
+  task scheduler: RECONSTRUCTED: the host invokes the service screen's task body 0x1060f704 once after onOpen (the kernel would wake it on the flag); it stops at its second wait
+  file manager init: see ScriptRuntime.steps: 0x1058f040 is attempted; if it does not halt, the host performs only its FS-object copy (0x1058f110) and records that
+
+== preparation (firmware steps) ==
+  {"step": "register virtual card as service 0xb0 (firmware wrapper)", "entry": "0x101f3daa", "status": "halt", "insns": 62, "ret": "0x1", "pc": "0xdead0000", "secs": 0.0, "error": null, "found": 3225493632}
+  {"step": "file-manager singleton 0x1058f00e()", "entry": "0x1058f00e", "status": "halt", "insns": 54, "ret": "0xc005e58c", "pc": "0xdead0000", "secs": 0.0, "error": null}
+  {"step": "file-manager init 0x1058f040(mgr) [runs storage init 0x106c1d32 inside]", "entry": "0x1058f040", "status": "halt", "insns": 311423, "ret": "0x1", "pc": "0xdead0000", "secs": 1.39, "error": null, "storage_init_called": [274264208], "copied_by_firmware": true}
+  {"step": "file-manager start 0x1058f182(mgr) [storage 'start' phase: FAT disk callbacks registered]", "entry": "0x1058f182", "status": "halt", "insns": 530609, "ret": "0x1", "pc": "0xdead0000", "secs": 2.28, "error": null, "fat_register_calls": [275507044]}
+  {"step": "card inserted -> FS mount 0x106c18d4(fs, 'C') [as the card module 0x104b38ae does]", "entry": "0x106c18d4", "status": "halt", "insns": 2241, "ret": "0x1", "pc": "0xdead0000", "secs": 0.01, "error": null, "mgr_plus8_is_fs": false, "fat_lib_mount_calls": [275510078], "drive_C_object": "0xc0412594", "fs_status": 0, "card_slots": [[1, 24], [1, 72], [1, 88]], "sector_reads": 1}
+
+== SHOW mode 1 (service-command screen) ==
+  status=halt insns=497438 opened_flag=1 active_screen=0xc006c090
+  reader 0x1060f75a called from ['0x1060f586']; line reader calls=2; cascade 0x1060f9aa from ['0x1060f93e']; strcmp calls=40
+  req writes (pc, index, value): [('0x1060f416', 37, 255), ('0x1061005c', 35, 1)]
+  flag set (0x101f4e18) from ['0x1060f5a6']; flag log tail: [('wai_flg', 1, 1, 270487170, 'foreign-ack'), ('clr_flg', 1, 4294967294, 270487106), ('clr_flg', 1, 4294967293, 270487106), ('wai_flg', 1, 2, 270487170, 'foreign-ack'), ('clr_flg', 1, 4294967293, 270487106), ('set_flg', 17, 1, 270487074)]
+  card slots during SHOW: [(1, '0x48'), (1, '0x58')]; sector reads: [(0, 1), (0, 1), (1, 64), (129, 1), (1, 4), (161, 1)]
+
+== task body 0x1060f704 (host scheduler step) ==
+  status=stop insns=661 blocked={'flag': 17, 'pattern': 1, 'current': 0, 'pc': 270487170} log=['0x101f4e82: int #0x40 BLOCK (r12=0x100fc2c4)']
+  executor entries (pc, tag, ctx, req): [('0x10610068', 'executor-entry', '0xc006c090', '0xc006c10d')]
+  req[0x23] branch hits: [('0x1061111a', 'exec-branch')]; DEV_OPEN 0x106114f8 called from ['0x10611126']
+  stored child ctx+0xac = 0xc006c148 by ['0x1060f750']; done flag ctx+0x7c = 1 by ['0x1060f758']
+  wait log tail: [('clr_flg', 1, 4294967294, 270487106), ('wai_flg', 1, 1, 270487170, 'foreign-ack'), ('clr_flg', 1, 4294967294, 270487106), ('wai_flg', 17, 1, 270487170, 'BLOCK')]
+
+== next event (idle) ==
+  status=halt handler_return=0xc006c148 src=0xc006c090 dst=0xc006c148
+  onClose: [('0x1060c36c', '0xc006c090', '0x1060f5b6')]  onOpen: [('0x1060c388', '0xc006c148', '0x10611674')]
+  session+0x50 writers: ['0x1060c35a', '0x1060c35a']
+
+== frames ==
+  service_screen: base=0xc0b1c800 writes=0 nonzero=0 values=[0] sha256=1ce01a290bb5d79f.. verified=False ['no firmware pixel writes', 'writer PCs not firmware', 'buffer entirely zero']
+  devmenu_via_script: base=0xc0b1c800 writes=235008 nonzero=188303 values=[0, 127, 143, 162, 255] sha256=050d05ba57fcdc0f.. verified=True []
+  devmenu_via_script_down: base=0xc0b1c800 writes=235008 nonzero=188303 values=[0, 127, 143, 162, 255] sha256=64ce00ffa3c69aad.. verified=True []
+
+== provenance ==
+  M16 initial frame sha256 050d05ba57fcdc0f.. == devmenu_via_script: True
+  M16 down frame sha256 64ce00ffa3c69aad.. == devmenu_via_script_down: True
+  draw surface session+0xac = 0xc0b1c800; LCD block B OSD register = {'base': 11651072, 'width': 720, 'height': 480, 'pitch': 720}
+  = main pool 0xc0980000 + 0x19c800  (M16/M18 reported 0x19c800: the same surface, then relative to a NULL pool block)
+  pools (firmware table 0x106f14f8 via cre_mpl): 1: base 0xe0000000 size 0x20000000 used 0x0, 2: base 0xc0980000 size 0x1f680000 used 0x400000, 3: base 0xc0900000 size 0x80000 used 0x0, 4: base 0x80700000 size 0x200000 used 0x4f080, 5: base 0x80300000 size 0x400000 used 0xab30, 6: base 0x80200000 size 0x100000 used 0x6800, 7: base 0x6a015800 size 0x1800 used 0x0, 8: base 0x6a017000 size 0x19000 used 0x0
+  card: {'image_sectors': 16384, 'files': {'00077680.536': {'first_cluster': 2, 'clusters': 1, 'size': 19, 'lba': 161}}, 'sector_reads': 7, 'lbas_read': [0, 1, 129, 161], 'slots_called': [(1, 24), (1, 72), (1, 88), (2, 24)]}
+  flags: {'task_flag': 17, 'foreign_acks': 21, 'blocked': {'flag': 17, 'pattern': 1, 'current': 0, 'pc': 270487170}, 'other_syscalls': 2496}
+  total 31.9s

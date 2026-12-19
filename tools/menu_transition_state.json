@@ -1,0 +1,3827 @@
+{
+ "boundaries": {
+  "allocator 0x101f55ae": "bump allocator (memory only)",
+  "int #0x40": "RTOS syscalls return 0 (task/flag/semaphore create, display-on wait, exit query 0x101f4e82)",
+  "display notify 0x104a9486": "returns 0: its boot-registered observer (*(state+4)) is NULL in private RAM",
+  "key-state record": "0x48 bytes encoded with the firmware key table; this is the only input the host supplies",
+  "NOT modelled": "settings service at obj+0x14 (OK key -> 0x10615fc0 calls through NULL), display surfaces (display+0xc0/+0xc4 -> driver observer call @0 at 0x10621268), exit receiver session+0x3c (registered by the command layer 0x105e3b6e; NULL here, so the close signal has no receiver)"
+ },
+ "trace": [
+  {
+   "event": "create_session",
+   "status": "halt",
+   "insns": "0x16a0",
+   "return": "0x1",
+   "session": "0xc0400000",
+   "session_vtable": "0x1079ecb0",
+   "session_vt_writer_pc": [
+    "0x1060bee2"
+   ],
+   "display_handle": "0xc005ca18",
+   "event_vtable_at_sess54": "0x107810d4",
+   "event_vt_writer_pc": [
+    "0x104b71dc"
+   ],
+   "dev_open_called_from": [
+    "0x1060c4ec",
+    "0x1060c4f8",
+    "0x1060c50e",
+    "0x1060c52e",
+    "0x1060c5c8"
+   ],
+   "dev_vtable": "0x1079fcf0",
+   "dev_selection": "0x2",
+   "ring_next_of_dev": "0xc006c2e4",
+   "ring_prev_of_dev": "0xc006c1b8",
+   "rtos_syscalls": "0x18"
+  },
+  {
+   "event": "show",
+   "status": "halt",
+   "insns": "0x22be73",
+   "mode": "0x3",
+   "open_routine_called": [
+    "0x1060c296"
+   ],
+   "onopen_calls": [
+    {
+     "caller_pc": "0x1060c2c2",
+     "object": "0xc006c148",
+     "vtable": "0x1079fcf0",
+     "slot": "0x1",
+     "fnptr_addr": "0x1079fd04",
+     "fn": "0x10611674",
+     "adjustor": "0x0"
+    }
+   ],
+   "onopen_entries": [
+    {
+     "pc": "0x10611674",
+     "this": "0xc006c148",
+     "return_addr": "0x1060c2c6"
+    }
+   ],
+   "onclose_calls": [],
+   "current_screen": "0xc006c148",
+   "current_screen_writers": [
+    "0x1060c29c",
+    "0x1060c2cc"
+   ],
+   "opened_flag": "0x1",
+   "opened_flag_writers": [
+    "0x1060c2a8",
+    "0x1060c304"
+   ],
+   "handler_cached": [],
+   "rtos_syscalls_in_show": "0x1a"
+  },
+  {
+   "event": "press DOWN",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x22be0a",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c148",
+    "page": "DevMenu1",
+    "selection": "0x2",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c148",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c148",
+    "fn": "0x1061152a",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c148",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x1060c8e2",
+     "0x40",
+     "0x0"
+    ],
+    [
+     "0x106115a8",
+     "0x54",
+     "0x3"
+    ],
+    [
+     "0x10611ba4",
+     "0x5c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6",
+    "0x104b734a",
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c148",
+    "page": "DevMenu1",
+    "selection": "0x3",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c148"
+  },
+  {
+   "event": "press DOWN",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x22be0a",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c148",
+    "page": "DevMenu1",
+    "selection": "0x3",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c148",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c148",
+    "fn": "0x1061152a",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c148",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x1060c8e2",
+     "0x40",
+     "0x0"
+    ],
+    [
+     "0x106115a8",
+     "0x54",
+     "0x4"
+    ],
+    [
+     "0x10611ba4",
+     "0x5c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6",
+    "0x104b734a",
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c148",
+    "page": "DevMenu1",
+    "selection": "0x4",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c148"
+  },
+  {
+   "event": "press DOWN",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x22be0a",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c148",
+    "page": "DevMenu1",
+    "selection": "0x4",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c148",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c148",
+    "fn": "0x1061152a",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c148",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x1060c8e2",
+     "0x40",
+     "0x0"
+    ],
+    [
+     "0x106115a8",
+     "0x54",
+     "0x5"
+    ],
+    [
+     "0x10611ba4",
+     "0x5c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6",
+    "0x104b734a",
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c148",
+    "page": "DevMenu1",
+    "selection": "0x5",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c148"
+  },
+  {
+   "event": "press DOWN",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x22be0a",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c148",
+    "page": "DevMenu1",
+    "selection": "0x5",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c148",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c148",
+    "fn": "0x1061152a",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c148",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x1060c8e2",
+     "0x40",
+     "0x0"
+    ],
+    [
+     "0x106115a8",
+     "0x54",
+     "0x6"
+    ],
+    [
+     "0x10611ba4",
+     "0x5c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6",
+    "0x104b734a",
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c148",
+    "page": "DevMenu1",
+    "selection": "0x6",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c148"
+  },
+  {
+   "event": "press DOWN",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x22be0a",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c148",
+    "page": "DevMenu1",
+    "selection": "0x6",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c148",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c148",
+    "fn": "0x1061152a",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c148",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x1060c8e2",
+     "0x40",
+     "0x0"
+    ],
+    [
+     "0x106115a8",
+     "0x54",
+     "0x7"
+    ],
+    [
+     "0x10611ba4",
+     "0x5c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6",
+    "0x104b734a",
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c148",
+    "page": "DevMenu1",
+    "selection": "0x7",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c148"
+  },
+  {
+   "event": "press DOWN",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x22be0a",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c148",
+    "page": "DevMenu1",
+    "selection": "0x7",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c148",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c148",
+    "fn": "0x1061152a",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c148",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x1060c8e2",
+     "0x40",
+     "0x0"
+    ],
+    [
+     "0x106115a8",
+     "0x54",
+     "0x8"
+    ],
+    [
+     "0x10611ba4",
+     "0x5c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6",
+    "0x104b734a",
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c148",
+    "page": "DevMenu1",
+    "selection": "0x8",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c148"
+  },
+  {
+   "event": "press DOWN",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x1a5ca8",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c148",
+    "page": "DevMenu1",
+    "selection": "0x8",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c148",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c148",
+    "fn": "0x1061152a",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c1b8",
+   "onClose": [
+    {
+     "pc": "0x1060c36c",
+     "object": "0xc006c148",
+     "fn": "0x106116ac"
+    }
+   ],
+   "onOpen": [
+    {
+     "pc": "0x1060c388",
+     "object": "0xc006c1b8",
+     "fn": "0x10611e2c"
+    }
+   ],
+   "onOpen_return": [
+    "0xc006c1b8"
+   ],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a",
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x1060c8e2",
+     "0x40",
+     "0x0"
+    ],
+    [
+     "0x10611ba4",
+     "0x5c",
+     "0x0"
+    ],
+    [
+     "0x106116b8",
+     "0x64",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6",
+    "0x104b734a",
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c1b8",
+    "page": "page2",
+    "selection": "0x2",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c1b8"
+  },
+  {
+   "event": "press DOWN",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x1a5ac0",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c1b8",
+    "page": "page2",
+    "selection": "0x2",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c1b8",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c1b8",
+    "fn": "0x10611cee",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c1b8",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x1060c8e2",
+     "0x40",
+     "0x0"
+    ],
+    [
+     "0x10611d60",
+     "0x54",
+     "0x3"
+    ],
+    [
+     "0x106121e4",
+     "0x5c",
+     "0x0"
+    ],
+    [
+     "0x10612204",
+     "0x5d",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6",
+    "0x104b734a",
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c1b8",
+    "page": "page2",
+    "selection": "0x3",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c1b8"
+  },
+  {
+   "event": "press DOWN",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x1a5ac0",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c1b8",
+    "page": "page2",
+    "selection": "0x3",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c1b8",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c1b8",
+    "fn": "0x10611cee",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c1b8",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x1060c8e2",
+     "0x40",
+     "0x0"
+    ],
+    [
+     "0x10611d60",
+     "0x54",
+     "0x4"
+    ],
+    [
+     "0x106121e4",
+     "0x5c",
+     "0x0"
+    ],
+    [
+     "0x10612204",
+     "0x5d",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6",
+    "0x104b734a",
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c1b8",
+    "page": "page2",
+    "selection": "0x4",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c1b8"
+  },
+  {
+   "event": "press DOWN",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x1a5ac0",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c1b8",
+    "page": "page2",
+    "selection": "0x4",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c1b8",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c1b8",
+    "fn": "0x10611cee",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c1b8",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x1060c8e2",
+     "0x40",
+     "0x0"
+    ],
+    [
+     "0x10611d60",
+     "0x54",
+     "0x5"
+    ],
+    [
+     "0x106121e4",
+     "0x5c",
+     "0x0"
+    ],
+    [
+     "0x10612204",
+     "0x5d",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6",
+    "0x104b734a",
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c1b8",
+    "page": "page2",
+    "selection": "0x5",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c1b8"
+  },
+  {
+   "event": "press DOWN",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x1a5ac0",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c1b8",
+    "page": "page2",
+    "selection": "0x5",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c1b8",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c1b8",
+    "fn": "0x10611cee",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c1b8",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x1060c8e2",
+     "0x40",
+     "0x0"
+    ],
+    [
+     "0x10611d60",
+     "0x54",
+     "0x6"
+    ],
+    [
+     "0x106121e4",
+     "0x5c",
+     "0x0"
+    ],
+    [
+     "0x10612204",
+     "0x5d",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6",
+    "0x104b734a",
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c1b8",
+    "page": "page2",
+    "selection": "0x6",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c1b8"
+  },
+  {
+   "event": "press DOWN",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x1ae81c",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c1b8",
+    "page": "page2",
+    "selection": "0x6",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c1b8",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c1b8",
+    "fn": "0x10611cee",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c21c",
+   "onClose": [
+    {
+     "pc": "0x1060c36c",
+     "object": "0xc006c1b8",
+     "fn": "0x10611e5e"
+    }
+   ],
+   "onOpen": [
+    {
+     "pc": "0x1060c388",
+     "object": "0xc006c21c",
+     "fn": "0x106123b0"
+    }
+   ],
+   "onOpen_return": [
+    "0xc006c21c"
+   ],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a",
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x1060c8e2",
+     "0x40",
+     "0x0"
+    ],
+    [
+     "0x106121e4",
+     "0x5c",
+     "0x0"
+    ],
+    [
+     "0x10612204",
+     "0x5d",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6",
+    "0x104b734a",
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c21c",
+    "page": "page3",
+    "selection": "0x2",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c21c"
+  },
+  {
+   "event": "press DOWN",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x1ae640",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c21c",
+    "page": "page3",
+    "selection": "0x2",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c21c",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c21c",
+    "fn": "0x106122c0",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c21c",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x1060c8e2",
+     "0x40",
+     "0x0"
+    ],
+    [
+     "0x10612320",
+     "0x54",
+     "0x3"
+    ],
+    [
+     "0x10612844",
+     "0x5c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6",
+    "0x104b734a",
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c21c",
+    "page": "page3",
+    "selection": "0x3",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c21c"
+  },
+  {
+   "event": "press DOWN",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x1ae640",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c21c",
+    "page": "page3",
+    "selection": "0x3",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c21c",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c21c",
+    "fn": "0x106122c0",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c21c",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x1060c8e2",
+     "0x40",
+     "0x0"
+    ],
+    [
+     "0x10612320",
+     "0x54",
+     "0x4"
+    ],
+    [
+     "0x10612844",
+     "0x5c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6",
+    "0x104b734a",
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c21c",
+    "page": "page3",
+    "selection": "0x4",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c21c"
+  },
+  {
+   "event": "press DOWN",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x1ae640",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c21c",
+    "page": "page3",
+    "selection": "0x4",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c21c",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c21c",
+    "fn": "0x106122c0",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c21c",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x1060c8e2",
+     "0x40",
+     "0x0"
+    ],
+    [
+     "0x10612320",
+     "0x54",
+     "0x5"
+    ],
+    [
+     "0x10612844",
+     "0x5c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6",
+    "0x104b734a",
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c21c",
+    "page": "page3",
+    "selection": "0x5",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c21c"
+  },
+  {
+   "event": "press DOWN",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x1ae640",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c21c",
+    "page": "page3",
+    "selection": "0x5",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c21c",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c21c",
+    "fn": "0x106122c0",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c21c",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x1060c8e2",
+     "0x40",
+     "0x0"
+    ],
+    [
+     "0x10612320",
+     "0x54",
+     "0x6"
+    ],
+    [
+     "0x10612844",
+     "0x5c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6",
+    "0x104b734a",
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c21c",
+    "page": "page3",
+    "selection": "0x6",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c21c"
+  },
+  {
+   "event": "press DOWN",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x173700",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c21c",
+    "page": "page3",
+    "selection": "0x6",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c21c",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c21c",
+    "fn": "0x106122c0",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c280",
+   "onClose": [
+    {
+     "pc": "0x1060c36c",
+     "object": "0xc006c21c",
+     "fn": "0x106123d8"
+    }
+   ],
+   "onOpen": [
+    {
+     "pc": "0x1060c388",
+     "object": "0xc006c280",
+     "fn": "0x10612a32"
+    }
+   ],
+   "onOpen_return": [
+    "0xc006c280"
+   ],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a",
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x1060c8e2",
+     "0x40",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6",
+    "0x104b734a",
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c280",
+    "page": "page4",
+    "selection": "0x2",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c280"
+  },
+  {
+   "event": "press DOWN",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x173531",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c280",
+    "page": "page4",
+    "selection": "0x2",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c280",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c280",
+    "fn": "0x10612924",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c280",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x1060c8e2",
+     "0x40",
+     "0x0"
+    ],
+    [
+     "0x10612988",
+     "0x54",
+     "0x3"
+    ],
+    [
+     "0x10612ce8",
+     "0x5c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6",
+    "0x104b734a",
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c280",
+    "page": "page4",
+    "selection": "0x3",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c280"
+  },
+  {
+   "event": "press DOWN",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x173531",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c280",
+    "page": "page4",
+    "selection": "0x3",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c280",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c280",
+    "fn": "0x10612924",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c280",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x1060c8e2",
+     "0x40",
+     "0x0"
+    ],
+    [
+     "0x10612988",
+     "0x54",
+     "0x4"
+    ],
+    [
+     "0x10612ce8",
+     "0x5c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6",
+    "0x104b734a",
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c280",
+    "page": "page4",
+    "selection": "0x4",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c280"
+  },
+  {
+   "event": "press DOWN",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x173531",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c280",
+    "page": "page4",
+    "selection": "0x4",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c280",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c280",
+    "fn": "0x10612924",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c280",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x1060c8e2",
+     "0x40",
+     "0x0"
+    ],
+    [
+     "0x10612988",
+     "0x54",
+     "0x5"
+    ],
+    [
+     "0x10612ce8",
+     "0x5c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6",
+    "0x104b734a",
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c280",
+    "page": "page4",
+    "selection": "0x5",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c280"
+  },
+  {
+   "event": "press DOWN",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x2334ed",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c280",
+    "page": "page4",
+    "selection": "0x5",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c280",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c280",
+    "fn": "0x10612924",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c2e4",
+   "onClose": [
+    {
+     "pc": "0x1060c36c",
+     "object": "0xc006c280",
+     "fn": "0x10612a5a"
+    }
+   ],
+   "onOpen": [
+    {
+     "pc": "0x1060c388",
+     "object": "0xc006c2e4",
+     "fn": "0x10612ecc"
+    }
+   ],
+   "onOpen_return": [
+    "0xc006c2e4"
+   ],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a",
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x1060c8e2",
+     "0x40",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6",
+    "0x104b734a",
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c2e4",
+    "page": "page5",
+    "selection": "0x2",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c2e4"
+  },
+  {
+   "event": "press DOWN",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x23331e",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c2e4",
+    "page": "page5",
+    "selection": "0x2",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c2e4",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c2e4",
+    "fn": "0x10612d98",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c2e4",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x1060c8e2",
+     "0x40",
+     "0x0"
+    ],
+    [
+     "0x10612e0a",
+     "0x54",
+     "0x3"
+    ],
+    [
+     "0x106132cc",
+     "0x5c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6",
+    "0x104b734a",
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c2e4",
+    "page": "page5",
+    "selection": "0x3",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c2e4"
+  },
+  {
+   "event": "press DOWN",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x23331e",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c2e4",
+    "page": "page5",
+    "selection": "0x3",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c2e4",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c2e4",
+    "fn": "0x10612d98",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c2e4",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x1060c8e2",
+     "0x40",
+     "0x0"
+    ],
+    [
+     "0x10612e0a",
+     "0x54",
+     "0x4"
+    ],
+    [
+     "0x106132cc",
+     "0x5c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6",
+    "0x104b734a",
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c2e4",
+    "page": "page5",
+    "selection": "0x4",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c2e4"
+  },
+  {
+   "event": "press DOWN",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x23331e",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c2e4",
+    "page": "page5",
+    "selection": "0x4",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c2e4",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c2e4",
+    "fn": "0x10612d98",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c2e4",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x1060c8e2",
+     "0x40",
+     "0x0"
+    ],
+    [
+     "0x10612e0a",
+     "0x54",
+     "0x5"
+    ],
+    [
+     "0x106132cc",
+     "0x5c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6",
+    "0x104b734a",
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c2e4",
+    "page": "page5",
+    "selection": "0x5",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c2e4"
+  },
+  {
+   "event": "press DOWN",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x23331e",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c2e4",
+    "page": "page5",
+    "selection": "0x5",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c2e4",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c2e4",
+    "fn": "0x10612d98",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c2e4",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x1060c8e2",
+     "0x40",
+     "0x0"
+    ],
+    [
+     "0x10612e0a",
+     "0x54",
+     "0x6"
+    ],
+    [
+     "0x106132cc",
+     "0x5c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6",
+    "0x104b734a",
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c2e4",
+    "page": "page5",
+    "selection": "0x6",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c2e4"
+  },
+  {
+   "event": "press DOWN",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x23331e",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c2e4",
+    "page": "page5",
+    "selection": "0x6",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c2e4",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c2e4",
+    "fn": "0x10612d98",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c2e4",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x1060c8e2",
+     "0x40",
+     "0x0"
+    ],
+    [
+     "0x10612e0a",
+     "0x54",
+     "0x7"
+    ],
+    [
+     "0x106132cc",
+     "0x5c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6",
+    "0x104b734a",
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c2e4",
+    "page": "page5",
+    "selection": "0x7",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c2e4"
+  },
+  {
+   "event": "press DOWN",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x23331e",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c2e4",
+    "page": "page5",
+    "selection": "0x7",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c2e4",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c2e4",
+    "fn": "0x10612d98",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c2e4",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x1060c8e2",
+     "0x40",
+     "0x0"
+    ],
+    [
+     "0x10612e0a",
+     "0x54",
+     "0x8"
+    ],
+    [
+     "0x106132cc",
+     "0x5c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6",
+    "0x104b734a",
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c2e4",
+    "page": "page5",
+    "selection": "0x8",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c2e4"
+  },
+  {
+   "event": "press DOWN",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x22c05b",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c2e4",
+    "page": "page5",
+    "selection": "0x8",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c2e4",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c2e4",
+    "fn": "0x10612d98",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c148",
+   "onClose": [
+    {
+     "pc": "0x1060c36c",
+     "object": "0xc006c2e4",
+     "fn": "0x10612ef4"
+    }
+   ],
+   "onOpen": [
+    {
+     "pc": "0x1060c388",
+     "object": "0xc006c148",
+     "fn": "0x10611674"
+    }
+   ],
+   "onOpen_return": [
+    "0xc006c148"
+   ],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a",
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x1060c8e2",
+     "0x40",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6",
+    "0x104b734a",
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c148",
+    "page": "DevMenu1",
+    "selection": "0x2",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c148"
+  },
+  {
+   "event": "press UP",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x233487",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c148",
+    "page": "DevMenu1",
+    "selection": "0x2",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c148",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c148",
+    "fn": "0x1061152a",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c2e4",
+   "onClose": [
+    {
+     "pc": "0x1060c36c",
+     "object": "0xc006c148",
+     "fn": "0x106116ac"
+    }
+   ],
+   "onOpen": [
+    {
+     "pc": "0x1060c388",
+     "object": "0xc006c2e4",
+     "fn": "0x10612ecc"
+    }
+   ],
+   "onOpen_return": [
+    "0xc006c2e4"
+   ],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a",
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x10611ba4",
+     "0x5c",
+     "0x0"
+    ],
+    [
+     "0x106116b8",
+     "0x64",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c2e4",
+    "page": "page5",
+    "selection": "0x8",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c2e4"
+  },
+  {
+   "event": "press UP",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x2332ab",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c2e4",
+    "page": "page5",
+    "selection": "0x8",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c2e4",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c2e4",
+    "fn": "0x10612d98",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c2e4",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x10612dd6",
+     "0x54",
+     "0x7"
+    ],
+    [
+     "0x106132cc",
+     "0x5c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c2e4",
+    "page": "page5",
+    "selection": "0x7",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c2e4"
+  },
+  {
+   "event": "press UP",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x2332ab",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c2e4",
+    "page": "page5",
+    "selection": "0x7",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c2e4",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c2e4",
+    "fn": "0x10612d98",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c2e4",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x10612dd6",
+     "0x54",
+     "0x6"
+    ],
+    [
+     "0x106132cc",
+     "0x5c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c2e4",
+    "page": "page5",
+    "selection": "0x6",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c2e4"
+  },
+  {
+   "event": "press UP",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x2332ab",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c2e4",
+    "page": "page5",
+    "selection": "0x6",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c2e4",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c2e4",
+    "fn": "0x10612d98",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c2e4",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x10612dd6",
+     "0x54",
+     "0x5"
+    ],
+    [
+     "0x106132cc",
+     "0x5c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c2e4",
+    "page": "page5",
+    "selection": "0x5",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c2e4"
+  },
+  {
+   "event": "press UP",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x2332ab",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c2e4",
+    "page": "page5",
+    "selection": "0x5",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c2e4",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c2e4",
+    "fn": "0x10612d98",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c2e4",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x10612dd6",
+     "0x54",
+     "0x4"
+    ],
+    [
+     "0x106132cc",
+     "0x5c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c2e4",
+    "page": "page5",
+    "selection": "0x4",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c2e4"
+  },
+  {
+   "event": "press UP",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x2332ab",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c2e4",
+    "page": "page5",
+    "selection": "0x4",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c2e4",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c2e4",
+    "fn": "0x10612d98",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c2e4",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x10612dd6",
+     "0x54",
+     "0x3"
+    ],
+    [
+     "0x106132cc",
+     "0x5c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c2e4",
+    "page": "page5",
+    "selection": "0x3",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c2e4"
+  },
+  {
+   "event": "press UP",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x2332ab",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c2e4",
+    "page": "page5",
+    "selection": "0x3",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c2e4",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c2e4",
+    "fn": "0x10612d98",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c2e4",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x10612dd6",
+     "0x54",
+     "0x2"
+    ],
+    [
+     "0x106132cc",
+     "0x5c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c2e4",
+    "page": "page5",
+    "selection": "0x2",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c2e4"
+  },
+  {
+   "event": "press UP",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x17368d",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c2e4",
+    "page": "page5",
+    "selection": "0x2",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c2e4",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c2e4",
+    "fn": "0x10612d98",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c280",
+   "onClose": [
+    {
+     "pc": "0x1060c36c",
+     "object": "0xc006c2e4",
+     "fn": "0x10612ef4"
+    }
+   ],
+   "onOpen": [
+    {
+     "pc": "0x1060c388",
+     "object": "0xc006c280",
+     "fn": "0x10612a32"
+    }
+   ],
+   "onOpen_return": [
+    "0xc006c280"
+   ],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a",
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c280",
+    "page": "page4",
+    "selection": "0x5",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c280"
+  },
+  {
+   "event": "press UP",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x1734be",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c280",
+    "page": "page4",
+    "selection": "0x5",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c280",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c280",
+    "fn": "0x10612924",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c280",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x10612954",
+     "0x54",
+     "0x4"
+    ],
+    [
+     "0x10612ce8",
+     "0x5c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c280",
+    "page": "page4",
+    "selection": "0x4",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c280"
+  },
+  {
+   "event": "press UP",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x1734be",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c280",
+    "page": "page4",
+    "selection": "0x4",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c280",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c280",
+    "fn": "0x10612924",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c280",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x10612954",
+     "0x54",
+     "0x3"
+    ],
+    [
+     "0x10612ce8",
+     "0x5c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c280",
+    "page": "page4",
+    "selection": "0x3",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c280"
+  },
+  {
+   "event": "press UP",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x1734be",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c280",
+    "page": "page4",
+    "selection": "0x3",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c280",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c280",
+    "fn": "0x10612924",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c280",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x10612954",
+     "0x54",
+     "0x2"
+    ],
+    [
+     "0x10612ce8",
+     "0x5c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c280",
+    "page": "page4",
+    "selection": "0x2",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c280"
+  },
+  {
+   "event": "press UP",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x1ae79d",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c280",
+    "page": "page4",
+    "selection": "0x2",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c280",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c280",
+    "fn": "0x10612924",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c21c",
+   "onClose": [
+    {
+     "pc": "0x1060c36c",
+     "object": "0xc006c280",
+     "fn": "0x10612a5a"
+    }
+   ],
+   "onOpen": [
+    {
+     "pc": "0x1060c388",
+     "object": "0xc006c21c",
+     "fn": "0x106123b0"
+    }
+   ],
+   "onOpen_return": [
+    "0xc006c21c"
+   ],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a",
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c21c",
+    "page": "page3",
+    "selection": "0x6",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c21c"
+  },
+  {
+   "event": "press UP",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x1ae5ce",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c21c",
+    "page": "page3",
+    "selection": "0x6",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c21c",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c21c",
+    "fn": "0x106122c0",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c21c",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x106122f2",
+     "0x54",
+     "0x5"
+    ],
+    [
+     "0x10612844",
+     "0x5c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c21c",
+    "page": "page3",
+    "selection": "0x5",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c21c"
+  },
+  {
+   "event": "press UP",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x1ae5ce",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c21c",
+    "page": "page3",
+    "selection": "0x5",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c21c",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c21c",
+    "fn": "0x106122c0",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c21c",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x106122f2",
+     "0x54",
+     "0x4"
+    ],
+    [
+     "0x10612844",
+     "0x5c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c21c",
+    "page": "page3",
+    "selection": "0x4",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c21c"
+  },
+  {
+   "event": "press UP",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x1ae5ce",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c21c",
+    "page": "page3",
+    "selection": "0x4",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c21c",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c21c",
+    "fn": "0x106122c0",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c21c",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x106122f2",
+     "0x54",
+     "0x3"
+    ],
+    [
+     "0x10612844",
+     "0x5c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c21c",
+    "page": "page3",
+    "selection": "0x3",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c21c"
+  },
+  {
+   "event": "press UP",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x1ae5ce",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c21c",
+    "page": "page3",
+    "selection": "0x3",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c21c",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c21c",
+    "fn": "0x106122c0",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c21c",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x106122f2",
+     "0x54",
+     "0x2"
+    ],
+    [
+     "0x10612844",
+     "0x5c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c21c",
+    "page": "page3",
+    "selection": "0x2",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c21c"
+  },
+  {
+   "event": "press UP",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x1a5c28",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c21c",
+    "page": "page3",
+    "selection": "0x2",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c21c",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c21c",
+    "fn": "0x106122c0",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c1b8",
+   "onClose": [
+    {
+     "pc": "0x1060c36c",
+     "object": "0xc006c21c",
+     "fn": "0x106123d8"
+    }
+   ],
+   "onOpen": [
+    {
+     "pc": "0x1060c388",
+     "object": "0xc006c1b8",
+     "fn": "0x10611e2c"
+    }
+   ],
+   "onOpen_return": [
+    "0xc006c1b8"
+   ],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a",
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c1b8",
+    "page": "page2",
+    "selection": "0x6",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c1b8"
+  },
+  {
+   "event": "press UP",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x1a5a4d",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c1b8",
+    "page": "page2",
+    "selection": "0x6",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c1b8",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c1b8",
+    "fn": "0x10611cee",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c1b8",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x10611d2c",
+     "0x54",
+     "0x5"
+    ],
+    [
+     "0x106121e4",
+     "0x5c",
+     "0x0"
+    ],
+    [
+     "0x10612204",
+     "0x5d",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c1b8",
+    "page": "page2",
+    "selection": "0x5",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c1b8"
+  },
+  {
+   "event": "press UP",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x1a5a4d",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c1b8",
+    "page": "page2",
+    "selection": "0x5",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c1b8",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c1b8",
+    "fn": "0x10611cee",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c1b8",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x10611d2c",
+     "0x54",
+     "0x4"
+    ],
+    [
+     "0x106121e4",
+     "0x5c",
+     "0x0"
+    ],
+    [
+     "0x10612204",
+     "0x5d",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c1b8",
+    "page": "page2",
+    "selection": "0x4",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c1b8"
+  },
+  {
+   "event": "press UP",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x1a5a4d",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c1b8",
+    "page": "page2",
+    "selection": "0x4",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c1b8",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c1b8",
+    "fn": "0x10611cee",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c1b8",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x10611d2c",
+     "0x54",
+     "0x3"
+    ],
+    [
+     "0x106121e4",
+     "0x5c",
+     "0x0"
+    ],
+    [
+     "0x10612204",
+     "0x5d",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c1b8",
+    "page": "page2",
+    "selection": "0x3",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c1b8"
+  },
+  {
+   "event": "press UP",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x1a5a4d",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c1b8",
+    "page": "page2",
+    "selection": "0x3",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c1b8",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c1b8",
+    "fn": "0x10611cee",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c1b8",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x10611d2c",
+     "0x54",
+     "0x2"
+    ],
+    [
+     "0x106121e4",
+     "0x5c",
+     "0x0"
+    ],
+    [
+     "0x10612204",
+     "0x5d",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c1b8",
+    "page": "page2",
+    "selection": "0x2",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c1b8"
+  },
+  {
+   "event": "press UP",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x22bff4",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c1b8",
+    "page": "page2",
+    "selection": "0x2",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c1b8",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c1b8",
+    "fn": "0x10611cee",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c148",
+   "onClose": [
+    {
+     "pc": "0x1060c36c",
+     "object": "0xc006c1b8",
+     "fn": "0x10611e5e"
+    }
+   ],
+   "onOpen": [
+    {
+     "pc": "0x1060c388",
+     "object": "0xc006c148",
+     "fn": "0x10611674"
+    }
+   ],
+   "onOpen_return": [
+    "0xc006c148"
+   ],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a",
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x106121e4",
+     "0x5c",
+     "0x0"
+    ],
+    [
+     "0x10612204",
+     "0x5d",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c148",
+    "page": "DevMenu1",
+    "selection": "0x8",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c148"
+  },
+  {
+   "event": "press DOWN",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x1a5ca8",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c148",
+    "page": "DevMenu1",
+    "selection": "0x8",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c148",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c148",
+    "fn": "0x1061152a",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c1b8",
+   "onClose": [
+    {
+     "pc": "0x1060c36c",
+     "object": "0xc006c148",
+     "fn": "0x106116ac"
+    }
+   ],
+   "onOpen": [
+    {
+     "pc": "0x1060c388",
+     "object": "0xc006c1b8",
+     "fn": "0x10611e2c"
+    }
+   ],
+   "onOpen_return": [
+    "0xc006c1b8"
+   ],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a",
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x1060c8e2",
+     "0x40",
+     "0x0"
+    ],
+    [
+     "0x10611ba4",
+     "0x5c",
+     "0x0"
+    ],
+    [
+     "0x106116b8",
+     "0x64",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6",
+    "0x104b734a",
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c1b8",
+    "page": "page2",
+    "selection": "0x2",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c1b8"
+  },
+  {
+   "event": "press DOWN",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x1a5ac0",
+   "dispatch_return": "0x1",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c1b8",
+    "page": "page2",
+    "selection": "0x2",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c1b8",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c1b8",
+    "fn": "0x10611cee",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0xc006c1b8",
+   "onClose": [],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x1060c8e2",
+     "0x40",
+     "0x0"
+    ],
+    [
+     "0x10611d60",
+     "0x54",
+     "0x3"
+    ],
+    [
+     "0x106121e4",
+     "0x5c",
+     "0x0"
+    ],
+    [
+     "0x10612204",
+     "0x5d",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6",
+    "0x104b734a",
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c1b8",
+    "page": "page2",
+    "selection": "0x3",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0xc006c1b8"
+  },
+  {
+   "event": "press MENU",
+   "phase": "0x2",
+   "status": "halt",
+   "insns": "0x417",
+   "dispatch_return": "0x0",
+   "post_status": "halt",
+   "before": {
+    "session": "0xc0400000",
+    "active_screen": "0xc006c1b8",
+    "page": "page2",
+    "selection": "0x3",
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "src": "0xc006c1b8",
+   "handler": {
+    "pc": "0x1060c350",
+    "object": "0xc006c1b8",
+    "fn": "0x10611cee",
+    "event": "0xc0400054"
+   },
+   "handler_return": "0x0",
+   "onClose": [
+    {
+     "pc": "0x1060c36c",
+     "object": "0xc006c1b8",
+     "fn": "0x10611e5e"
+    }
+   ],
+   "onOpen": [],
+   "onOpen_return": [],
+   "exit_signal": [
+    "0x1060c3a0"
+   ],
+   "active_writers": [
+    "0x1060c35a"
+   ],
+   "writes_to_src": [
+    [
+     "0x1060c87e",
+     "0x3c",
+     "0x0"
+    ],
+    [
+     "0x1060c8e2",
+     "0x40",
+     "0x0"
+    ],
+    [
+     "0x1060c946",
+     "0x44",
+     "0x0"
+    ],
+    [
+     "0x1060c9aa",
+     "0x48",
+     "0x0"
+    ],
+    [
+     "0x106121e4",
+     "0x5c",
+     "0x0"
+    ],
+    [
+     "0x10612204",
+     "0x5d",
+     "0x0"
+    ]
+   ],
+   "iskey_calls": [
+    "0x104b73f6",
+    "0x104b734a",
+    "0x104b73f6",
+    "0x104b734a",
+    "0x104b73f6",
+    "0x104b734a",
+    "0x104b73f6",
+    "0x104b734a",
+    "0x104b73f6",
+    "0x104b73f6"
+   ],
+   "after": {
+    "session": "0xc0400000",
+    "active_screen": "0x0",
+    "page": "none",
+    "selection": null,
+    "opened_flag": "0x1",
+    "dev_guard_0xc006c1b4": "0x1"
+   },
+   "dst": "0x0"
+  },
+  {
+   "event": "show",
+   "status": "halt",
+   "insns": "0x22be62",
+   "mode": "0x3",
+   "open_routine_called": [
+    "0x1060c296"
+   ],
+   "onopen_calls": [
+    {
+     "caller_pc": "0x1060c2c2",
+     "object": "0xc006c148",
+     "vtable": "0x1079fcf0",
+     "slot": "0x1",
+     "fnptr_addr": "0x1079fd04",
+     "fn": "0x10611674",
+     "adjustor": "0x0"
+    }
+   ],
+   "onopen_entries": [
+    {
+     "pc": "0x10611674",
+     "this": "0xc006c148",
+     "return_addr": "0x1060c2c6"
+    }
+   ],
+   "onclose_calls": [],
+   "current_screen": "0xc006c148",
+   "current_screen_writers": [
+    "0x1060c29c",
+    "0x1060c2cc"
+   ],
+   "opened_flag": "0x1",
+   "opened_flag_writers": [
+    "0x1060c2a8",
+    "0x1060c304"
+   ],
+   "handler_cached": [],
+   "rtos_syscalls_in_show": "0x80"
+  }
+ ],
+ "ring_demo": {
+  "transitions": [
+   {
+    "dir": "DOWN",
+    "src": "0xc006c148",
+    "dst": "0xc006c1b8",
+    "verified": true,
+    "why": [],
+    "insns": "0x1a5ca8"
+   },
+   {
+    "dir": "DOWN",
+    "src": "0xc006c1b8",
+    "dst": "0xc006c21c",
+    "verified": true,
+    "why": [],
+    "insns": "0x1ae81c"
+   },
+   {
+    "dir": "DOWN",
+    "src": "0xc006c21c",
+    "dst": "0xc006c280",
+    "verified": true,
+    "why": [],
+    "insns": "0x173700"
+   },
+   {
+    "dir": "DOWN",
+    "src": "0xc006c280",
+    "dst": "0xc006c2e4",
+    "verified": true,
+    "why": [],
+    "insns": "0x2334ed"
+   },
+   {
+    "dir": "DOWN",
+    "src": "0xc006c2e4",
+    "dst": "0xc006c148",
+    "verified": true,
+    "why": [],
+    "insns": "0x22c05b"
+   },
+   {
+    "dir": "UP",
+    "src": "0xc006c148",
+    "dst": "0xc006c2e4",
+    "verified": true,
+    "why": [],
+    "insns": "0x233487"
+   },
+   {
+    "dir": "UP",
+    "src": "0xc006c2e4",
+    "dst": "0xc006c280",
+    "verified": true,
+    "why": [],
+    "insns": "0x17368d"
+   },
+   {
+    "dir": "UP",
+    "src": "0xc006c280",
+    "dst": "0xc006c21c",
+    "verified": true,
+    "why": [],
+    "insns": "0x1ae79d"
+   },
+   {
+    "dir": "UP",
+    "src": "0xc006c21c",
+    "dst": "0xc006c1b8",
+    "verified": true,
+    "why": [],
+    "insns": "0x1a5c28"
+   },
+   {
+    "dir": "UP",
+    "src": "0xc006c1b8",
+    "dst": "0xc006c148",
+    "verified": true,
+    "why": [],
+    "insns": "0x22bff4"
+   }
+  ],
+  "pages_visited": [
+   "DevMenu1",
+   "page2",
+   "page3",
+   "page4",
+   "page5",
+   "DevMenu1",
+   "page5",
+   "page4",
+   "page3",
+   "page2",
+   "DevMenu1"
+  ],
+  "selection_before_close": "0x3",
+  "close": {
+   "handler_return": "0x0",
+   "onClose": [
+    {
+     "pc": "0x1060c36c",
+     "object": "0xc006c1b8",
+     "fn": "0x10611e5e"
+    }
+   ],
+   "active_after": "0x0",
+   "exit_signal": [
+    "0x1060c3a0"
+   ]
+  },
+  "reopen": {
+   "status": "halt",
+   "onopen_calls": [
+    {
+     "caller_pc": "0x1060c2c2",
+     "object": "0xc006c148",
+     "vtable": "0x1079fcf0",
+     "slot": "0x1",
+     "fnptr_addr": "0x1079fd04",
+     "fn": "0x10611674",
+     "adjustor": "0x0"
+    }
+   ],
+   "active": "0xc006c148",
+   "selection": "0x8"
+  },
+  "final_state": {
+   "session": "0xc0400000",
+   "active_screen": "0xc006c148",
+   "page": "DevMenu1",
+   "selection": "0x8",
+   "opened_flag": "0x1",
+   "dev_guard_0xc006c1b4": "0x1"
+  }
+ }
+}

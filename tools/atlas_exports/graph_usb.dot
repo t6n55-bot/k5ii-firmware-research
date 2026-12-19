@@ -1,0 +1,9 @@
+digraph usb {
+  node [shape=box,fontsize=9]; rankdir=LR;
+  n105ea6ea [label="usb_label_visibility_mask_drawer\n0x105ea6ea", style=filled, fillcolor=lightyellow];
+  n105f219e [label="usb_msc_cbw_parser ("USBC")\n0x105f219e", style=filled, fillcolor=lightyellow];
+  n105f694c [label="ptp_file_service\n0x105f694c", style=filled, fillcolor=lightyellow];
+  n10601ef2 [label="mtp_class_driver\n0x10601ef2", style=filled, fillcolor=lightyellow];
+  n105eac70 [label="0x105eac70\n0x105eac70", color=gray];
+  n105ea6ea -> n105eac70;
+}

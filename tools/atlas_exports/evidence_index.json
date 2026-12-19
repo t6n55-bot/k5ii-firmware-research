@@ -1,0 +1,848 @@
+[
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-001",
+  "kind": "trace",
+  "ref": "crt0"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-001",
+  "kind": "test",
+  "ref": "T-BOOT-vector0"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-001",
+  "kind": "test",
+  "ref": "T-BOOT-crt0-copy"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-001",
+  "kind": "document",
+  "ref": "K5II_BOOT_ARCHITECTURE.md"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-001",
+  "kind": "address",
+  "ref": "0x10001ffc"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-001",
+  "kind": "address",
+  "ref": "0x100f04ae"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-001",
+  "kind": "address",
+  "ref": "0x100f242a"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-002",
+  "kind": "trace",
+  "ref": "crt0"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-002",
+  "kind": "test",
+  "ref": "T-BOOT-crt0-copy"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-002",
+  "kind": "address",
+  "ref": "0x100f248c"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-002",
+  "kind": "address",
+  "ref": "0x1000ac08"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-002",
+  "kind": "address",
+  "ref": "0xc0004590"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-003",
+  "kind": "trace",
+  "ref": "boot"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-003",
+  "kind": "test",
+  "ref": "T-BOOT-init-list"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-003",
+  "kind": "test",
+  "ref": "T-BOOT-init-hook-halts"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-003",
+  "kind": "address",
+  "ref": "0x100f24e0"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-003",
+  "kind": "address",
+  "ref": "0x100fe27c"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-003",
+  "kind": "address",
+  "ref": "0x100fe31c"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-004",
+  "kind": "trace",
+  "ref": "boot"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-004",
+  "kind": "test",
+  "ref": "T-BOOT-task-def"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-004",
+  "kind": "test",
+  "ref": "T-BOOT-services-220"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-004",
+  "kind": "test",
+  "ref": "T-BOOT-chain-order"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-004",
+  "kind": "address",
+  "ref": "0x10481cf8"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-004",
+  "kind": "address",
+  "ref": "0x100fdf48"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-004",
+  "kind": "address",
+  "ref": "0x10482170"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-004",
+  "kind": "address",
+  "ref": "0xc003cf18"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-004",
+  "kind": "address",
+  "ref": "0x10778a08"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-005",
+  "kind": "trace",
+  "ref": "boot"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-005",
+  "kind": "trace",
+  "ref": "boot_ready"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-005",
+  "kind": "address",
+  "ref": "0x104a00b0"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-005",
+  "kind": "address",
+  "ref": "0x104a3672"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-005",
+  "kind": "address",
+  "ref": "0x67000024"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-006",
+  "kind": "test",
+  "ref": "T-RTOS-vector64"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-006",
+  "kind": "address",
+  "ref": "0x10001c00"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-006",
+  "kind": "address",
+  "ref": "0x100f251a"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-006",
+  "kind": "address",
+  "ref": "0x100f9442"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "BOOT-006",
+  "kind": "address",
+  "ref": "0x1069f628"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "RTOS-001",
+  "kind": "test",
+  "ref": "T-RTOS-table-m19-consistent"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "RTOS-001",
+  "kind": "address",
+  "ref": "0x100fe0f4"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "RTOS-001",
+  "kind": "address",
+  "ref": "0x100fe27c"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "RTOS-002",
+  "kind": "test",
+  "ref": "T-RTOS-wrappers-m19"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "RTOS-002",
+  "kind": "address",
+  "ref": "0x100f9442"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "RTOS-003",
+  "kind": "address",
+  "ref": "0x100fe03a"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "RTOS-003",
+  "kind": "address",
+  "ref": "0x100fe04e"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "RTOS-003",
+  "kind": "address",
+  "ref": "0x100fdf08"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "RTOS-004",
+  "kind": "trace",
+  "ref": "boot"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "RTOS-004",
+  "kind": "test",
+  "ref": "T-RTOS-boot-objects"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "RTOS-004",
+  "kind": "address",
+  "ref": "0x100f9c28"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "RTOS-004",
+  "kind": "address",
+  "ref": "0x100f9b88"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "RTOS-004",
+  "kind": "address",
+  "ref": "0x100f9ae8"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "RTOS-005",
+  "kind": "trace",
+  "ref": "boot"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "RTOS-005",
+  "kind": "trace",
+  "ref": "script_path"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "RTOS-005",
+  "kind": "test",
+  "ref": "T-MEM-pool-table"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "RTOS-005",
+  "kind": "address",
+  "ref": "0x106f14f8"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "RTOS-005",
+  "kind": "address",
+  "ref": "0x101f53b0"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "RTOS-005",
+  "kind": "address",
+  "ref": "0x101f55f0"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "RTOS-006",
+  "kind": "trace",
+  "ref": "script_path"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "RTOS-006",
+  "kind": "address",
+  "ref": "0x101f4e50"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "SVC-001",
+  "kind": "trace",
+  "ref": "boot"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "SVC-001",
+  "kind": "test",
+  "ref": "T-SVC-registry-220"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "SVC-001",
+  "kind": "test",
+  "ref": "T-SVC-ids-unique"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "SVC-001",
+  "kind": "address",
+  "ref": "0xc00094e8"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "SVC-001",
+  "kind": "address",
+  "ref": "0x101f3f0e"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "SVC-001",
+  "kind": "address",
+  "ref": "0x101f3f40"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "SVC-001",
+  "kind": "address",
+  "ref": "0x101f3f7a"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "SVC-002",
+  "kind": "trace",
+  "ref": "boot"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "SVC-002",
+  "kind": "address",
+  "ref": "0xc00778cc"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "SVC-002",
+  "kind": "address",
+  "ref": "0x106f0b6a"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "SVC-002",
+  "kind": "address",
+  "ref": "0x106f0b2e"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "SVC-003",
+  "kind": "test",
+  "ref": "T-SVC-static-rows"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "SVC-003",
+  "kind": "address",
+  "ref": "0x1000ac08"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "UI-001",
+  "kind": "trace",
+  "ref": "ui_devmenu"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "UI-001",
+  "kind": "trace",
+  "ref": "script_path"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "UI-001",
+  "kind": "test",
+  "ref": "menu show 26"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "UI-001",
+  "kind": "test",
+  "ref": "transitions 36"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "UI-001",
+  "kind": "address",
+  "ref": "0x1060c212"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "UI-001",
+  "kind": "address",
+  "ref": "0x1060c332"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "UI-001",
+  "kind": "address",
+  "ref": "0x1060c14a"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "UI-002",
+  "kind": "trace",
+  "ref": "ui_devmenu"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "UI-002",
+  "kind": "address",
+  "ref": "0xc006c148"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "UI-002",
+  "kind": "address",
+  "ref": "0xc006c1b8"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "UI-002",
+  "kind": "address",
+  "ref": "0xc006c21c"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "UI-002",
+  "kind": "address",
+  "ref": "0xc006c280"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "UI-002",
+  "kind": "address",
+  "ref": "0xc006c2e4"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "UI-003",
+  "kind": "address",
+  "ref": "0x1079a5c4"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "UI-003",
+  "kind": "address",
+  "ref": "0x1079be80"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "UI-003",
+  "kind": "address",
+  "ref": "0x10203bdc"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "UI-003",
+  "kind": "address",
+  "ref": "0x10271d42"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "STO-001",
+  "kind": "trace",
+  "ref": "script_path"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "STO-001",
+  "kind": "trace",
+  "ref": "boot"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "STO-001",
+  "kind": "address",
+  "ref": "0x1058f040"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "STO-001",
+  "kind": "address",
+  "ref": "0x1058f182"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "STO-001",
+  "kind": "address",
+  "ref": "0x106c18d4"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "STO-001",
+  "kind": "address",
+  "ref": "0x106dd602"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "STO-001",
+  "kind": "address",
+  "ref": "0x104b3880"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "SCR-001",
+  "kind": "trace",
+  "ref": "script_path"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "SCR-001",
+  "kind": "test",
+  "ref": "script 67"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "SCR-001",
+  "kind": "address",
+  "ref": "0x1060f75a"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "SCR-001",
+  "kind": "address",
+  "ref": "0x1060f9aa"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "SCR-001",
+  "kind": "address",
+  "ref": "0x10610068"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "SCR-001",
+  "kind": "address",
+  "ref": "0x1079f6b8"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "SCR-002",
+  "kind": "test",
+  "ref": "T-SCR-56-commands"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "SCR-002",
+  "kind": "address",
+  "ref": "0x1079f6b8"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "DSP-001",
+  "kind": "trace",
+  "ref": "script_path"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "DSP-001",
+  "kind": "address",
+  "ref": "0xc0b1c800"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "DSP-001",
+  "kind": "address",
+  "ref": "0x400408c8"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "DSP-002",
+  "kind": "address",
+  "ref": "0x40040000"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "DSP-002",
+  "kind": "address",
+  "ref": "0x40040800"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "DSP-002",
+  "kind": "address",
+  "ref": "0x40050000"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "DSP-003",
+  "kind": "address",
+  "ref": "0x104af78c"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "DSP-003",
+  "kind": "address",
+  "ref": "0x107c0004"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "DSP-003",
+  "kind": "address",
+  "ref": "0xc000876c"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "IMG-001",
+  "kind": "address",
+  "ref": "0x106792b2"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "IMG-001",
+  "kind": "address",
+  "ref": "0x104965b2"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "IMG-001",
+  "kind": "address",
+  "ref": "0x10493972"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "VID-001",
+  "kind": "address",
+  "ref": "0x104f786e"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "VID-001",
+  "kind": "address",
+  "ref": "0x10679d52"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "VID-001",
+  "kind": "address",
+  "ref": "0x10679d04"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "VID-002",
+  "kind": "address",
+  "ref": "0x106253de"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "VID-002",
+  "kind": "address",
+  "ref": "0x104208b2"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "VID-002",
+  "kind": "address",
+  "ref": "0x104ffae0"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "VID-002",
+  "kind": "address",
+  "ref": "0x10521326"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "SET-001",
+  "kind": "address",
+  "ref": "0x104a5e7a"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "SET-001",
+  "kind": "address",
+  "ref": "0x104a6024"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "SET-001",
+  "kind": "address",
+  "ref": "0x104a7822"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "SET-001",
+  "kind": "address",
+  "ref": "0xc005c868"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "IO-001",
+  "kind": "trace",
+  "ref": "boot"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "IO-001",
+  "kind": "address",
+  "ref": "0x104821a8"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "IO-001",
+  "kind": "address",
+  "ref": "0x101f5a02"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "IO-001",
+  "kind": "address",
+  "ref": "0x101f5a5c"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "IO-002",
+  "kind": "address",
+  "ref": "0x10495462"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "IO-002",
+  "kind": "address",
+  "ref": "0x1077bd84"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "USB-001",
+  "kind": "address",
+  "ref": "0x105f219e"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "USB-001",
+  "kind": "address",
+  "ref": "0x105f694c"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "USB-001",
+  "kind": "address",
+  "ref": "0x10601ef2"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "UPD-001",
+  "kind": "address",
+  "ref": "0x104b3b56"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "UPD-001",
+  "kind": "address",
+  "ref": "0x104b4e56"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "UPD-001",
+  "kind": "address",
+  "ref": "0x104b4868"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "LIB-001",
+  "kind": "address",
+  "ref": "0x106ed352"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "LIB-001",
+  "kind": "address",
+  "ref": "0x106ee182"
+ },
+ {
+  "fw_id": 1,
+  "finding_id": "LIB-001",
+  "kind": "address",
+  "ref": "0x106ee506"
+ }
+]

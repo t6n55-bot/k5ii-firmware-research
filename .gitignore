@@ -1,0 +1,12 @@
+# firmware is never committed
+*.rom
+*.bin
+fwdc*
+# rebuildable / large outputs
+*.sqlite
+tools/runs/
+tools/traces/
+# local clutter
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,408 @@
+================================================================================
+K-5 II 1.04 — UART RX / debug-console INTERACTIVE-MONITOR investigation (raw evidence)
+================================================================================
+ROM image      : k5ii.rom  (symlink -> k5ii_104_deobfuscated.rom)
+SHA-256        : c551371f44c89adc88efcffe245d34c2586c9dda6ab70ba7193018ac2c66899c
+Runtime addr   = file offset + 0x10000000.
+
+NOTE ON ADDRESSES: register-bank addresses like 0x60/0x64/0x6C/0x6E and the
+0x6A014xxx / 0x6a012758 region are HARDWARE ABSOLUTE on-chip I/O addresses in the
+FR core's peripheral space, NOT firmware runtime addresses. bank 0x60 = the
+debug-console UART (TX path, per findings U1). 0x6A01xxxx = a DIFFERENT peripheral
+(a descriptor/transfer engine — see Section 3).
+
+Question investigated: is the debug console an INTERACTIVE MONITOR SHELL
+(getline -> parse -> command-table dispatch) or OUTPUT-ONLY (printf/assert out,
+no command consumer)?  Tools: dis.py / tracer.py / xref_imm.py / rcall.py, run
+from interfaces-branch/tools/.
+
+SUMMARY OF RESULT: OUTPUT-ONLY. The bank-0x60 console has NO RX consumer in
+firmware (putchar TX + status poll only). The "getchar/read" routine flagged in
+prior finding U2 is a GENERIC file/device block-read primitive (int #0x40 kernel
+syscalls operating on a device-descriptor table at 0x6a012758 and a transfer
+engine at 0x6A014xxx), NOT a console line reader. No getline loop, no command
+dispatch table, no prompt string, no command-name strings exist.
+
+================================================================================
+SECTION 1 — the "getchar/read" routine and its cross-references
+================================================================================
+Prior U2 labels: getchar 0x101f59c0 ; input helpers 0x101f5944 / 0x101f596a.
+Reality: 0x101f596a is ONE function (enter #28 ... leave/ret at 0x101f59fe);
+0x101f59c0 is an INTERNAL branch target within it, not a standalone getchar.
+
+--- xref_imm.py (ldi:32 #target,r12 ; call @r12 idiom) ---
+0x101f59c0 (U2 "getchar")   : 0 ldi:32 sites   (not a callable entry)
+0x101f5944 (helper)         : 1 ldi:32 site -> 0x101f599a (stored as a POINTER, not called)
+0x101f596a (read fn)        : 0 ldi:32 sites
+
+--- rcall.py (PC-relative call + word/ptr refs) ---
+0x101f596a : relative calls: 1  -> 0x101f5822 call:d   ; 32-bit words: 0
+0x101f5944 : relative calls: 0                          ; 32-bit words: 1 -> 0x101f599c ldi:32 (pointer store)
+0x101f59c0 : relative calls: 0                          ; 32-bit words: 0
+=> the read fn 0x101f596a has EXACTLY ONE caller (0x101f5822) and is NOT stored in
+   any device vtable/pointer table (word refs = 0).
+
+--- dis.py 0x101f5944 0x101f5a02  (helper 0x101f5944 + read fn 0x101f596a) ---
+0x101f5944: 1781           st dr1,@-r15
+0x101f5946: c10d           ldi:8 #0x10,r13
+0x101f5948: 004c           ld @(r13,r4),r12          ; r12 = [arg0+0x10]
+0x101f594a: c100           ldi:8 #0x10,r0
+0x101f594c: a20c           addn r0,r12               ; r12 = [arg0+0x10] + 0x10
+0x101f594e: 05c0           lduh @r12,r0
+0x101f5950: c04d           ldi:8 #0x4,r13
+0x101f5952: 97a0           extsh r0
+0x101f5954: 00cc           ld @(r13,r12),r12         ; r12 = [ ... +4 ]  (function pointer)
+0x101f5956: a240           addn r4,r0
+0x101f5958: 9f1c           call:d @r12               ; INDIRECT CALL through table
+0x101f595a: 8b04           mov r0,r4
+0x101f595c: 9f8c100f9356   ldi:32 #0x100f9356,r12
+0x101f5962: 1f40           int #0x40                 ; syscall gate -> kernel fn 0x100f9356
+0x101f5964: 9fa0           nop
+0x101f5966: 0781           ld @r15+,dr1
+0x101f5968: 9720           ret
+0x101f596a: 0f07           enter #28                 ; <=== read fn entry
+0x101f596c: 1708           st r8,@-r15
+0x101f596e: 8b48           mov r4,r8
+0x101f5970: c04d           ldi:8 #0x4,r13
+0x101f5972: 1086           st r6,@(r13,r8)
+0x101f5974: c08d           ldi:8 #0x8,r13
+0x101f5976: 1087           st r7,@(r13,r8)
+0x101f5978: 2011           ld @(r14,4),r1
+0x101f597a: 9f8c5aa55aa5   ldi:32 #0x5aa55aa5,r12    ; canary/sentinel magic
+0x101f5980: c0cd           ldi:8 #0xc,r13
+0x101f5982: 1081           st r1,@(r13,r8)
+0x101f5984: 147c           st r12,@r7
+0x101f5986: ce80           ldi:8 #0xe8,r0
+0x101f5988: c00c           ldi:8 #0x0,r12
+0x101f598a: 9780           extsb r0
+0x101f598c: 148c           st r12,@r8
+0x101f598e: a2e0           addn r14,r0
+0x101f5990: 140c           st r12,@r0
+0x101f5992: c04d           ldi:8 #0x4,r13
+0x101f5994: 100c           st r12,@(r13,r0)
+0x101f5996: 3fdc           st r12,@(r14,-12)
+0x101f5998: 3fb8           st r8,@(r14,-20)
+0x101f599a: 9f8c101f5944   ldi:32 #0x101f5944,r12    ; helper addr stored as ptr (callback), not called here
+0x101f59a0: 5fa6           sth r6,@(r14,-12)
+0x101f59a2: 3fe1           st r1,@(r14,-8)
+0x101f59a4: 3fcc           st r12,@(r14,-16)
+0x101f59a6: a805           cmp #0,r5                 ; branch on ARG1 (r5)
+0x101f59a8: f30b           bne:d 0x101f59c0          ;   r5 != 0  -> path B (uses kernel fn 0x100f924e)
+0x101f59aa: 3ff7           st r7,@(r14,-4)
+0x101f59ac: 8b04           mov r0,r4                 ; --- path A: r5 == 0 ---
+0x101f59ae: 9f8c100f9c28   ldi:32 #0x100f9c28,r12
+0x101f59b4: 1f40           int #0x40                 ; syscall gate -> kernel fn 0x100f9c28
+0x101f59b6: 9fa0           nop
+0x101f59b8: a804           cmp #0,r4
+0x101f59ba: ec0b           ble 0x101f59d2            ; if result <= 0 -> error-code map block
+0x101f59bc: f01f           bra:d 0x101f59fc
+0x101f59be: 1484           st r4,@r8                 ; else store byte-count result, return it
+0x101f59c0: 1485           st r5,@r8                 ; --- path B: r5 != 0 (U2 "getchar") ---
+0x101f59c2: 97a5           extsh r5
+0x101f59c4: 8b54           mov r5,r4
+0x101f59c6: 8b05           mov r0,r5
+0x101f59c8: 9f8c100f924e   ldi:32 #0x100f924e,r12
+0x101f59ce: 1f40           int #0x40                 ; syscall gate -> kernel fn 0x100f924e
+0x101f59d0: 9fa0           nop
+0x101f59d2: a804           cmp #0,r4                 ; === "escape translation" = ERROR-CODE NORMALIZATION ===
+0x101f59d4: e20a           beq 0x101f59ea            ;   result == 0        -> 0
+0x101f59d6: cdfc           ldi:8 #0xdf,r12
+0x101f59d8: 978c           extsb r12                 ;   0xffffffdf = -33
+0x101f59da: aac4           cmp r12,r4
+0x101f59dc: e208           beq 0x101f59ee            ;   result == -33 (0xdf)-> -1 (0xff)
+0x101f59de: cefc           ldi:8 #0xef,r12
+0x101f59e0: 978c           extsb r12                 ;   0xffffffef = -17
+0x101f59e2: aac4           cmp r12,r4
+0x101f59e4: e207           beq 0x101f59f4            ;   result == -17 (0xef)-> -2 (0xfe)
+0x101f59e6: f009           bra:d 0x101f59fa          ;   else: sign-extend as-is
+0x101f59e8: cfd4           ldi:8 #0xfd,r4
+0x101f59ea: f008           bra:d 0x101f59fc
+0x101f59ec: c004           ldi:8 #0x0,r4
+0x101f59ee: cff4           ldi:8 #0xff,r4
+0x101f59f0: f005           bra:d 0x101f59fc
+0x101f59f2: 9784           extsb r4
+0x101f59f4: cfe4           ldi:8 #0xfe,r4
+0x101f59f6: f002           bra:d 0x101f59fc
+0x101f59f8: 9784           extsb r4
+0x101f59fa: 9784           extsb r4
+0x101f59fc: 0708           ld @r15+,r8
+0x101f59fe: 9f90           leave
+0x101f5a00: 9720           ret
+
+INTERPRETATION (Section 1):
+- The read fn takes (r4=arg0 handle/ctx, r5=arg1 mode, r6=arg2, r7=arg3, stack arg).
+- Two paths select DIFFERENT kernel syscalls via the int #0x40 gate:
+    r5 == 0 -> kernel fn 0x100f9c28  ("read" / device-table read; Section 3)
+    r5 != 0 -> kernel fn 0x100f924e  ("transfer submit"; Section 3)
+- The block at 0x101f59d2 that U2 read as "terminal/arrow-key escape translation
+  (0xDF->0xFD, 0xEF->0xFF)" is actually ERROR-CODE NORMALISATION: it maps the
+  kernel error codes -33 (0xdf) -> -1 and -17 (0xef) -> -2 and 0 -> 0. Those exact
+  codes are the negative returns emitted by the kernel handlers (Section 3). It is
+  NOT VT/arrow-key handling.  [correction to U2]
+- int #0x40 here is a SYSCALL GATE: r12 = kernel function pointer, int #0x40 traps
+  to supervisor and runs it. 0x100f924e / 0x100f9356 / 0x100f9c28 are the kernel
+  functions, not the vector.
+
+================================================================================
+SECTION 2 — the single caller is a one-shot block-read wrapper (fread/read), no loop
+================================================================================
+--- dis.py around 0x101f5822 (function 0x101f57e8, the sole caller of read fn) ---
+0x101f57e8: 1781           st dr1,@-r15
+0x101f57ea: 0f02           enter #8
+0x101f57ec: 8ff0           stm (r11,r10,r9,r8)
+0x101f57ee: a3ff           addsp #-4
+0x101f57f0: 8b4b           mov r4,r11                ; r11 = arg0
+0x101f57f2: 3ff5           st r5,@(r14,-4)           ; save arg1
+0x101f57f4: 8b68           mov r6,r8                 ; r8 = arg2
+0x101f57f6: 9f8c101f5282   ldi:32 #0x101f5282,r12
+0x101f57fc: 9f1c           call:d @r12               ; validate/lock helper 0x101f5282
+0x101f57fe: 8b79           mov r7,r9
+0x101f5800: 8b4a           mov r4,r10
+0x101f5802: 8b85           mov r8,r5
+0x101f5804: 9f8c101f52b4   ldi:32 #0x101f52b4,r12
+0x101f580a: 9f1c           call:d @r12               ; helper 0x101f52b4
+0x101f580c: 8b96           mov r9,r6
+0x101f580e: a804           cmp #0,r4
+0x101f5810: f304           bne:d 0x101f581a
+0x101f5812: 8b49           mov r4,r9
+0x101f5814: cff4           ldi:8 #0xff,r4            ; error -> return -1
+0x101f5816: f011           bra:d 0x101f583a
+0x101f5818: 9784           extsb r4
+0x101f581a: 14f8           st r8,@r15                ; push arg2 (stack arg for read fn)
+0x101f581c: 8bb4           mov r11,r4               ; r4 = arg0
+0x101f581e: c005           ldi:8 #0x0,r5            ; r5 = 0  (=> read fn takes PATH A / 0x100f9c28)
+0x101f5820: 2ff6           ld @(r14,-4),r6          ; r6 = arg1
+0x101f5822: d8a3           call:d 0x101f596a         ; <=== SINGLE call to read fn (no loop back)
+0x101f5824: 8b97           mov r9,r7
+0x101f5826: a804           cmp #0,r4
+0x101f5828: fb07           bge:d 0x101f5838          ; if result >= 0 -> success return
+0x101f582a: 8b48           mov r4,r8
+0x101f582c: 8ba4           mov r10,r4
+0x101f582e: 9f8c101f52fc   ldi:32 #0x101f52fc,r12
+0x101f5834: 9f1c           call:d @r12               ; error/unlock helper 0x101f52fc
+0x101f5836: 8b95           mov r9,r5
+0x101f5838: 8b84           mov r8,r4
+0x101f583a: a301           addsp #4
+0x101f583c: 8d0f           ldm (r8,r9,r10,r11)
+0x101f583e: 9f90           leave
+0x101f5840: 0781           ld @r15+,dr1
+0x101f5842: 9720           ret
+=> Straight-line: lock -> ONE read -> (on error) unlock -> return. NO loop, NO
+   newline test, NO accumulation. Classic read()/fread() wrapper. It ALWAYS passes
+   r5=0, so the read fn's path B / error-map default is not exercised by this caller.
+
+--- xref_imm.py 0x101f57e8 : 79 ldi:32 call sites (first 20) ---
+0x102aebf0 0x102d075e 0x103481ea 0x1049186c 0x1049270c 0x104a8b5e 0x104b753e
+0x104bc244 0x104bdd3a 0x104befd0 0x104bf6aa 0x104c23d4 0x104c2a68 0x104c7962
+0x104c8a82 0x104c8e1c 0x104cb81a 0x104cc884 0x104cd798 0x104cd9bc  ... (79 total)
+=> A GENERIC read primitive used by 79 diverse call sites across imaging/service
+   code (0x102x..0x104x), not a single console line-reader.
+
+--- sample caller contexts (args passed to the read wrapper) ---
+0x1049185c: ... ldi:8 #0x7,r5 ; ldi:20 #0x1000,r6 ; call 0x101f57e8 ; ldi:8 #0x6,r7
+0x104a8b4c: ... r4=struct+0x10 ; ldi:20 #0x400,r6 ; ldi:8 #0xe,r5 ; call 0x101f57e8 ; ldi:8 #0x5,r7
+0x104bc23e: ... r4=struct+8 ; ldi:20 #0x1000,r6 ; r5=0 ; call 0x101f57e8 ; ldi:8 #0x5,r7
+=> args look like read(handle, buf, size=0x400/0x1000, ...) — 1KB/4KB BLOCK reads
+   (files / device blocks), not per-character console input.
+
+================================================================================
+SECTION 3 — the int #0x40 kernel handlers 0x100f924e / 0x100f9356 / 0x100f9c28
+================================================================================
+These are entries in KERNEL SYSCALL DISPATCH TABLES (word arrays of
+{code-pointer, selector} pairs), i.e. generic RTOS services, not console code:
+
+--- words around the table refs (python readout) ---
+  0x100fdfb4: 0x100f924e  (code ptr)   [+ 0x100fdf08, 0x100fdf14 follow]
+  0x100fe11c: 0x100f9ae8  0xffffff3a
+  0x100fe124: 0x100f9b88  0xffffff3e
+  0x100fe12c: 0x100f9c28  0xffffff3f   <- {handler, selector} pair
+  0x100fe134: 0x100f9f20  0xffffffd4
+  0x100fe21c: 0x100fc4f0  0xffffffa6
+  0x100fe224: 0x100fc500  0xffffff7d
+  0x100fe22c: 0x100f924e  0xfffffffb   <- {handler, selector} pair
+  0x100fe234: 0x100fcba8  0xfffffff3
+  0x100fe23c: 0x100fcee4  ...
+=> 924e, 9c28 (and their siblings 0x100fc4f0/0x100fcba8/0x100f9f20 etc.) are
+   registered kernel service functions in dispatch tables around 0x100fdf..0x100fe2.
+
+--- dis.py 0x100f924e 0x100f9356  (kernel fn behind read-fn PATH B) ---
+0x100f924e: 1781           st dr1,@-r15
+0x100f9250: 83ef           (BANDH bit-op on stack byte)   ; .word masked by subset disassembler
+0x100f9252: a804           cmp #0,r4
+0x100f9254: e268           beq 0x100f9326                 ; r4==0 -> ret -18 (0xee)
+0x100f9256: 9f826a0142c8   ldi:32 #0x6a0142c8,r2
+0x100f925c: 0523           lduh @r2,r3                    ; r3 = [0x6A0142C8]  (HW reg)
+0x100f925e: aa43           cmp r4,r3
+0x100f9260: e358           bne 0x100f9312                 ; if [0x6A0142C8] != r4 -> tail-call 0x100fc894
+0x100f9262: 64f3           ldub @(r14,79),r3
+0x100f9264: c202           ldi:8 #0x20,r2
+0x100f9266: 8232           and r3,r2                      ; test flag bit 0x20
+0x100f9268: e354           bne 0x100f9312
+0x100f926a: 9f826a014619   ldi:32 #0x6a014619,r2
+0x100f9270: 8912           (BTSTH @r2)                    ; test status bit at 0x6A014619
+0x100f9272: e354           bne 0x100f931c                 ; -> ret -33 (0xdf)
+0x100f9274: 9f826a014618   ldi:32 #0x6a014618,r2
+0x100f927a: 8912           (BTSTH @r2)                    ; test status bit at 0x6A014618
+0x100f927c: e303           bne 0x100f9284
+0x100f927e: 89c2           (BTSTH @r2)
+0x100f9280: e34d           bne 0x100f931c
+0x100f9282: e04c           bra 0x100f931c
+0x100f9284: 8bed           mov r14,r13                    ; (validate a descriptor at r5)
+0x100f9286: 8b5e           mov r5,r14
+0x100f9288: 406c           lduh @(r14,12),r12
+0x100f928a: a81c           cmp #1,r12
+0x100f928c: ea5f           blt 0x100f934c                 ; -> ret -17 (0xef)
+0x100f928e: 9f8b100fe04e   ldi:32 #0x100fe04e,r11
+0x100f9294: 04bb           ld @r11,r11
+0x100f9296: aabc           cmp r11,r12
+0x100f9298: ed59           bgt 0x100f934c
+0x100f929a: 205c           ld @(r14,20),r12
+0x100f929c: c03b           ldi:8 #0x3,r11
+0x100f929e: 82bc           and r11,r12                    ; alignment check (&3 == 0)
+0x100f92a0: e355           bne 0x100f934c
+0x100f92a2: 204c           ld @(r14,16),r12
+0x100f92a4: c60b           ldi:8 #0x60,r11
+0x100f92a6: aabc           cmp r11,r12
+0x100f92a8: e451           bc 0x100f934c                  ; range check ( < 0x60 )
+0x100f92aa: 2044           ld @(r14,16),r4
+...
+0x100f92ca: 9f826a014619   ldi:32 #0x6a014619,r2
+0x100f92d0: 0556           lduh @r5,r6
+0x100f92d2: a826           cmp #2,r6
+...
+0x100f92da: 9f866a0142d0   ldi:32 #0x6a0142d0,r6          ; DESTINATION HW register block
+0x100f92e0..0x100f930e:    copy 6 descriptor fields [r5+0/4/8/12/16/20]
+                           -> [0x6A0142D0 + 0/4/8/12/16/20]   (sth/st: hw/word/word/hw/word/word)
+0x100f9312: 0781           ld @r15+,dr1
+0x100f9314: 9f8c100fc894   ldi:32 #0x100fc894,r12
+0x100f931a: 970c           jmp @r12                        ; tail-call sibling
+0x100f931e..0x100f9354:    error returns: 0xd7(-41), 0xee(-18), 0xd6(-42), 0(0), 0xdf(-33), 0xef(-17)
+=> 0x100f924e is a DESCRIPTOR/TRANSFER SUBMIT syscall for a HW engine at 0x6A0142xx:
+   validate a handle against [0x6A0142C8], test status bits at 0x6A014618/619,
+   range/alignment-check a descriptor, then copy 6 descriptor words into the HW
+   register block at 0x6A0142D0. Its negative returns are exactly the codes the
+   read fn's error-map normalises. This is NOT a UART character read.
+
+--- dis.py 0x100f9356 0x100f93b6  (kernel fn behind helper 0x101f5944; also used at boot 0x10481d4e) ---
+0x100f9356: 1781 st dr1,@-r15 ; enter #4
+0x100f935a: call 0x100fa55c ; cmp #1,r4 ; bne ; jmp 0x100fbd50   ; dispatch on device kind
+0x100f9372: ldi #0x6a0142c8,r10 ; lduh @r10,r4 ; call 0x100f96b2 ; read HW reg, submit
+0x100f9382: lduh @(r14,44),r6 ; if !=0 dec and BORH-set bit @0x6a01461a  ; pending-count decrement
+0x100f9398: ldi #0x6a014618,r2 ; ldi #0x00008000,r3 ; sth r3,@r2   ; write control bit 0x8000 -> [0x6A014618]
+0x100f93ac: call 0x100f96c6 ; leave ; ret
+=> 0x100f9356 is the WRITE/KICK/complete side of the SAME 0x6A014xxx engine
+   (decrement pending count, set control bit 0x8000). Confirms 924e+9356+9c28 are a
+   transfer/DMA-style device subsystem, not console I/O.
+
+--- dis.py 0x100f9c28 0x100f9d00  (kernel fn behind read-fn PATH A = the r5==0 "read") ---
+0x100f9c28: st dr1 ; enter #8 ; stm (r10,r9,r8)
+0x100f9c2e: ldi #0x100fe04c,r10                            ; global device-count/base
+0x100f9c34: mov r4,r8 ; lduh @r8,r1                        ; read handle header halfword
+0x100f9c38: ldi #0xcd,r2 (0xffffffcd mask) ; and r1,r2
+0x100f9c3e: ldi #0x30,r12 ; cmp r12,r1 ; ...               ; validate handle header
+0x100f9c4e: beq ok ; else ldi #0xf5,r4 (=-11) ; ret        ; -> error -11 (bad handle)
+0x100f9c56: lduh @(r13=0xc,r8),r0 ; cmp #1,r0 ; blt        ; bounds
+0x100f9c60: ldi #0x100fe04e,r12 ; lduh @r12,r1 ; cmp;bgt   ; upper-bound vs global max
+0x100f9c6e: ld @(r13=0x14,r8),r12 ; and #3 ; bne           ; alignment
+0x100f9c7a: ld @(r13=0x10,r8),r0 ; cmp #0x60 ; bc          ; range < 0x60
+0x100f9c86: beq ok2 ; else ldi #0xef,r4 (=-17) ; ret       ; -> error -17
+0x100f9c8e: (BANDH) ; lduh @r10,r2                         ; device count
+0x100f9c9c: ldi #0x44,r1 ; ldi #0x44,r0 ; mulh r0,r2       ; index device table, STRIDE 0x44 (68B entries)
+0x100f9ca4: ldi:32 #0x6a012758,r4                          ; DEVICE-DESCRIPTOR TABLE base (HW/RAM)
+0x100f9caa: loop: addn r1,r12 ; lduh @r12,r5 ; cmp2 #-2,r5 ; scan entries; -2 (0xfffe)=free-slot marker
+0x100f9cbe: addn #0x44,r1 ; ... ble loop
+0x100f9cc8: cmp r2,r3 ; ble ; else ldi #0xde,r4 (=-34);ret ; -> error -34 (no free slot)
+0x100f9cd4: ld @(r14,-4),r12 ; if 0: call 0x100f9d40 ...   ; open/attach device
+0x100f9cee: else ldi #0xdf,r4 (=-33) ; ret                 ; -> error -33
+0x100f9cf6: mov r9,r4 ; mov r8,r5 ; ldi #0x100fd3a8,r12 ...; call device read impl
+=> 0x100f9c28 is a DEVICE-TABLE READ/OPEN syscall: it validates a handle, scans a
+   68-byte-stride device-descriptor table at 0x6a012758 for a free/matching slot,
+   and dispatches to a device read implementation. This is the RTOS file/device
+   layer. NOT a console character reader.
+
+================================================================================
+SECTION 4 — the bank-0x60 debug console is OUTPUT-ONLY (no RX consumer)
+================================================================================
+--- tracer.py 0x101f5a02 0x101f5b10  (every low on-chip I/O access in init+putchar) ---
+0x101f5a0a: W   @0x0060  [stb]   \
+0x101f5a0e: W   @0x0060  [stb]    |
+0x101f5a14: W   @0x0061  [stb]    | UART init: control bytes 0x60/0x61/0x62/0x63
+0x101f5a18: W   @0x0063  [stb]    |
+0x101f5a1c: W   @0x0062  [stb]   /
+0x101f5a24: W   @0x0066  [sth]     baud/reload = 0x2BE
+0x101f5a2e: RMW @0x006c  [ANDH]  \
+0x101f5a34: RMW @0x006c  [ANDH]   | mode-register bit setup on 0x6C
+0x101f5a38: RMW @0x006c  [ORH]    |
+0x101f5a3e: RMW @0x006c  [ANDH]   |
+0x101f5a42: RMW @0x006c  [ORH]   /
+0x101f5a4c: RMW @0x006e  [ANDH]  \  mode bits on 0x6E
+0x101f5a50: RMW @0x006e  [ANDH]  /
+0x101f5a54: W   @0x0060  [stb]
+0x101f5a56: RMW @0x0060  [BORL]
+0x101f5a58: RMW @0x0060  [BORL]
+0x101f5a6a: R   @0x0064  [lduh]  <- putchar: read TX data reg (for read-modify-write, see below)
+0x101f5a76: W   @0x0064  [sth]   <- putchar: WRITE char to TX data reg
+0x101f5a7a: R   @0x006c  [lduh]  \  putchar: poll TX-ready status
+0x101f5a82: R   @0x006c  [lduh]  /
+=> The ONLY bank-0x60 data-register access is TX (write 0x64) + status poll (read
+   0x6C). There is NO read of an RX data register anywhere in the console module.
+
+--- dis.py 0x101f5a5c 0x101f5a94  (putchar — the 0x64 read is a read-modify-write, TX path) ---
+0x101f5a5c: ldi:32 #0x60,r1
+0x101f5a62: ldi:20 #0x1ff,r12 ; and r4,r12          ; char & 0x1FF (9-bit)
+0x101f5a6a: lduh @(r13=4,r1),r0                      ; r0 = [0x64] (read current)
+0x101f5a6c: ldi:32 #0xfffffe00,r2 ; and r2,r0        ; keep upper bits
+0x101f5a74: or r12,r0                                ; insert 9-bit char
+0x101f5a76: sth r0,@(r13=4,r1)                       ; WRITE [0x64] = char   (TX)
+0x101f5a7a: lduh @(r13=0xc,r1),r0 ; lsl2 #5;lsr2 #15 ; isolate status bit
+0x101f5a80: bne 0x101f5a8a ; else spin at 0x101f5a82 ; poll until TX ready
+0x101f5a8a: ret
+=> The 0x64 "read" only preserves the upper bits before writing the char; it is
+   part of TX, not an RX read. bank-0x60 console = OUTPUT-ONLY as used by firmware.
+
+================================================================================
+SECTION 5 — no monitor/command/prompt strings exist
+================================================================================
+--- grep -iE "monitor|command|cmd|prompt|shell|console|debug>|help|syntax" all_strings.txt ---
+Only 5 case-insensitive hits for monitor|command|prompt|shell, ALL decoded-code
+noise ("AG<>", "]2|>", "&]fx>", etc.). No command names, no ">" prompt banner, no
+"unknown command"/"syntax"/"help" text.
+
+--- the only ">"-containing token near the stdio module: 0x101f7974 "> > " ---
+raw bytes @0x101f796c: . \xf0\x04> \xa1\xf0> > \xc0\x00>\x10\x04\xb0\xc0M>
+rcall/word-ref to 0x101f7974: 0 relative calls, 0 word refs.
+=> unreferenced; the bytes are disassembled CODE mis-read as ASCII, not a prompt.
+
+--- strings AT the stdio/console module (0x106f15c0..0x106f17f0) — all OUTPUT diagnostics ---
+0x106f15db  " ///////// Task Stack Overflow Check!! ////////"
+0x106f160c  "Stack Overflow!! Task ID = %d,  Priority = %d"
+0x106f163c  "OK!! Task ID = %d,  Priority = %d"
+0x106f167c  "Assertion Failed! --- "
+0x106f1694  "----------------------------------------------------------------------"
+0x106f16e0  "Memory Dump %08X - %08X"
+0x106f16fc  "%08X  "
+0x106f1704  "%02X "
+0x106f17bc  "DETECTED DSP  F/W FILE"
+0x106f17d4  "DETECTED CPU  F/W FILE"
+0x106f17ec  "DETECTED BOTH F/W FILE"
+=> printf/assert/stack-check/memory-dump OUTPUT strings + firmware-file detection.
+   No command table, no command-name list, no prompt.
+
+================================================================================
+CONCLUSION
+================================================================================
+OUTPUT-ONLY.  [statically established]
+- bank-0x60 debug console: TX + status-poll only; no RX consumer (Section 4).
+- The "getchar/read" routine (U2) is a generic file/device BLOCK-read primitive
+  (79 diverse callers, 1KB/4KB reads) whose int #0x40 syscalls (924e/9356/9c28)
+  drive a descriptor/transfer engine (0x6A014xxx) and a device-descriptor table
+  (0x6a012758) — the RTOS file/device layer, NOT a console line reader (Sec 1-3).
+- No getline loop, no command-parse/dispatch table, no prompt, no command strings
+  (Section 2, 5).
+- Correction to U2: the 0x101f59d2 block is ERROR-CODE normalisation (-33->-1,
+  -17->-2), not VT/arrow-key escape handling. And the RX region 0x6A014xxx (U5.6)
+  is a transfer engine of a different subsystem, not the RX side of the bank-0x60
+  UART.
+No memory-read / memory-write / jump / call MONITOR COMMAND surface was found,
+because no interactive monitor exists on this console. (No exploitation surface to
+document.)
