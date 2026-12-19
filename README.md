@@ -43,7 +43,6 @@ Evidence labels are used throughout. **EXECUTED** means it ran in the emulator; 
 - **No firmware.** The update file and the decoded ROM are Ricoh Imaging's copyright. Download the official 1.04 update yourself and decode it with `tools/k5ii_fw.py`. Then place the decoded image at `tools/k5ii.rom` and check its SHA-256 against `c551371f44c89adc88efcffe245d34c2586c9dda6ab70ba7193018ac2c66899c`. The recipe is in `docs/K5II_MASTER_REFERENCE.md` §1.
 - **No material extracted from the firmware**, such as the full string dump, the icon and font sheets, or most rendered screens. The tools regenerate them from your own ROM. The reports still name the PNGs they produced; only the few in `images/` are included.
 - **No third-party photographs.** The PCB notes link every source instead.
-- **No personal data.** This covers the photographs used for the playback tests and their EXIF owner fields, whose digests are shown as `<artist-digest>` and similar placeholders.
 - The rebuildable atlas database (`python3 tools/build_p3ntax_atlas.py`, about 2.5 minutes with the ROM present) and the multi-gigabyte run traces.
 - A K-5 IIs 1.07 hand-off from another researcher. It is not ours to publish; our verified reply is in `docs/K5II_REPLY_TO_K5IIS_107.md`.
 
@@ -64,6 +63,23 @@ All of this work is offline. The original firmware ran only in private emulated 
 If you try anything on a real camera, you do so at your own risk. Service and debug paths exist in this firmware that can write to flash and could brick a body. The documents mark them.
 
 This project is not affiliated with, authorised by or endorsed by Ricoh Imaging, Pentax or Fujitsu/Socionext. Product names are trademarks of their owners and are used here only to identify the hardware studied.
+
+## Credits and related work
+
+This work builds on what others found and published first. Thank you to:
+
+- **Solunax** on [pentaxians.de](https://www.pentaxians.de/) for the forum post "DEBUG MENU für Pentax K5, K5II, K5IIs erstellen (und ältere)" (24 Sep 2023, section *Tipps und Tricks*). It describes the `DEVELOP.MOD` file and the `00077680.536` service script that opened development mode, which was this project's way in.
+- **xxxizum1kxxx** for [rev_k52s](https://github.com/xxxizum1kxxx/rev_k52s), a static study of the K-5 IIs firmware 1.07 (factory script, debug menu, sub-CPU firmware). Our assessment is in `docs/K5II_RELATED_WORK_rev_k52s.md`. That repository has no license, so nothing from it is copied here; we only cite it.
+- **A fellow K-5 IIs 1.07 researcher**, who sent us a hand-off of their findings in November 2026. It covered the boot block's SD recovery loader and the Display Color theme tables, plus a correction of our timer reading. Their hand-off is not published here, and they will be credited by name if they wish. Our verified reply is in `docs/K5II_REPLY_TO_K5IIS_107.md`.
+- **Andrew Thompson (Penth4x)** for the K10D work: [k10d-firmware-c](https://github.com/Penth4x/k10d-firmware-c) and the FR QEMU fork [Penth4x/qemu](https://github.com/Penth4x/qemu) (branch `frn-publish`). They confirmed the shared Milbeaut memory map, kernel and image units. See `docs/K5II_RELATED_WORK_K10D_REPOS.md`.
+- **The Nikon Hacker project** ([nikon-firmware-tools](https://github.com/simeonpilgrim/nikon-firmware-tools)) for its Expeed/Milbeaut emulator, an independent reading of the same resize and image units.
+- **[pentax-hack.info](http://www.pentax-hack.info/)** for the Pentax processor-generation table (K10D = Milbeaut M-4, K-7 = M-5) and the long history of Pentax firmware research.
+- **ptxfwtool**, the community Pentax firmware-container tool. `tools/k5ii_fw.py` ports its XOR transform for the K-5 II update file.
+- **RiceHigh** ([ricehigh.blogspot.com](http://ricehigh.blogspot.com/)) for the K-5 teardown and Milbeaut write-ups.
+- **[PHDK](https://github.com/i-am-shodan/PHDK)** (K-30) and **[pkTriggerCord](https://github.com/asalamon74/pktriggercord)** for prior art on Pentax code execution and USB control.
+- **Everyone whose teardown, repair or IR-conversion photos** made the PCB atlas possible. Each image record in `pcb-atlas/notes/` names and links its source, among them stellacasse (宇宙船の窓), DIGI SERVICE, photogem on PentaxForums and RiceHigh.
+
+If we have missed or misattributed your work, please open an issue.
 
 ## License
 
