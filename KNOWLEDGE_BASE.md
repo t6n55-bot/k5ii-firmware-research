@@ -2,7 +2,7 @@
 
 > Offline copy exported 2026-11-22 from the shared knowledge-base document (includes the K-5 IIs hand-off results). The two drawings are placeholders in the text.
 
-Nov 22, 2026
+Nov 22, 2026 · updated Dec 23, 2026 (Custom Image colour tables, section 8)
 
 ## 1. What this is
 
@@ -190,9 +190,11 @@ The camera reads three kinds of file from the SD card root and writes diagnostic
 | `ENABLE_SVD_1EV_UP` | Stills about one stop brighter at identical manual settings (raw domain) | confirmed |
 | `STORE_LVAE` | Triggers the AeDa and Ref dumps after one Live View capture | confirmed |
 | `LV_FIXED_GAIN`, `CIS_DIRECT_GAIN` values | Do not set the recorded video gain; the applied gain is computed by the AE and clamped per mode. A freely dialable video ISO is not reachable without a firmware patch (M3 mapped exactly the gate and clamp that a patch would touch; no patch was built). | negative, mapped |
-| `DA_PARAM`, `DAC_PARAM`, `DA_TONE_FLAT` | No change to the JPEG; calibration-scoped. Custom Image colour science lives in the DSP, so a reversible film simulation through this file is closed (M4). | negative |
+| `DA_PARAM`, `DAC_PARAM`, `DA_TONE_FLAT` | No change to the JPEG; calibration-scoped. A reversible film simulation through this file is closed (M4). M4's reason, that the colour science lives in the DSP, is corrected below. | negative |
 | `LIVEVIEW_TEMPERATURE_FREE` | Getter skips the thermal-handling block; probably lifts the Live View / video thermal cutoff | untested lever |
 | `KILL_LV_AE` | A one-frame kick, not a lock | mapped |
+
+**Custom Image colour tables (added 2026-12-23, STATIC, K-5 IIs 1.07).** The preset colour matrices and 22 tone curves are plain tables in the main ROM, not in the DSP as M4 inferred. Start-up code builds one record per preset in RAM (`0xc006ca74`, 0x2c bytes each) with pointers to them, and a selector at `0x104f04f8` picks the record by preset number. All 22 curves and six of the matrices are byte-identical to the Pentax KP's. Custom looks are therefore a data change, but no card channel that writes this RAM is known. The 1.04 image is not checked yet. Details: `docs/K5IIS_107_CUSTOM_IMAGE_COLOUR_TABLES.md`.
 
 **AUTORUN `$` scripts (`C:\AUTORUN.536`).** A 25-command interpreter: overlays and text drawing with the fixed 24×48 script font (8 colours, 8 symbol glyphs), battery and state queries, controller state transitions. Scripts cannot read arbitrary memory or write files, so they are an output channel for small dashboards only. One hazard is physically verified and root-caused: switching the camera off while a script that issued `$0,9,1,3` (Live View active) is running hangs the camera until the battery is pulled, because the display task's present never completes and the stop handshake waits forever. Exit the script first.
 
@@ -218,8 +220,9 @@ The emulator runs the camera's user interface end to end; what remains open is t
 8. **The TV-out path**: block B's enable path and the Video Out setting id.
 9. **The JPEG encoder at 0x40150000.** Static first.
 10. **Which package is the sub-CPU.** The board atlas has candidates; no ROM step is left.
-11. The service engine's actions through the direct handler call: carried, not pursued.
-12. Carried smaller items: flash geometry, the settings mapper's third id range, the font-job selector, the city editor's redraw timer, key 0x22, status-screen exposure values, switch codes 0x08 and 0x0c–0x20 in playback, the zoom job's strip output (no offline oracle).
+11. **The Custom Image tables on 1.04.** Run `tools/find_colour_tables.py` on the 1.04 image, then trace the selected record to the image unit (section 8).
+12. The service engine's actions through the direct handler call: carried, not pursued.
+13. Carried smaller items: flash geometry, the settings mapper's third id range, the font-job selector, the city editor's redraw timer, key 0x22, status-screen exposure values, switch codes 0x08 and 0x0c–0x20 in playback, the zoom job's strip output (no offline oracle).
 
 **Longer-standing unknowns.** The on-chip boot ROM and bootloader; the DSP firmware in the packed tail (its format is foreign); the sensor, capture and movie pipelines (the movie task and the native video-ISO ceiling object are located but never run); the identity of the kernel timer block at 0x67000000; the transfer engine at 0x6a014xxx; the UART pad; USB vendor surface (the mass-storage and PTP stacks are standard, and no path leads from USB into the script engine).
 
@@ -280,6 +283,7 @@ All files live in the project folder; the emulator and its traces in `interfaces
 | `pcb-atlas/ATLAS.md` | Mainboard photo atlas and the eight test-pad candidates |
 | `K5II_FR_emulation_feasibility.md`, `K5II_FR_emulation_phase2.md`, `K5II_full_emulation_feasibility.md` | Why and how the interpreter was built |
 | `K5II_custom_image_*.md`, `K5II_digital_filter_*.md`, `K5II_video_ISO_feasibility.md`, `K5II_version_diff.md` | The M3–M5 studies: video ISO gate and clamp, Custom Image versus Digital Filter, the 1.04 to 1.07 diff (about 105 of 13,000 functions changed, contrast-AF tuning) |
+| `K5IIS_107_CUSTOM_IMAGE_COLOUR_TABLES.md` | The Custom Image colour matrices and tone curves in the main ROM (K-5 IIs 1.07); corrects M4 |
 | `K5II_RELATED_WORK_rev_k52s.md`, `K5II_RELATED_WORK_K10D_REPOS.md` | Assessments of the outside work, the K-5 IIs 1.07 hand-off (not published) and our verified reply (K5II\_REPLY\_TO\_K5IIS\_107.md) |
 
 **Milestones by theme.**

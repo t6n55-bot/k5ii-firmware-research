@@ -1,5 +1,9 @@
 # K5II Custom Image Engine / Film Simulation — feasibility report (M4, Phase 1)
 
+> ⚠️ **CORRECTED 2026-12-23.** On the K-5 IIs 1.07 the Custom Image colour matrices and tone curves were found in the **main FR
+> ROM**, not in the DSP. The "DSP-resident" statements below are superseded; see `K5IIS_107_CUSTOM_IMAGE_COLOUR_TABLES.md`.
+> K-5 II 1.04 is not checked yet. The text below is kept as the original record.
+
 > ⚠️ **CORRECTED BY PHASE 2 (`K5II_custom_image_profile_map.md`, 2026-10-21).** This Phase-1 report
 > treated the `0x107bbfe0–0x107bc600` coefficient tables (§3) as the **Custom Image** look operators
 > and judged a reversible DA/DAC-SYSPARAM JPEG film-sim feasible. Phase 2 **disproved both**: those

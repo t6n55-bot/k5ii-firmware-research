@@ -19,7 +19,7 @@ string-based clusters are INFERRED and marked so.
 | LV gate / one-frame kick | `0x10491e9a` (+0x154 boolean) | live-view AE update |
 | AE loggers | `0x1050f8b6`, `0x1050fec4` (`C:\LvGn####.txt` per-frame gain telemetry) | observation channel |
 | Digital Filter (FR-resident) | strength LUT `0x1064a8be` (**EXECUTED**, M6), coefficient math `0x10651eb4`/`0x106515d6`, container ctor stub-runnable | editable operators |
-| Custom Image | DSP-resident (packed tail `0x10a80000..`, `C:\KB%03d.ADJ`); DA/DAC tables calibration-only | not FR code (M4) |
+| Custom Image | matrices and tone curves in the main ROM, selected through RAM records (STATIC, K-5 IIs 1.07, `K5IIS_107_CUSTOM_IMAGE_COLOUR_TABLES.md`); DA/DAC tables calibration-only | corrects M4's "DSP-resident"; 1.04 not checked |
 | capture → DF linkage | sites `0x104c7560`, `0x10653450` (runtime-computed factory) | UNKNOWN (U-08) |
 | capture control (candidate) | `0x1053bac2` (refs the video-ISO gate) | INFERRED/LOW (M9.2) |
 

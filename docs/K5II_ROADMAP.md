@@ -157,6 +157,8 @@ modeled in the M2 workbench. No patch produced.
 ## Milestone 4 — P3NTAX Custom Image Engine (film simulations)
 **Priority: high (long-term) · Camera risk: zero · Status: ✅ initial RE DONE 2026-10-21 · deliverable `K5II_custom_image_feasibility.md`**
 
+> **Corrected 2026-12-23:** the "DSP-resident" conclusion below is superseded by `K5IIS_107_CUSTOM_IMAGE_COLOUR_TABLES.md`.
+
 **Phase 1 (initial):** found the Digital Filter subsystem (`0x1064xxxx`) + operator tables
 `0x107bbfe0–0x107bc600`, and *tentatively* judged a reversible DA/DAC JPEG film-sim feasible.
 Deliverable `K5II_custom_image_feasibility.md` (now carries a correction banner).
@@ -340,8 +342,8 @@ the camera* (no code-exec / memory / input / display-ownership path shown).
 - ✅ **M1** done — reconstruction (byte-exact, `k5ii_fw.py`), offline validator, 3-image/bootloader map.
 - ✅ **M2** done — P3NTAX workbench (`p3ntax_workbench.py`, +data-regions/monotonicity/regression tests).
 - ✅ **M3** done — video-ISO gate + clamp mapped; candidates modeled.
-- ✅ **M4** done (Phases 1–5) — Custom Image = DSP-resident (not reversibly modifiable, "not currently
-  demonstrated"); Digital Filter = FR-resident editable operators (strength-LUT corrected); offline
+- ✅ **M4** done (Phases 1–5) — Custom Image inferred DSP-resident (**corrected 2026-12-23**: tables are in the main ROM on
+  K-5 IIs 1.07, `K5IIS_107_CUSTOM_IMAGE_COLOUR_TABLES.md`; still no reversible way to change them); Digital Filter = FR-resident editable operators (strength-LUT corrected); offline
   previewer (`p3ntax_filter_preview.py`); capture-linkage = static blocker → needs emulation.
 - ✅ **M5** done — version diff (recompile; ~105 of ~13k functions changed = Contrast-AF tuning).
 - 🔄 **M6** — dynamic analysis / FR emulation. **Phase 1 ✅ DONE 2026-10-21** (`K5II_FR_emulation_feasibility.md`,
@@ -1047,7 +1049,7 @@ the camera* (no code-exec / memory / input / display-ownership path shown).
 - **Capture→Digital-Filter linkage** — not statically resolvable (runtime-computed factory); needs
   emulation (breakpoint `0x104c7560`/`0x10653450`). → M6.
 - **Packed tail / DSP firmware** (`0xa80000–0xac0000`) + DSP `C:\KB%03d.ADJ` — foreign/compressed
-  format, holds the native Custom Image color science; not decoded.
+  format; not decoded. (The Custom Image tables are not here but in the main ROM: `K5IIS_107_CUSTOM_IMAGE_COLOUR_TABLES.md`.)
 - **Develop-config producer** into `0x102bxxxx` (native Custom Image, lower priority).
 - **Movie `[modeconfig+0x18]`** value (native video-ISO ceiling) + gate `0x104f786e` runtime state —
   dynamic-only.

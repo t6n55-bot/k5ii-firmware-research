@@ -1,5 +1,9 @@
 # K5II Custom Image — Phase 3: finding the real JPEG color engine (M4)
 
+> ⚠️ **CORRECTED 2026-12-23.** On the K-5 IIs 1.07 the Custom Image colour matrices and tone curves were found in the **main FR
+> ROM**, not in the DSP. The "DSP-resident" statements below are superseded; see `K5IIS_107_CUSTOM_IMAGE_COLOUR_TABLES.md`.
+> K-5 II 1.04 is not checked yet. The text below is kept as the original record.
+
 Offline static RE. Two parallel paths — **A) native Custom Image**, **B) Digital Filter** — to
 determine where the JPEG look lives and what's modifiable. Research only; no camera write, no
 persistent calibration writes. 2026-10-21. Reference: `K5II_MASTER.md`.

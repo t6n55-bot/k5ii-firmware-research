@@ -22,6 +22,7 @@ The aim is to give Pentax DSLRs the groundwork that CHDK and Magic Lantern gave 
 
 - **Manual video exposure on the K-5 II.** The camera never shipped this feature. It is reached through the camera's own text configuration file on the SD card, which is read into RAM, so the flash is never written (see `KNOWLEDGE_BASE.md` §8).
 - **A working emulator.** It consists of a Fujitsu FR interpreter, a µITRON kernel model and models of nine image and display units. The firmware's own boot, its 60 tasks, the menus, key and dial input, and JPEG playback all run.
+- **Custom Image colour tables found (K-5 IIs 1.07).** The preset colour matrices and tone curves are plain tables in the main ROM, reached through pointers in RAM. This corrects our earlier view that they sit in the DSP. The 22 tone curves and six matrices are byte-identical to the Pentax KP's. Custom looks are possible in principle, but there is no known way to load them without flashing. See [`docs/K5IIS_107_CUSTOM_IMAGE_COLOUR_TABLES.md`](docs/K5IIS_107_CUSTOM_IMAGE_COLOUR_TABLES.md).
 - **Hardware identity.** The main processor is a Fujitsu Milbeaut chip with an FR control core. The most likely generation is M-5, the same "PRIME II" family as the K-7. The exact part number is unknown. It is *not* the ARM-based MB91696AM; see [`interfaces/findings/soc_identity_findings.md`](interfaces/findings/soc_identity_findings.md). The second processor is a Fujitsu MB95F698K (an 8-bit F2MC-8FX MCU) that talks to the main CPU over a framed serial link.
 - **External interfaces.** USB, debug UART (output only), grip, hot shoe, PC sync and lens mount are each mapped, with evidence labels.
 
@@ -87,3 +88,5 @@ If we have missed or misattributed your work, please open an issue.
 - Code in `tools/`: [MIT](LICENSE), except `tools/k5ii_fw.py`, which is [GPL-2.0](LICENSES/GPL-2.0.txt) because it is derived from ptxfwtool.
 
 Corrections and findings from other bodies (K-7, K-5, K-5 IIs, K-r, K-x, 645D) are welcome as issues or pull requests.
+
+Created and maintained with the help of agentic ai coding tools.
