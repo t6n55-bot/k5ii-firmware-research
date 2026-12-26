@@ -6,6 +6,8 @@ fwdc*
 *.sqlite
 tools/runs/
 tools/traces/
+# local firmware input (decoded images, vendor readme) — never committed
+_fw_in/
 # local clutter
 __pycache__/
 *.pyc
