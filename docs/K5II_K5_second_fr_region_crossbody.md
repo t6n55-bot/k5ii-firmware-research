@@ -57,10 +57,12 @@ decodes to `ret`; 204/256 entries default). Its 52 non-default handler codes are
 ```
 
 This covers **every CPUCOM message code 0x40–0x5e** the main FR app sends (plus 0x48/0x49/0x52,
-which the K-5 II's second image also carries, and the extended 0x72–0x95 / 0x9f family). It is
-the K-5 counterpart of the K-5 II's RX handler table at `0xefc04` (M58). Two broader dispatch
-tables at `0x0f0ac8` and `0x0f0b08` (default `0xe0342` = `ret`) carry the fuller code space
-(0x00–0x7f and up), the command/reply sides of the same engine.
+which the K-5 II's second image also carries, and the extended 0x72–0x95 / 0x9f family). It is the
+K-5 counterpart of the K-5 II's **command (TX) table at `0xef804`** (M58), reached by the same
+cross-reference from the byte-exchange sequencer. The matching **reply (RX) table is at `0x0f0c84`**
+(default `0xe0342` = `ret`, 45 codes incl. 0x01–0x06, 0x1d–0x21, 0x50, 0x70 — one fewer than the
+K-5 II's `0xefc04`, which also has 0xe0). Two broader dispatch tables at `0x0f0ac8` / `0x0f0b08`
+carry the fuller code space of the same engine.
 
 **Conclusion (INFERRED, strong):** the second FR region of the K-5 is the sub-CPU firmware that
 implements the camera's end-to-end CPUCOM message protocol — the "CPU F/W" the updater writes as
@@ -82,11 +84,33 @@ load code, and `SYSPARAM.TXT` which only reaches the AE object) do not load code
 code path is proven on either body. This pass removes one candidate — the second FR region is
 the sub-CPU, not a hidden main-CPU loader.
 
-## 4. Open
+## 4. How close are the two builds (byte diff, K-5 1.16 vs K-5 II 1.07)
 
-- The exact split between the command (TX) and reply (RX) tables among `0x0f0884` / `0x0f0ac8` /
-  `0x0f0b08`, and the per-code payload layouts (undecoded here, as in M58).
+Both second regions decoded, compared over the full 512 KiB (K-5 II image here is **1.07**, the
+only K-5 II update Ricoh still serves; the repository's reference image is 1.04, so this diff
+carries both a body and a version difference):
+
+| metric | value |
+|---|---|
+| identical bytes at the same offset | 46 947 / 524 288 = **9.0 %** |
+| same, excluding the shared `0xff` fill | 26 912 / 504 253 = **5.3 %** |
+| K-5 II 16-byte blocks found anywhere in the K-5 (shift-robust) | 7 992 / 31 405 = **25.4 %** |
+| K-5 16-byte blocks found anywhere in the K-5 II | 7 632 / 31 104 = **24.5 %** |
+| best constant shift for aligned identity (code window) | −6 bytes → only 4.3 % |
+| command-table code set (TX) | **identical**, 52 codes |
+| reply-table code set (RX) | K-5 lacks `0xe0` (45 vs 46 codes) |
+
+Reading: the two sub-CPU builds are **not byte-close** (no constant shift aligns them, as expected
+for FR code full of absolute `ldi:32` addresses), but about **a quarter of their 16-byte chunks
+recur** in the other — shared constant tables and some identical code fragments. The real
+commonality is structural, not byte-level: same reset shape, same link engine, the same 52-code
+command dispatch. (Reproduce: carve `rom[0xa00000:0xa80000]` from each decoded image and compare.)
+
+## 5. Open
+
+- The per-code payload layouts of the TX (`0x0f0884`) and RX (`0x0f0c84`) handlers on the K-5 —
+  what each 13-byte frame carries (undecoded here, as in M58 for the K-5 II).
 - The serial/SPI block and interrupt-vector tables of the K-5 build (the K-5 II's were at
   `0x74–0x7b`, `0xef800`/`0xefc00`); not mapped in this first pass.
-- A byte-level diff of the K-5 and K-5 II second regions would quantify how close the two sub-CPU
-  builds are; it needs both decoded images present at once (only the K-5 was supplied here).
+- Re-run the diff against the repository's 1.04 image if a 1.04 update file becomes available, to
+  separate the version difference from the body difference.
