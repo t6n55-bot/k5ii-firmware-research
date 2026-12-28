@@ -232,13 +232,14 @@ The emulator runs the camera's user interface end to end; what remains open is t
 
 ## 10. Related work
 
-Four outside efforts touch the same ground; two of them use the same Milbeaut platform and were read against our results.
+Several outside efforts touch the same ground; two of them use the same Milbeaut platform and were read against our results.
 
 | Work | What it is | How it relates |
 | --- | --- | --- |
 | rev\_k52s (K-5 IIs firmware 1.07) | A Ghidra plus LLM reading of the sibling model's factory script and debug menu | Addresses shift by +0x5a from our 1.04; it confirms the four SHOW modes of the service screen (version, script, switch test, dev menu) and that the sub-CPU firmware ships in the update file; it is wrong about the `int #0x40` mechanism. Unverified on a camera. |
 | Pentax KP reverse-engineering notes (ARM, KB581) | A status document for a newer, ARM-based body | Transfers the project-code convention (K-5 II = 0x218 = KB536), the ModeSet token family and the handshake vocabulary. Its TTL shell and RAM-dump path do not exist on the K-5 II, which has only the older AUTORUN engine. |
 | Penth4x K10D repositories (public 2026-11-20) | A one-C-file-per-function Ghidra reconstruction of the K10D firmware recompiled with Fujitsu Softune, a QEMU fork with an FR target and a K10D machine, and the toolchain mirror | Same memory plan (ROM 0x10000000, SRAM 0x6a000000, SDRAM alias 0x80000000, uITRON through `int #0x40` with the routine in r12) and the same peripheral IP at the same bases: the image unit with its high-byte enable at +0x402, the 2D engines at 0x400600xx, the resolution converters at 0x40020000 and 0x400f0000. Different CPUCOM protocol and SD host. Their QEMU core is an interpreter in C that could serve as an ISA oracle or a speed path for our runs; nothing of it was built or run here. They flash real hardware; we do not. |
+| Penth4x/xray (read 2026-12-28) | One memory-map infographic per Pentax body, no text or sources | The K-5 and K-5 II diagrams were checked against the official 1.16 and 1.07 files: several entries are contradicted (file names, header size, one-CPU picture, 256 MB RAM budget). Notes offered back: `contrib/xray/K-5_K-5II_verified_notes.md`; facts re-derived by `tools/xray_check.py` |
 | Nikon Hacker (Expeed) | The community emulator for Nikon's Milbeaut-based processors | Its `FrResolutionConverter` model agrees with our reading of the resize unit's address low nibbles; cited by the K10D QEMU comments as well. |
 | hcarvalhoalves/pentax-rom (PENTAX ROM emulator project, GPL-2.0) | A multi-generation effort (PRIME I–IV) with a QEMU fork; emulates the K-1 II and KP, and has first notes plus an update-file splitter for the K-5 II 1.07 (its `prime-ii/`). No firmware included. | Same decode scheme and the same second-image layout we see (link base 0x80000). Its K-5 II notes left the second FR image's role unchecked; our contribution there documents it as the CPUCOM partner (command table `0xef804`, reply `0xefc04`, the sequencer) and adds a K-5 1.16 cross-body check (`docs/K5II_K5_second_fr_region_crossbody.md`). It is the contributor's own project, not ours. |
 

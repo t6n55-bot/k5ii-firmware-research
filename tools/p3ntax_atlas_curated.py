@@ -312,7 +312,7 @@ REGIONS = [  # (lo, hi, name, kind, evidence, confidence, source)
     (0xc0004590, 0xc00094e8, '.data (initialised globals; static module rows)', 'ram-data', EXEC, HI, 'M20'),
     (0xc00094e8, 0xc00778d0, '.bss (cleared by crt0; service registry at its start, object registry at its end)', 'ram-bss', EXEC, HI, 'M20'),
     (0xc0000000, 0xc0004590, 'low RAM (kernel work area / uninitialised; 0xc0000750.. filled by 0x100f253c)', 'ram', STAT, MED, 'M20'),
-    (0xc0980000, 0xdff00000, 'RTOS pool 1: main DRAM heap (display surfaces, C++ objects via index 4 only for small)', 'pool', EXEC, HI, 'M19'),
+    (0xc0980000, 0xe0000000, 'RTOS pool 1: main DRAM heap (display surfaces, C++ objects via index 4 only for small)', 'pool', EXEC, HI, 'M19'),
     (0xc0900000, 0xc0980000, 'RTOS pool 2 (blksz 0x14)', 'pool', EXEC, HI, 'M19'),
     (0x80700000, 0x80900000, 'RTOS pool 3 (window 0x80000000: physical mapping UNKNOWN)', 'pool', EXEC, MED, 'M19'),
     (0x80300000, 0x80700000, 'RTOS pool 4: small C++ objects (0x101f55f0)', 'pool', EXEC, HI, 'M19'),

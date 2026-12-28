@@ -39,7 +39,7 @@ lo,hi,name,kind,evidence,confidence,source
 0xc0004590,0xc00094e8,.data (initialised globals; static module rows),ram-data,EXECUTED,HIGH,M20
 0xc00094e8,0xc00778d0,".bss (cleared by crt0; service registry at its start, object registry at its end)",ram-bss,EXECUTED,HIGH,M20
 0xc0900000,0xc0980000,RTOS pool 2 (blksz 0x14),pool,EXECUTED,HIGH,M19
-0xc0980000,0xdff00000,"RTOS pool 1: main DRAM heap (display surfaces, C++ objects via index 4 only for small)",pool,EXECUTED,HIGH,M19
+0xc0980000,0xe0000000,"RTOS pool 1: main DRAM heap (display surfaces, C++ objects via index 4 only for small)",pool,EXECUTED,HIGH,M19
 0xc0aac000,0xc0b1c800,image plane YCbCr 4:2:0 (0xaac000/0xaf7000/0xb09c00 physical),framebuffer,EXECUTED,HIGH,M19
 0xc0b1c800,0xc0b70c00,OSD draw surface (720x480 8bpp) = pool 1 + 0x19c800; LCD register value 0xb1c800,framebuffer,EXECUTED,HIGH,M19
 0xe0000000,0x100000000,RTOS pool 0 (0x20000000 bytes; window role UNKNOWN),pool,STATIC,LOW,M19

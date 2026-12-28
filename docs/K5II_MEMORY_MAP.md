@@ -30,7 +30,7 @@ Database tables `regions`, `memory_pools`, `mmio_registers`, `io_refs`; CLI `pyt
 | `0xc00094e8..0xc00778d0` | **`.bss`** (zeroed by crt0): service registry `0xc00094e8` (first word), static singletons `0xc0003cf18`-style … `0xc006e358`, object registry head `0xc00778cc` (last word) | EXECUTED |
 | `0xc0020000` | harness stack top (host choice, M14) | RECONSTRUCTED |
 | `0xc0900000..0xc0980000` | RTOS pool 2 (blksz 0x14) | EXECUTED |
-| `0xc0980000..0xdff00000` | **RTOS pool 1 — main DRAM heap**: display surfaces (OSD `0xc0b1c800` = base+`0x19c800`, image planes `0xc0aac000/0xc0af7000/0xc0b09c00`), large C++ objects | EXECUTED (M19) |
+| `0xc0980000..0xe0000000` | **RTOS pool 1 — main DRAM heap**: display surfaces (OSD `0xc0b1c800` = base+`0x19c800`, image planes `0xc0aac000/0xc0af7000/0xc0b09c00`), large C++ objects | EXECUTED (M19) |
 
 M16–M18 quoted the OSD surface as `0x19c800`: that is the pool-relative offset (pget_mpl returned NULL then); the LCD
 controller register holds the DRAM-physical `0xb1c800` = CPU `0xc0b1c800 − 0xc0000000` (M19 correction, finding DSP-001).
