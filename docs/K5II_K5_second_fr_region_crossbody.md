@@ -84,6 +84,11 @@ load code, and `SYSPARAM.TXT` which only reaches the AE object) do not load code
 code path is proven on either body. This pass removes one candidate — the second FR region is
 the sub-CPU, not a hidden main-CPU loader.
 
+The AUTORUN side of that statement is now proven at the instruction level in
+`K5II_M71_LAUNCHER_PRIMITIVE_AUDIT.md`: the only script-indexed store (`%`) is clamped to a
+27-word array (index 0..0x1a), `$` only emits fixed messages, and GOTO/GOSUB stay inside the
+script buffer — no write-what-where and no script-controlled jump, on both bodies.
+
 ## 4. How close are the two builds (byte diff, K-5 1.16 vs K-5 II 1.07)
 
 Both second regions decoded, compared over the full 512 KiB (K-5 II image here is **1.07**, the
