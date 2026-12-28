@@ -67,4 +67,4 @@ Ranges and sizes are FILE; the uses are EMULATED on 1.04. Pools 3 to 5 sit in th
 
 ## Reproduce
 
-`python3 -I tools/xray_check.py <update files>` in [k5ii-firmware-research](https://github.com/t6n55-bot/k5ii-firmware-research) prints every FILE value above. The wider findings are in that repository's `KNOWLEDGE_BASE.md`, and the board photo sources are in `pcb-atlas/`. No firmware is included in either place.
+[`tools/xray_check.py`](https://github.com/t6n55-bot/k5ii-firmware-research/blob/15fc6fdbcda4544498ec5e036777764603487734/tools/xray_check.py) in [k5ii-firmware-research](https://github.com/t6n55-bot/k5ii-firmware-research), run as `python3 -I tools/xray_check.py <update files>`, prints every FILE value above. The wider findings are in that repository's `KNOWLEDGE_BASE.md`, and the board photo sources are in `pcb-atlas/`. No firmware is included in either place.
